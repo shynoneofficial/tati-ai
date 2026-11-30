@@ -1,297 +1,144 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Tati - SHYNONE MUSIC</title>
-<!-- TATI PWA - Installable App -->
-<link rel="manifest" href="./manifest.json">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Tati</title>
+<link rel="manifest" href="/shynone-music/manifest.json">
 <meta name="theme-color" content="#018F99">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Tati">
-<link rel="apple-touch-icon" href="./Tati_logo.png">
-<link rel="icon" href="./Tati_logo.png">
+<link rel="icon" href="/shynone-music/Tati_logo.png">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,sans-serif}
-html,body{width:100%;min-height:100dvh;background:#fff;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
-body{display:flex;flex-direction:column;min-height:100dvh;background:#fff;overflow-y:auto;touch-action:pan-y;padding-top:72px}
-#header{height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 8px;border-bottom:3px solid #0a192f;flex-shrink:0;position:fixed;top:0;left:0;right:0;background:#fff;z-index:5000}
-#headerLeft{display:flex;align-items:center;justify-content:flex-start}
-#avatar{width:52px;height:52px;border-radius:12px;object-fit:contain;background:transparent;border:none;flex-shrink:0;padding:0}
-#centerLogo{text-align:center;line-height:1.1;cursor:pointer;padding:6px 8px;white-space:nowrap}
-#centerLogo b{font-size:15px;font-weight:900;letter-spacing:.5px}
-#centerLogo i{font-style:normal;font-size:9px;letter-spacing:4px;color:#018F99;font-weight:800}
-#headerRight{display:flex;gap:5px;align-items:center;justify-content:flex-end}
-#globeBtn{padding:7px 10px;border-radius:12px;border:1px solid #ddd;background:#fff;font-size:12px;font-weight:700;cursor:pointer;color:#111;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
-#globeBtn .langIcon{font-size:15px;font-weight:900;line-height:1}
-.topBtn{padding:8px 9px;border-radius:12px;border:none;font-size:12px;font-weight:800;cursor:pointer;background:#f0f2f5;text-decoration:none;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#pagesBtn{padding:7px 9px;font-size:12px;background:#fff;color:#0a192f;border:1.5px solid #e53935;border-radius:12px;display:inline-flex;align-items:center;gap:4px}
-#pagesBtn .pageIcon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;background:#fff;color:#e53935;border:1.5px solid #e53935;border-radius:5px;font-size:12px;line-height:1}
-#greenLine{height:4mm;background:#018F99;flex-shrink:0}
-#safeBar{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 16px;flex-shrink:0}
-.pill{width:85%;max-width:160px;justify-self:center;display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 6px;border-radius:999px;border:none;font-weight:800;font-size:12px;line-height:1.2;cursor:pointer;white-space:normal;word-break:break-word;background:#018F99;color:#fff;text-decoration:none;box-sizing:border-box}
-#modeSwitch{display:flex;background:#f0f2f5;padding:6px;margin:0 8px 10px;border-radius:14px;gap:10px;flex-shrink:0;align-items:center;overflow-x:auto;scrollbar-width:none}
-#modeSwitch::-webkit-scrollbar{display:none}
-.modeBtn{padding:12px 14px;border-radius:10px;border:none;font-weight:800;font-size:14px;cursor:pointer;background:transparent;white-space:nowrap;text-decoration:none;color:#111;text-align:center;flex-shrink:0}
-.modeBtn.active{background:#0a192f;color:#fff}
-.doubleBtn{display:flex;background:#fff;border:1px solid #ddd;border-radius:10px;overflow:hidden;white-space:nowrap;padding:0;margin:0;flex-shrink:0}
-.doubleBtn a{padding:12px 16px;border:none;background:#fff;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;color:#111;text-align:center;margin:0;line-height:1.2}
-.doubleBtn .divider{width:1px;background:#bbb;flex:none;flex-shrink:0;margin:8px 2px}
-.doubleBtn a.active{background:#0a192f;color:#fff}
-#listenBtn{padding:12px 18px;border:1px solid #ddd;border-radius:10px;background:#fff;font-weight:800;font-size:14px;cursor:pointer;color:#111;white-space:nowrap;flex-shrink:0}
-#listenBtn.on{background:#018F99;color:#fff;border-color:#018F99}
-#createBtnTop{padding:12px 16px;border-radius:10px;background:#fff;color:#111;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap;text-decoration:none;flex-shrink:0;border:1px solid #ddd}
-#createBtnTop.active{background:#0a192f;color:#fff}
-#tatiSearchWrap{padding:0 12px 10px;position:relative;display:flex;gap:6px;max-width:360px;margin:0 0 0 8px;width:auto;justify-content:flex-start}
-#tatiSearch{flex:1;min-width:0;padding:10px 12px;border-radius:999px;border:1.5px solid #ddd;background:#fff;font-size:14px;outline:none}
-#tatiSearch:focus{border-color:#018F99}
-#tatiSearchBtn{padding:10px 14px;border:none;border-radius:999px;background:#0a192f;color:#fff;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;flex-shrink:0}
-#tatiSearchResults{position:absolute;left:12px;right:12px;top:48px;background:#fff;border:1.5px solid #ddd;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.15);z-index:6000;display:none;overflow:hidden}
-#tatiSearchResults a{display:block;padding:12px 14px;text-decoration:none;color:#111;font-size:14px;font-weight:700;border-bottom:1px solid #eee}
-#tatiSearchResults a:last-child{border-bottom:none}
-#tatiSearchResults a small{display:block;color:#667781;font-weight:400;font-size:12px}
-#cinemaBanner{display:block;width:calc(100% + 24px);max-width:none;margin:4px -12px 14px;border-radius:0;overflow:hidden;text-decoration:none;color:#fff;flex-shrink:0;box-shadow:0 6px 20px rgba(0,0,0,.18);position:relative;height:250px;background:#0a192f}
-#cinemaBanner .posterBg{position:absolute;inset:0;background:linear-gradient(120deg,#0a192f 0%,#0a192f 42%,#018F99 100%)}
-#cinemaBanner .posterArt{position:absolute;top:0;right:0;height:100%;width:62%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 70% 30%,#018F99 0%,#0a192f 55%,#000 100%);-webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.1) 12%,rgba(0,0,0,1) 38%);mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.1) 12%,rgba(0,0,0,1) 38%)}
-#cinemaBanner .posterArt .bigEmoji{font-size:72px;line-height:1;filter:drop-shadow(0 8px 20px rgba(0,0,0,.5))}
-#cinemaBanner .posterArt b{font-size:18px;letter-spacing:2px;margin-top:8px;color:#fff}
-#cinemaBanner .posterArt span{font-size:11px;opacity:.85;letter-spacing:1px;margin-top:4px;color:#fff}
-#cinemaBanner .posterImg{position:absolute;top:0;right:0;height:100%;width:62%;object-fit:cover;display:block;z-index:2;-webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.1) 12%,rgba(0,0,0,1) 38%);mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.1) 12%,rgba(0,0,0,1) 38%)}
-#cinemaBanner .posterFade{position:absolute;inset:0;z-index:3;background:linear-gradient(to right,#0a192f 0%,rgba(10,25,47,.85) 32%,rgba(10,25,47,.15) 55%,transparent 70%)}
-#cinemaBanner .posterContent{position:relative;z-index:4;padding:22px 30px;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:58%}
-#cinemaBanner small{background:#fff;color:#0a192f;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:1px;align-self:flex-start}
-#cinemaBanner .movieLabel{font-size:11px;letter-spacing:2px;opacity:.9;margin-top:12px;font-weight:800;color:#fff}
-#cinemaBanner h2{font-size:28px;margin:6px 0 4px;line-height:1.05;color:#fff}
-#cinemaBanner p{font-size:13px;opacity:.92;line-height:1.4;color:#fff;max-width:100%}
-#cinemaBanner .cinemaBtn{display:inline-block;margin-top:12px;background:#018F99;color:#fff;padding:10px 20px;border-radius:999px;font-weight:800;font-size:13px;align-self:flex-start}
-.page{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:12px;padding-bottom:120px;background:#f6f3ee;display:flex;flex-direction:column;gap:10px;min-height:60vh;touch-action:pan-y}
-#homeView{overflow-y:auto}
-.homeCard{background:#fff;border-radius:14px;padding:18px;padding-bottom:24px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.08);width:100%}
-.homeCard h2{font-size:20px;margin-bottom:6px}
-.homeCard p{font-size:14px;color:#667781;line-height:1.4}
-.bubble{max-width:80%;padding:9px 12px;font-size:15px;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.12);white-space:pre-wrap;word-break:break-word}
-.user{align-self:flex-end;background:#d9fdd3}
-.tati{align-self:flex-start;background:#fff}
-#inputArea{background:#f0f2f5;padding:8px;display:flex;gap:6px;flex-shrink:0;position:sticky;bottom:0}
-#textBox{flex:1;background:#fff;border-radius:22px;padding:9px 12px;display:flex}
-#textInput{flex:1;border:none;outline:none;font-size:16px;resize:none}
-#sendBtn{width:44px;height:44px;border-radius:50%;border:none;background:#0a192f;color:#fff;font-size:17px;cursor:pointer;flex-shrink:0}
-#kbHint{font-size:11px;color:#667781;text-align:center;padding:4px 12px 10px;line-height:1.4;white-space:normal;flex-shrink:0}
-.hidden{display:none!important}
-#langMenu{position:fixed;top:72px;right:8px;background:#fff;border:2px solid #0a192f;border-radius:14px;z-index:20000;width:260px;box-shadow:0 8px 24px rgba(0,0,0,.2);display:none;overflow-y:auto;max-height:80vh}
-#langMenu div{padding:13px 14px;font-size:15px;font-weight:700;cursor:pointer;border-bottom:1px solid #eee}
-#langMenu div:hover{background:#f0f2f5}
-#langMenu input{width:100%;padding:12px;border:none;border-bottom:2px solid #0a192f;outline:none;font-size:15px}
-#secretDot{position:fixed;width:100px;height:100px;right:0;bottom:0;z-index:99999;opacity:0;background:transparent;border:none;pointer-events:auto;touch-action:manipulation}
-#secretLock{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:10000;display:none;align-items:center;justify-content:center;padding:10px}
-#secretLockBox{background:#fff;padding:12px;border-radius:14px;text-align:center;width:300px;max-width:92vw}
-#secretLockBox h3{font-size:17px}
-#secretLockBox p{font-size:13px;line-height:1.4;color:#333}
-#secretLockBox input{width:100%;padding:9px;font-size:18px;text-align:center;letter-spacing:6px;margin:7px 0;border:2px solid #0a192f;border-radius:9px}
-#secretLockBox button{padding:9px 12px;border:none;border-radius:9px;background:#018F99;color:#fff;font-weight:800;font-size:13px;cursor:pointer;width:100%;margin-top:5px}
-#learnBox{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:10000;display:none;align-items:center;justify-content:center;padding:10px}
-#learnBoxInner{background:#fff;padding:12px;border-radius:14px;width:300px;max-width:92vw}
-#learnBoxInner h3{font-size:17px;text-align:center}
-#learnBoxInner p{font-size:13px;line-height:1.4;color:#333}
-#learnBoxInner input{width:100%;padding:9px;font-size:18px;text-align:center;letter-spacing:6px;margin:7px 0;border:2px solid #0a192f;border-radius:9px}
-#learnBoxInner button{padding:9px 12px;border:none;border-radius:9px;background:#018F99;color:#fff;font-weight:800;font-size:13px;cursor:pointer;width:100%;margin-top:5px}
-.unlockChoice{display:flex;gap:6px;margin:7px 0}
-.unlockChoice button{flex:1;padding:9px;border:2px solid #ddd;background:#fff;color:#111;font-weight:800;font-size:12px;border-radius:9px;cursor:pointer;margin:0!important}
-.unlockChoice button.active{background:#0a192f;color:#fff;border-color:#0a192f}
-.tapPick{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin:6px 0}
-.tapPick button{width:34px;height:34px;border-radius:50%;border:2px solid #ddd;background:#fff;font-weight:800;font-size:13px;cursor:pointer;margin:0!important;padding:0!important}
-.tapPick button.active{background:#018F99;color:#fff;border-color:#018F99}
-.payChoice{display:flex;gap:6px;margin:6px 0}
-.payChoice button{flex:1;padding:9px;border:2px solid #ddd;background:#fff;color:#111;font-weight:800;font-size:12px;border-radius:9px;cursor:pointer;margin:0!important}
-.payChoice button.active{background:#018F99;color:#fff;border-color:#018F99}
-#dragHint{background:#fff3cd;border:1px solid #ffd966;border-radius:8px;padding:6px;font-size:11px;color:#111;line-height:1.3;margin-bottom:6px;text-align:left}
-#spotMarker{position:fixed;width:28px;height:28px;border-radius:50%;background:#018F99;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);z-index:10001;display:none;touch-action:none;cursor:grab}
-#spotMarker:active{cursor:grabbing}
-#spotLabel{position:fixed;z-index:10001;display:none;background:#111;color:#fff;font-size:11px;font-weight:800;padding:5px 8px;border-radius:999px;pointer-events:none;white-space:nowrap}
-#payBox{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:11000;display:none;align-items:center;justify-content:center;padding:10px}
-#payBoxInner{background:#fff;padding:12px;border-radius:14px;width:300px;max-width:92vw}
-#payBoxInner h3{font-size:17px;text-align:center}
-#payBoxInner p{font-size:13px;line-height:1.4;color:#333}
-#payBoxInner input{width:100%;padding:9px;border:2px solid #0a192f;border-radius:9px;margin:5px 0;font-size:14px}
-#payBoxInner button{padding:9px 12px;border:none;border-radius:9px;background:#018F99;color:#fff;font-weight:800;font-size:13px;cursor:pointer;width:100%;margin-top:5px}
-@media(max-width:640px){
-#cinemaBanner{width:100vw!important;max-width:100vw!important;margin:4px -12px 14px!important;border-radius:0!important;height:auto!important;display:flex;flex-direction:column}
-#cinemaBanner .posterBg{position:absolute;inset:0}
-#cinemaBanner .posterArt{position:relative;width:100%;height:160px;order:2;-webkit-mask-image:none;mask-image:none}
-#cinemaBanner .posterImg{position:relative;width:100%;height:160px;order:2;object-fit:cover;-webkit-mask-image:none;mask-image:none;z-index:2}
-#cinemaBanner .posterFade{display:none}
-#cinemaBanner .posterContent{position:relative;max-width:100%;width:100%;height:auto;padding:20px 22px;order:1;z-index:4}
-#cinemaBanner h2{font-size:28px}
-}
-</style></head><body>
-<div id="header">
-<div id="headerLeft"><img id="avatar" src="./Tati_logo.png" onerror="this.src='./Tate.jpg'"></div>
-<div id="centerLogo"><b>SHYNONE</b><br><i>MUSIC</i></div>
-<div id="headerRight">
-<a class="topBtn" id="pagesBtn" href="./pages.html"><span class="pageIcon">≡</span> Pages</a>
-<button id="globeBtn" onclick="toggleLangMenu(event)"><span class="langIcon">A文</span> <span style="font-size:18px;line-height:1">▾</span></button>
-</div>
-<div id="langMenu"><input id="langSearch" placeholder="🔍 Search language..." oninput="filterLang()"><div id="langList"></div></div>
-</div>
-<div id="greenLine"></div>
-<div id="safeBar">
-<a class="pill" id="knowPill" href="./knowledge.html">💡 WASWITIVA XANA?</a>
-<a class="pill" id="groupsPill" href="./groups.html">👥 MINTLAWA</a>
-</div>
-<div id="modeSwitch">
-<a class="modeBtn" id="chatsBtn" href="./people.html">💬 Mabulu</a>
-<div class="doubleBtn"><a id="textLink" href="#" onclick="openTextPage();return false;">💬 Tsalela Tati</a><div class="divider"></div><a id="talkLink" href="./voice.html">🎤 Vulavula na Tati</a></div>
-<button id="listenBtn" onclick="toggleListenMain()">👂 Yingisa</button>
-<a id="createBtnTop" href="./create.html">✨ Hamba</a>
-</div>
-<div id="tatiSearchWrap">
-<input id="tatiSearch" placeholder="🔍 Search Tati..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-<button id="tatiSearchBtn">Search →</button>
-<div id="tatiSearchResults"></div>
-</div>
-<div class="page" id="homeView">
-<div class="homeCard" style="padding-bottom:16px">
-<h2 id="welcomeTitle">👋 Alixeni! Himina Tati, xaka la wena!</h2>
-<p id="welcomeSub">Xaka la wena. Mupfuni wa wena. Vuyimbeleri bya wena.<br>Vulavula na mina, kumbe ya eka Mabulu u vulavula na vanhu van'wana.</p>
-</div>
-<a id="cinemaBanner" href="./tati-cinema.html">
-  <div class="posterBg"></div>
-  <div class="posterArt"><div class="bigEmoji">🎬</div><b>MOVIE POSTER</b><span>TATI CINEMA • ORIGINAL</span></div>
-  <img class="posterImg" src="./movie.jpg" onerror="this.style.display='none'" alt="">
-  <div class="posterFade"></div>
-  <div class="posterContent">
-    <small>🎬 TATI CINEMA • MOVIE TIME</small>
-    <div class="movieLabel">NOW SHOWING</div>
-    <h2 id="cinemaMovieTitle">Movie Name Here</h2>
-    <p id="cinemaSub">1 Hour Movie • Tuesday 9 PM • Only 30 Days</p>
-    <span class="cinemaBtn" id="cinemaBtn">Buy Ticket →</span>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
+body{background:#018F99;color:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#018F99}
+header .left{display:flex;align-items:center;gap:10px}
+header img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff}
+header h1{font-size:20px;letter-spacing:1px}
+#centerLogo{text-align:center;padding:18px 0 5px;font-size:20px}
+#centerLogo b{font-size:26px;letter-spacing:3px}
+#centerLogo span{display:block;font-size:13px;opacity:.9;margin-top:4px}
+main{flex:1;background:#fff;color:#222;border-radius:22px 22px 0 0;padding:16px;overflow-y:auto;padding-bottom:90px}
+#chat{display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.4}
+.msg.bot{background:#E6F7F8;align-self:flex-start}
+.msg.user{background:#018F99;color:#fff;align-self:flex-end}
+#inputBar{position:fixed;left:0;right:0;bottom:68px;display:flex;gap:8px;padding:10px;background:#fff}
+#inputBar input{flex:1;padding:12px;border-radius:20px;border:1px solid #ddd;outline:none}
+#inputBar button{background:#018F99;color:#fff;border:none;padding:12px 18px;border-radius:20px;font-weight:bold;cursor:pointer}
+#musicBox{background:#FFF3CD;border-radius:14px;padding:12px;margin-top:16px}
+#musicBox h3{font-size:16px;margin-bottom:8px}
+#musicBox p{font-size:14px}
+audio{width:100%;margin-top:8px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#018F99;display:flex;justify-content:space-around;padding:10px 0}
+nav button{background:none;border:none;color:#fff;font-size:13px;cursor:pointer}
+nav button.active{font-weight:bold;text-decoration:underline}
+.section{display:none}
+.section.active{display:block}
+#installBtn{display:block;background:#fff;color:#018F99;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="left">
+    <img src="/shynone-music/Tati_logo.png" alt="Tati">
+    <h1>Tati</h1>
   </div>
-</a>
-<div class="homeCard" style="padding-top:6px">
-<div style="background:#f0f2f5;border-radius:12px;padding:12px;text-align:left">
-<p id="secretTitle" style="color:#111;font-weight:800;font-size:15px">🔒 Axihundleni</p>
-<p id="secretDesc" style="margin-top:4px">Vulavula nivanhu axihundleni. <a href="#" onclick="openLearnMore();return false;" style="color:#018F99;font-weight:800">Dyondza swo tala →</a></p>
+  <button id="installBtn">Install Tati</button>
+</header>
+
+<div id="centerLogo"><b>TATI</b><span>Your friend. Your helper. Your music.</span></div>
+
+<main>
+  <div id="homeSection" class="section active">
+    <div id="chat">
+      <div class="msg bot">Hi! I'm Tati 💙 How are you today? Ask me anything, or tap Music below to listen.</div>
+    </div>
+    <div id="musicBox">
+      <h3>🎵 Now Playing</h3>
+      <p><b>Tati - Feel Good</b></p>
+      <audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    </div>
+  </div>
+
+  <div id="musicSection" class="section">
+    <h3>🎵 Music</h3><br>
+    <div class="msg bot" style="max-width:100%">Song 1 - Feel Good<br><audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio></div><br>
+    <div class="msg bot" style="max-width:100%">Song 2 - Happy Day<br><audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio></div><br>
+    <div class="msg bot" style="max-width:100%">Song 3 - Chill Vibes<br><audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"></audio></div>
+  </div>
+
+  <div id="aboutSection" class="section">
+    <h3>About Tati</h3><br>
+    <p>Tati is your friend, your helper, and your music. Ask questions, chat, and listen - even offline.</p>
+  </div>
+</main>
+
+<div id="inputBar">
+  <input id="userInput" placeholder="Talk to Tati...">
+  <button onclick="sendMsg()">Send</button>
 </div>
-<div style="margin-top:10px;background:#f0f2f5;border-radius:12px;padding:12px;text-align:left">
-<p id="safeTitle" style="color:#111;font-weight:800;font-size:15px">📦 Caixa Segura</p>
-<p id="safeDesc" style="margin-top:4px">Hlayisa mapapila, mifoto nitinombori ta wena hi ku hlayiseka ka ndhawu yin'we. <a href="./safe.html" style="color:#018F99;font-weight:800">Pfula Caixa Segura →</a></p>
-</div>
-<div style="margin-top:10px;background:#0a192f;border-radius:12px;padding:12px;text-align:left">
-<p id="bannerTitle" style="color:#fff;font-weight:800;font-size:15px">📚 Xikolo xa XiNghezi</p>
-<p style="margin-top:4px;color:#fff"><span id="bannerDesc">Dyondza XiNghezi na Tati siku rin'wana na rin'wana — Siku 1, Siku 2, Siku 3... 3 wa masiku ya mahala, kutani u hakela hi n'hweti.</span> <a id="bannerLink" href="./classroom.html" style="color:#00e676;font-weight:800">Sungula ku Dyondza →</a></p>
-</div>
-<div style="margin-top:10px;background:#fff3cd;border:2px solid #ffcc00;border-radius:12px;padding:12px;text-align:left">
-<p id="earnTitle" style="color:#111;font-weight:800;font-size:15px">💰 Want to earn cash?</p>
-<p style="margin-top:4px;color:#111;font-size:13px"><span id="earnDesc">Help people install Tati + pay for Secret Room / Safe Box. You get 20% commission.</span> <a id="earnLink" href="./jobs.html" style="color:#018F99;font-weight:800">Become a Tati Agent →</a></p>
-</div>
-<div style="height:16px"></div>
-<p style="font-size:12px;color:#999">↓ Scroll down to see all ↓</p>
-</div>
-</div>
-<div class="page hidden" id="chatView"><div id="chat"></div></div>
-<div id="inputArea" class="hidden"><div id="textBox"><textarea id="textInput" placeholder="Message Tati..." rows="1"></textarea></div><button id="sendBtn">✉️</button></div>
-<div id="kbHint">⌨️ Keyboard is built-in inside Tati - CH / EN / PT included. New languages from 🌐 go to keyboard automatically.</div>
-<div id="secretDot"></div>
-<div id="learnBox"><div id="learnBoxInner"><h3>🔒 Secret Room</h3><p style="text-align:center;margin-top:4px"><b>50 MT / month</b> • M-Pesa • Card • GCash</p><p style="margin-top:6px">• Tap 5x at bottom-right corner to open.<br>• Choose Code or Taps to enter.<br>• Chat privately. Files: Phone or Safe Box.</p><div class="unlockChoice"><button id="learnCodeBtn" class="active" onclick="setLearnMode('code')">🔢 Code</button><button id="learnTapBtn" onclick="setLearnMode('tap')">👆 Taps</button></div><div id="learnCodeArea"><input id="learnCode" type="password" inputmode="numeric" maxlength="6" placeholder="••••"><button onclick="unlockFromLearn()">Unlock →</button><p id="learnErr" style="color:red;font-size:12px;text-align:center"></p><button onclick="openPay('learn')" style="background:#0a192f">Pay 50 MT to Get Code →</button><p id="learnCodeShow" style="display:none;background:#0a192f;color:#fff;border-radius:9px;padding:8px;text-align:center;margin-top:5px"></p></div><div id="learnTapArea" class="hidden"><p style="text-align:center">How many taps?</p><div class="tapPick" id="learnTapPick"></div><p id="learnTapInfo" style="text-align:center">You chose: 5 taps</p><button onclick="openPay('learnTap')">Pay 50 MT &amp; Save Taps →</button></div><button onclick="closeLearnMore()" style="background:#eee;color:#111">Close</button></div></div>
-<div id="secretLock"><div id="secretLockBox"><div id="dragHint">🟢 Drag green dot to your spot. Invisible button stays at bottom-right.</div><h3>🔒 Secret Room</h3><p style="margin-top:4px"><b>50 MT / month</b> • Pay first, then code</p><div class="unlockChoice"><button id="lockCodeBtn" class="active" onclick="setLockMode('code')">🔢 Code</button><button id="lockTapBtn" onclick="setLockMode('tap')">👆 Taps</button></div><div id="lockCodeArea"><input id="secretCode" type="password" inputmode="numeric" maxlength="6" placeholder="••••"><button onclick="unlockSecret()">Unlock</button><p id="secretErr" style="color:red;font-size:12px"></p><button onclick="openPay('lock')" style="background:#0a192f">Pay 50 MT to Get Code →</button><p id="secretCodeShow" style="display:none;background:#0a192f;color:#fff;border-radius:9px;padding:8px;text-align:center;margin-top:5px"></p></div><div id="lockTapArea" class="hidden"><p style="text-align:center">How many taps?</p><div class="tapPick" id="lockTapPick"></div><p id="lockTapInfo" style="text-align:center">You chose: 5 taps</p><button onclick="openPay('lockTap')">Pay 50 MT &amp; Save Taps →</button></div><button onclick="closeSecret()" style="background:#eee;color:#111">Close</button></div></div>
-<div id="payBox"><div id="payBoxInner"><h3>💳 Pay 50 MT</h3><p style="text-align:center;margin-top:4px">Pay first, then we give you code.</p><div class="payChoice"><button id="payMpesa" class="active" onclick="setPay('mpesa')">M-Pesa</button><button id="payCard" onclick="setPay('card')">Card</button><button id="payGcash" onclick="setPay('gcash')">GCash</button></div><div id="payMpesaArea"><input id="payPhone" type="tel" placeholder="M-Pesa number: 84 123 4567"></div><div id="payCardArea" class="hidden"><input id="payCardNum" placeholder="Card number"><input id="payCardName" placeholder="Name on card"></div><div id="payGcashArea" class="hidden"><input id="payGcashNum" type="tel" placeholder="GCash number"></div><button id="payNowBtn" onclick="doPay()">Pay 50 MT →</button><p id="payErr" style="color:red;font-size:12px;text-align:center"></p><div id="payWait" class="hidden" style="background:#fff3cd;border-radius:9px;padding:8px;margin-top:6px;text-align:center;font-size:12px">⏳ Approve on your phone.<br><button onclick="confirmPaid()" style="background:#0a192f">I Have Paid - Show My Code →</button></div><div id="payCodeShow" class="hidden" style="background:#0a192f;color:#fff;border-radius:9px;padding:10px;text-align:center;margin-top:6px"></div><button onclick="closePay()" style="background:#eee;color:#111">Close</button></div></div>
-<div id="spotMarker"></div><div id="spotLabel">↕️ Drag me if you want</div>
+
+<nav>
+  <button id="navHome" class="active" onclick="showSection('home')">🏠 Home</button>
+  <button id="navMusic" onclick="showSection('music')">🎵 Music</button>
+  <button id="navAbout" onclick="showSection('about')">ℹ️ About</button>
+</nav>
+
 <script>
-const WORKER_URL="https://tati-server.dilemahluza.workers.dev";
-let chatHistory=[];
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-function addBubble(t,type){var b=document.createElement("div");b.className="bubble "+type;b.innerHTML="<span>"+esc(t)+"</span>";document.getElementById("chat").appendChild(b);var c=document.getElementById("chatView");c.scrollTop=c.scrollHeight}
-function openTextPage(){document.getElementById("homeView").classList.add("hidden");document.getElementById("chatView").classList.remove("hidden");document.getElementById("inputArea").classList.remove("hidden");document.getElementById("textLink").classList.add("active");if(document.getElementById("chat").children.length===0){var t=applyHomeLang(localStorage.getItem("tati_lang")||"Changana");addBubble(t.greet,"tati")}document.getElementById("textInput").focus()}
-async function sendToTati(q){chatHistory.push({role:"user",content:q});addBubble("...","tati");var thinking=document.getElementById("chat").lastChild;try{var res=await fetch(WORKER_URL+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:chatHistory})});var data=await res.json().catch(()=>({}));thinking.remove();if(!res.ok||!data.reply){addBubble("Brain error: "+(data.error||("Worker said "+res.status))+". Check GROQ key in Worker, my friend.","tati");return}var reply=data.reply;chatHistory.push({role:"assistant",content:reply});if(chatHistory.length>20)chatHistory=chatHistory.slice(-20);addBubble(reply,"tati")}catch(e){thinking.remove();addBubble("Sorry, I can't reach my brain right now ("+e.message+"). Check data / Worker URL.","tati")}}
-document.getElementById("sendBtn").onclick=function(){var q=document.getElementById("textInput").value.trim();if(!q)return;addBubble(q,"user");document.getElementById("textInput").value="";sendToTati(q)};
-document.getElementById("textInput").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();document.getElementById("sendBtn").click()}});
-document.getElementById("centerLogo").onclick=function(e){e.stopPropagation();window.open('https://shynoneofficial.github.io/shynone-music/','_blank')};
-var TATI_SEARCH_ITEMS=[
-{title:"🎬 Tati Cinema",desc:"1 Hour Movie • Tuesday 9 PM • Only 30 Days",keys:"cinema movie film sinema",url:"./tati-cinema.html"},
-{title:"💰 Earn Cash - Become Agent",desc:"Help people install Tati, get 20% commission",keys:"earn cash money agent job jobs work",url:"./jobs.html"},
-{title:"🔒 Secret Room",desc:"Private chat, 50 MT / month",keys:"secret room axihundleni private hidden",url:"#secret"},
-{title:"📦 Safe Box",desc:"Keep documents, photos safe",keys:"safe box caixa segura documents photos",url:"./safe.html"},
-{title:"📚 English Classroom",desc:"Learn English every day",keys:"english classroom class school learn xikolo",url:"./classroom.html"},
-{title:"💬 Mabulu - Chats",desc:"Talk to other people",keys:"chat chats mabulu people friends talk",url:"./people.html"},
-{title:"👥 Groups",desc:"Join groups",keys:"group groups mintlawa",url:"./groups.html"},
-{title:"💡 Did You Know?",desc:"Knowledge",keys:"did you know knowledge waswitiva",url:"./knowledge.html"},
-{title:"✨ Create",desc:"Create music",keys:"create hamba music song",url:"./create.html"},
-{title:"🎤 Talk to Tati",desc:"Voice chat with Tati",keys:"talk voice vulavula",url:"./voice.html"}
-];
-function isSecretSearch(q){var clean=(q||"").toLowerCase().replace(/[^a-z]/g,"");return clean==="ejm"||clean==="jemijemi"||clean.indexOf("ejm")>-1;}
-function clearSecretFromMemory(){try{localStorage.removeItem("tati_last_search");localStorage.removeItem("tati_search_history");}catch(e){}var inp=document.getElementById("tatiSearch");if(inp) inp.value="";}
-function saveNormalSearch(q){if(!q) return; if(isSecretSearch(q)) return; try{localStorage.setItem("tati_last_search",q);}catch(e){}}
-function tatiSearchNow(q){var box=document.getElementById("tatiSearchResults");q=(q||"").toLowerCase().trim();if(!q){box.style.display="none";box.innerHTML="";return}var found=TATI_SEARCH_ITEMS.filter(function(it){return it.keys.indexOf(q)>-1||it.title.toLowerCase().indexOf(q)>-1});if(!found.length){box.style.display="block";box.innerHTML="<a>No result for '"+q+"' <small>Try: cinema, earn cash, secret, safe box</small></a>";return}box.innerHTML=found.map(function(it){return "<a href='"+it.url+"' onclick=\"if(this.getAttribute('href')==='#secret'){openLearnMore();return false}\">"+it.title+"<small>"+it.desc+"</small></a>"}).join("");box.style.display="block"}
-function tatiSearchGo(){var input=document.getElementById("tatiSearch");var q=input.value;if(isSecretSearch(q)){clearSecretFromMemory();window.location.replace("./inbox.html");return}saveNormalSearch(q);var box=document.getElementById("tatiSearchResults");var first=box.querySelector("a");if(first&&first.getAttribute("href")&&first.getAttribute("href")!=="#"){goToPage(first.getAttribute("href"));}}
-function goToPage(url){window.location.replace(url);}
-(function(){var input=document.getElementById("tatiSearch");var btn=document.getElementById("tatiSearchBtn");try{var last=localStorage.getItem("tati_last_search")||"";if(last&&!isSecretSearch(last)){input.value=last;}else{input.value="";}}catch(e){input.value="";}if(btn)btn.onclick=function(){tatiSearchGo();};if(input){input.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();tatiSearchGo();}});input.addEventListener("input",function(){if(isSecretSearch(input.value)){try{localStorage.removeItem("tati_last_search");}catch(e){}}tatiSearchNow(input.value);});}})();
-document.addEventListener("click",function(e){var w=document.getElementById("tatiSearchWrap");if(w&&!w.contains(e.target)){var b=document.getElementById("tatiSearchResults");if(b)b.style.display="none"}});
-document.addEventListener("click",function(e){var a=e.target.closest('a[href]');if(!a)return;var href=a.getAttribute("href");if(!href||href==="#"||href.indexOf("http")===0||href.indexOf("javascript")===0)return;if(a.closest("#tatiSearchResults"))return;if(a.id==="earnLink"||a.id==="bannerLink"){return;}e.preventDefault();goToPage(href);});
-function updateGlobeBtn(name){var b=document.getElementById("globeBtn");if(b)b.innerHTML='<span class="langIcon">A文</span> <span style="font-size:18px;line-height:1">▾</span>'}
-var HOME_TEXT={
-"Changana":{title:"👋 Alixeni! Himina Tati, xaka la wena!",sub:"Xaka la wena. Mupfuni wa wena. Vuyimbeleri bya wena.<br>Vulavula na mina, kumbe ya eka Mabulu u vulavula na vanhu van'wana.",secretT:"🔒 Axihundleni",secretD:"Vulavula nivanhu axihundleni. <a href='#' onclick='openLearnMore();return false;' style='color:#018F99;font-weight:800'>Dyondza swo tala →</a>",safeT:"📦 Caixa Segura",safeD:"Hlayisa mapapila, mifoto nitinombori ta wena hi ku hlayiseka ka ndhawu yin'we. <a href='./safe.html' style='color:#018F99;font-weight:800'>Pfula Caixa Segura →</a>",ph:"Message Tati...",greet:"Alixeni! Himina Tati, xaka la wena!",btnChats:"💬 Mabulu",btnText:"💬 Tsalela Tati",btnTalk:"🎤 Vulavula na Tati",btnListen:"👂 Yingisa",btnCreate:"✨ Hamba",btnKnow:"💡 WASWITIVA XANA?",btnGroups:"👥 MINTLAWA",btnClass:"📚 XIKOLO XA XINGHEZI",bannerT:"📚 Xikolo xa XiNghezi",bannerD:"Dyondza XiNghezi na Tati siku rin'wana na rin'wana — Siku 1, Siku 2, Siku 3... 3 wa masiku ya mahala, kutani u hakela hi n'hweti.",bannerL:"Sungula ku Dyondza →",cinemaSub:"1 Hour Movie • Tuesday 9 PM • Only 30 Days",cinemaBtn:"Buy Ticket →",earnT:"💰 U lava ku kuma mali?",earnD:"Pfuna vanhu ku nghenisa Tati + ku hakela Axihundleni / Caixa Segura. U kuma 20% commission.",earnL:"Va Tati Agent →"},
-"Portuguese":{title:"👋 Olá! Olá, eu sou a Tati.",sub:"A tua amiga. A tua ajudante. A tua música.<br>Fala comigo, ou vai a Chats para falar com outras pessoas.",secretT:"🔒 Sala Secreta",secretD:"Conversa privada com as tuas pessoas. <a href='#' onclick='openLearnMore();return false;' style='color:#018F99;font-weight:800'>Saber mais →</a>",safeT:"📦 Caixa Segura",safeD:"Guarda os teus documentos, fotos e contactos em segurança num só lugar. <a href='./safe.html' style='color:#018F99;font-weight:800'>Abrir Caixa Segura →</a>",ph:"Mensagem para Tati...",greet:"Olá! Olá, eu sou a Tati. Como posso ajudar-te hoje, meu amigo?",btnChats:"💬 Conversas",btnText:"💬 Escrever à Tati",btnTalk:"🎤 Falar com a Tati",btnListen:"👂 Ouvir",btnCreate:"✨ Criar",btnKnow:"💡 SABIAS QUE?",btnGroups:"👥 GRUPOS",btnClass:"📚 AULA DE INGLÊS",bannerT:"📚 Aula de Inglês",bannerD:"Aprende Inglês com a Tati todos os dias — Dia 1, Dia 2, Dia 3... 3 dias grátis, depois pagas mensalmente.",bannerL:"Começar a Aprender →",cinemaSub:"Filme de 1 Hora • Terça 21h • Só 30 Dias",cinemaBtn:"Buy Ticket →",earnT:"💰 Queres ganhar dinheiro?",earnD:"Ajuda pessoas a instalar Tati + pagar Sala Secreta / Caixa Segura. Ganhas 20% comissão.",earnL:"Torna-te Agente Tati →"},
-"English":{title:"👋 Hello! Hi, I'm Tati.",sub:"Your friend. Your helper. Your music.<br>Talk to me, or go to Chats to talk to other people.",secretT:"🔒 Secret Room",secretD:"Private chat with your people. <a href='#' onclick='openLearnMore();return false;' style='color:#018F99;font-weight:800'>Learn more →</a>",safeT:"📦 Safe Box",safeD:"Keep your documents, photos & contacts safe in one place. <a href='./safe.html' style='color:#018F99;font-weight:800'>Open Safe Box →</a>",ph:"Message Tati...",greet:"Hello! Hi, I'm Tati. How can I help you today, my friend?",btnChats:"💬 Chats",btnText:"💬 Text Tati",btnTalk:"🎤 Talk to Tati",btnListen:"👂 Listen",btnCreate:"✨ Create",btnKnow:"💡 DID YOU KNOW?",btnGroups:"👥 GROUPS",btnClass:"📚 ENGLISH CLASSROOM",bannerT:"📚 English Classroom",bannerD:"Learn English with Tati every day — Day 1, Day 2, Day 3... 3 days free, then pay monthly.",bannerL:"Start Learning →",cinemaSub:"1 Hour Movie • Tuesday 9 PM • Only 30 Days",cinemaBtn:"Buy Ticket →",earnT:"💰 Want to earn cash?",earnD:"Help people install Tati + pay for Secret Room / Safe Box. You get 20% commission.",earnL:"Become a Tati Agent →"}
-};
-function applyHomeLang(name){var t=HOME_TEXT[name]||HOME_TEXT["English"];document.getElementById("welcomeTitle").innerHTML=t.title;document.getElementById("welcomeSub").innerHTML=t.sub;document.getElementById("secretTitle").textContent=t.secretT;document.getElementById("secretDesc").innerHTML=t.secretD;document.getElementById("safeTitle").textContent=t.safeT;document.getElementById("safeDesc").innerHTML=t.safeD;document.getElementById("textInput").placeholder=t.ph;if(t.btnChats)document.getElementById("chatsBtn").textContent=t.btnChats;if(t.btnText)document.getElementById("textLink").textContent=t.btnText;if(t.btnTalk)document.getElementById("talkLink").textContent=t.btnTalk;if(t.btnListen){var lb=document.getElementById("listenBtn");if(!lb.classList.contains("on"))lb.textContent=t.btnListen;}if(t.btnCreate)document.getElementById("createBtnTop").textContent=t.btnCreate;if(t.btnKnow)document.getElementById("knowPill").textContent=t.btnKnow;if(t.btnGroups)document.getElementById("groupsPill").textContent=t.btnGroups;if(t.bannerT)document.getElementById("bannerTitle").textContent=t.bannerT;if(t.bannerD)document.getElementById("bannerDesc").textContent=t.bannerD;if(t.bannerL)document.getElementById("bannerLink").textContent=t.bannerL;if(t.cinemaSub)document.getElementById("cinemaSub").textContent=t.cinemaSub;if(t.cinemaBtn)document.getElementById("cinemaBtn").textContent=t.cinemaBtn;if(t.earnT)document.getElementById("earnTitle").textContent=t.earnT;if(t.earnD)document.getElementById("earnDesc").textContent=t.earnD;if(t.earnL)document.getElementById("earnLink").textContent=t.earnL;updateGlobeBtn(name);return t;}
-function getAllLanguages(){return["Changana","Portuguese","English","Zulu","Siswati","Cebuano","Tagalog","Afrikaans","Spanish","French","German","Italian","Swahili","Shona","Xhosa","Sesotho","Sepedi","Northern Sotho","Southern Sotho","Tsonga","Ronga","Hindi","Arabic","Chinese (Simplified)","Chinese (Traditional)","Japanese","Korean","Russian","Dutch","Polish"]}
-var ALL_LANGS=getAllLanguages();
-function renderLang(list){var el=document.getElementById("langList");el.innerHTML="";list.forEach(function(n){var d=document.createElement("div");d.textContent="🗣️ "+n;if(n===(localStorage.getItem("tati_lang")||"Changana"))d.textContent="✅ "+n+" — Selected";d.onclick=function(){pickLang(n)};el.appendChild(d)})}
-function filterLang(){var q=document.getElementById("langSearch").value.toLowerCase();renderLang(ALL_LANGS.filter(function(n){return n.toLowerCase().indexOf(q)>-1}))}
-function toggleLangMenu(e){if(e)e.stopPropagation();var m=document.getElementById("langMenu");var open=m.style.display==="block";m.style.display=open?"none":"block";if(!open){renderLang(ALL_LANGS);setTimeout(function(){document.getElementById("langSearch").focus()},50)}}
-function pickLang(name){localStorage.setItem("tati_lang",name);localStorage.setItem("tati_lang_name",name);document.getElementById("langMenu").style.display="none";applyHomeLang(name);alert("Language set to: "+name)}
-var savedLang=localStorage.getItem("tati_lang")||"Changana";if(!localStorage.getItem("tati_lang")){localStorage.setItem("tati_lang","Changana");localStorage.setItem("tati_lang_name","Changana");}applyHomeLang(savedLang);
-document.addEventListener("click",function(e){var m=document.getElementById("langMenu");if(m&&m.style.display==="block"&&!e.target.closest("#langMenu")&&e.target.id!=="globeBtn"){m.style.display="none"}});
-function getSecretCfg(){try{var c=JSON.parse(localStorage.getItem("tati_secret_cfg")||'{}');return{mode:c.mode||"code",taps:c.taps||5,code:c.code||"",paid:c.paid||false}}catch(e){return{mode:"code",taps:5,code:"",paid:false}}}
-function saveSecretCfg(c){try{localStorage.setItem("tati_secret_cfg",JSON.stringify(c))}catch(e){}}
-let tapCount=0,tapTimer=null,lastTapAt=0,dotStartX=0,dotStartY=0,dotMoved=false;
-function doSecretTap(){var now=Date.now(); if(now-lastTapAt<80) return; lastTapAt=now; var cfg=getSecretCfg(); tapCount++; clearTimeout(tapTimer); tapTimer=setTimeout(function(){tapCount=0},2500); if(tapCount>=cfg.taps){tapCount=0; if(cfg.mode==="tap"&&cfg.paid){window.location.replace("./secret-room.html");}else{openSecretLock()}}}
-var dotEl=document.getElementById("secretDot");
-dotEl.addEventListener("touchstart",function(e){var t=e.touches[0];dotStartX=t.clientX;dotStartY=t.clientY;dotMoved=false},{passive:true});
-dotEl.addEventListener("touchmove",function(e){var t=e.touches[0];if(Math.abs(t.clientX-dotStartX)>10||Math.abs(t.clientY-dotStartY)>10){dotMoved=true;tapCount=0}}, {passive:true});
-dotEl.addEventListener("touchend",function(e){if(dotMoved) return; doSecretTap()},{passive:true});
-dotEl.addEventListener("click",function(e){if(e.detail===0) return; doSecretTap()});
-function openSecretLock(){document.getElementById("secretLock").style.display="flex";}
-function unlockSecret(){var cfg=getSecretCfg();if(!cfg.paid){document.getElementById("secretErr").textContent="You must pay first to get a code.";return}var v=document.getElementById("secretCode").value.trim();if(v&&v===cfg.code){document.getElementById("secretLock").style.display="none";window.location.replace("./secret-room.html")}else{document.getElementById("secretErr").textContent="Wrong code. Try again."}}
-function closeSecret(){document.getElementById("secretLock").style.display="none";}
-function openLearnMore(){document.getElementById("learnBox").style.display="flex";}
-function closeLearnMore(){document.getElementById("learnBox").style.display="none";}
-function unlockFromLearn(){var cfg=getSecretCfg();if(!cfg.paid){document.getElementById("learnErr").textContent="You must pay first to get a code.";return}var v=document.getElementById("learnCode").value.trim();if(v&&v===cfg.code){closeLearnMore();window.location.replace("./secret-room.html");}else{document.getElementById("learnErr").textContent="Wrong code. Try again.";}}
-var learnMode="code",lockMode="code",learnTaps=5,lockTaps=5;
-function setLearnMode(m){learnMode=m;document.getElementById("learnCodeBtn").classList.toggle("active",m==="code");document.getElementById("learnTapBtn").classList.toggle("active",m==="tap");document.getElementById("learnCodeArea").classList.toggle("hidden",m!=="code");document.getElementById("learnTapArea").classList.toggle("hidden",m!=="tap");}
-function setLockMode(m){lockMode=m;document.getElementById("lockCodeBtn").classList.toggle("active",m==="code");document.getElementById("lockTapBtn").classList.toggle("active",m==="tap");document.getElementById("lockCodeArea").classList.toggle("hidden",m!=="code");document.getElementById("lockTapArea").classList.toggle("hidden",m!=="tap");}
-var payFrom="",payMethod="mpesa";
-function openPay(from){payFrom=from;document.getElementById("payBox").style.display="flex";}
-function closePay(){document.getElementById("payBox").style.display="none";}
-function setPay(m){payMethod=m;document.getElementById("payMpesa").classList.toggle("active",m==="mpesa");document.getElementById("payCard").classList.toggle("active",m==="card");document.getElementById("payGcash").classList.toggle("active",m==="gcash");document.getElementById("payMpesaArea").classList.toggle("hidden",m!=="mpesa");document.getElementById("payCardArea").classList.toggle("hidden",m!=="card");document.getElementById("payGcashArea").classList.toggle("hidden",m!=="gcash");}
-function doPay(){document.getElementById("payWait").classList.remove("hidden");}
-function confirmPaid(){var code=String(Math.floor(1000+Math.random()*9000));var cfg=getSecretCfg();cfg.code=code;cfg.paid=true;cfg.mode="code";saveSecretCfg(cfg);var el=document.getElementById("payCodeShow");el.classList.remove("hidden");el.innerHTML="✅ Payment received!<br>Your Code is:<br><b style='font-size:22px;letter-spacing:5px'>"+code+"</b><br>Write it down.<br><button onclick='goAfterPay()' style='background:#018F99;margin-top:6px'>Enter With Code →</button>";}
-function goAfterPay(){closePay();closeLearnMore();closeSecret();window.location.replace("./secret-room.html");}
-var listenRec=null,listenOn=false;
-function toggleListenMain(){if(listenOn){if(listenRec)listenRec.stop();return}var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Listen not supported here. Try Chrome on Android.");return}listenRec=new SR();listenRec.lang="pt-PT";listenRec.continuous=true;listenRec.interimResults=true;listenRec.onstart=function(){listenOn=true;var btn=document.getElementById("listenBtn");btn.textContent="👂 Listening";btn.classList.add("on")};listenRec.onend=function(){listenOn=false;var btn=document.getElementById("listenBtn");btn.textContent="👂 Listen";btn.classList.remove("on")};listenRec.start()}
-</script>
-<script>
-// TATI PWA - Installable + Offline
-if('serviceWorker' in navigator){
-  window.addEventListener('load', function(){
-    navigator.serviceWorker.register('./sw.js').catch(function(e){});
-  });
+function showSection(name){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(name==='home'){document.getElementById('homeSection').classList.add('active');document.getElementById('navHome').classList.add('active');}
+  if(name==='music'){document.getElementById('musicSection').classList.add('active');document.getElementById('navMusic').classList.add('active');}
+  if(name==='about'){document.getElementById('aboutSection').classList.add('active');document.getElementById('navAbout').classList.add('active');}
 }
-let tatiInstallPrompt = null;
-window.addEventListener('beforeinstallprompt', function(e){
+function sendMsg(){
+  const inp=document.getElementById('userInput');
+  const text=inp.value.trim();
+  if(!text) return;
+  const chat=document.getElementById('chat');
+  chat.innerHTML+='<div class="msg user">'+text+'</div>';
+  inp.value='';
+  setTimeout(()=>{
+    let reply="I'm here for you 💙 Tell me more!";
+    const t=text.toLowerCase();
+    if(t.includes('hi')||t.includes('hello')) reply="Hi! How are you? I'm happy to see you 😊";
+    if(t.includes('sad')||t.includes('tired')) reply="I'm sorry you feel like that. I'm here. Want to listen to some music to feel better?";
+    if(t.includes('music')) reply="Tap Music below and press play! 🎵";
+    if(t.includes('who are you')) reply="I'm Tati - your friend, your helper, your music!";
+    chat.innerHTML+='<div class="msg bot">'+reply+'</div>';
+  },500);
+}
+document.getElementById('userInput').addEventListener('keydown',e=>{if(e.key==='Enter') sendMsg();});
+
+// Install button - FIXED FOR PHONE - ALWAYS SHOWS
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
-  tatiInstallPrompt = e;
-  if(!document.getElementById('installTatiBtn')){
-    var b = document.createElement('button');
-    b.id = 'installTatiBtn';
-    b.textContent = '📲 Install Tati';
-    b.style.cssText = 'position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:99999;background:#018F99;color:#fff;border:none;padding:12px 20px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer';
-    b.onclick = function(){
-      if(tatiInstallPrompt){ tatiInstallPrompt.prompt(); tatiInstallPrompt.userChoice.then(function(){ tatiInstallPrompt=null; b.remove(); }); }
-    };
-    document.body.appendChild(b);
+  deferredPrompt = e;
+});
+document.getElementById('installBtn').addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+  } else {
+    const isIPhone = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    if (isIPhone) {
+      alert("To install Tati on iPhone:\n\n1. Tap Share button (square with arrow up)\n2. Scroll down\n3. Tap Add to Home Screen\n4. Tap Add");
+    } else {
+      alert("To install Tati on Android:\n\n1. Tap Chrome menu ⋮ (3 dots top-right)\n2. Tap Add to Home screen\n3. Tap Install\n\nThen open Tati from your Home Screen icon.");
+    }
   }
 });
-window.addEventListener('appinstalled', function(){ var b=document.getElementById('installTatiBtn'); if(b) b.remove(); });
+
+// Service Worker - OFFLINE
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('/shynone-music/sw.js').then(()=>console.log('Tati SW OK')).catch(e=>console.log('SW fail',e));
+  });
+}
 </script>
-</body></html>
+</body>
+</html>
