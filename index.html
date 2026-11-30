@@ -2,6 +2,15 @@
 <html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tati - SHYNONE MUSIC</title>
+<!-- TATI PWA - Installable App -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#018F99">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tati">
+<link rel="apple-touch-icon" href="./Tati_logo.png">
+<link rel="icon" href="./Tati_logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,sans-serif}
 html,body{width:100%;min-height:100dvh;background:#fff;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -213,8 +222,8 @@ function isSecretSearch(q){var clean=(q||"").toLowerCase().replace(/[^a-z]/g,"")
 function clearSecretFromMemory(){try{localStorage.removeItem("tati_last_search");localStorage.removeItem("tati_search_history");}catch(e){}var inp=document.getElementById("tatiSearch");if(inp) inp.value="";}
 function saveNormalSearch(q){if(!q) return; if(isSecretSearch(q)) return; try{localStorage.setItem("tati_last_search",q);}catch(e){}}
 function tatiSearchNow(q){var box=document.getElementById("tatiSearchResults");q=(q||"").toLowerCase().trim();if(!q){box.style.display="none";box.innerHTML="";return}var found=TATI_SEARCH_ITEMS.filter(function(it){return it.keys.indexOf(q)>-1||it.title.toLowerCase().indexOf(q)>-1});if(!found.length){box.style.display="block";box.innerHTML="<a>No result for '"+q+"' <small>Try: cinema, earn cash, secret, safe box</small></a>";return}box.innerHTML=found.map(function(it){return "<a href='"+it.url+"' onclick=\"if(this.getAttribute('href')==='#secret'){openLearnMore();return false}\">"+it.title+"<small>"+it.desc+"</small></a>"}).join("");box.style.display="block"}
-function tatiSearchGo(){var input=document.getElementById("tatiSearch");var q=input.value;if(isSecretSearch(q)){clearSecretFromMemory();window.location.href="./inbox.html";return}saveNormalSearch(q);var box=document.getElementById("tatiSearchResults");var first=box.querySelector("a");if(first&&first.getAttribute("href")&&first.getAttribute("href")!=="#"){goToPage(first.getAttribute("href"));}}
-function goToPage(url){try{history.pushState(null,"","./index.html");}catch(e){}window.location.href=url;}
+function tatiSearchGo(){var input=document.getElementById("tatiSearch");var q=input.value;if(isSecretSearch(q)){clearSecretFromMemory();window.location.replace("./inbox.html");return}saveNormalSearch(q);var box=document.getElementById("tatiSearchResults");var first=box.querySelector("a");if(first&&first.getAttribute("href")&&first.getAttribute("href")!=="#"){goToPage(first.getAttribute("href"));}}
+function goToPage(url){window.location.replace(url);}
 (function(){var input=document.getElementById("tatiSearch");var btn=document.getElementById("tatiSearchBtn");try{var last=localStorage.getItem("tati_last_search")||"";if(last&&!isSecretSearch(last)){input.value=last;}else{input.value="";}}catch(e){input.value="";}if(btn)btn.onclick=function(){tatiSearchGo();};if(input){input.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();tatiSearchGo();}});input.addEventListener("input",function(){if(isSecretSearch(input.value)){try{localStorage.removeItem("tati_last_search");}catch(e){}}tatiSearchNow(input.value);});}})();
 document.addEventListener("click",function(e){var w=document.getElementById("tatiSearchWrap");if(w&&!w.contains(e.target)){var b=document.getElementById("tatiSearchResults");if(b)b.style.display="none"}});
 document.addEventListener("click",function(e){var a=e.target.closest('a[href]');if(!a)return;var href=a.getAttribute("href");if(!href||href==="#"||href.indexOf("http")===0||href.indexOf("javascript")===0)return;if(a.closest("#tatiSearchResults"))return;if(a.id==="earnLink"||a.id==="bannerLink"){return;}e.preventDefault();goToPage(href);});
@@ -236,18 +245,18 @@ document.addEventListener("click",function(e){var m=document.getElementById("lan
 function getSecretCfg(){try{var c=JSON.parse(localStorage.getItem("tati_secret_cfg")||'{}');return{mode:c.mode||"code",taps:c.taps||5,code:c.code||"",paid:c.paid||false}}catch(e){return{mode:"code",taps:5,code:"",paid:false}}}
 function saveSecretCfg(c){try{localStorage.setItem("tati_secret_cfg",JSON.stringify(c))}catch(e){}}
 let tapCount=0,tapTimer=null,lastTapAt=0,dotStartX=0,dotStartY=0,dotMoved=false;
-function doSecretTap(){var now=Date.now(); if(now-lastTapAt<80) return; lastTapAt=now; var cfg=getSecretCfg(); tapCount++; clearTimeout(tapTimer); tapTimer=setTimeout(function(){tapCount=0},2500); if(tapCount>=cfg.taps){tapCount=0; if(cfg.mode==="tap"&&cfg.paid){window.location.href="./secret-room.html";}else{openSecretLock()}}}
+function doSecretTap(){var now=Date.now(); if(now-lastTapAt<80) return; lastTapAt=now; var cfg=getSecretCfg(); tapCount++; clearTimeout(tapTimer); tapTimer=setTimeout(function(){tapCount=0},2500); if(tapCount>=cfg.taps){tapCount=0; if(cfg.mode==="tap"&&cfg.paid){window.location.replace("./secret-room.html");}else{openSecretLock()}}}
 var dotEl=document.getElementById("secretDot");
 dotEl.addEventListener("touchstart",function(e){var t=e.touches[0];dotStartX=t.clientX;dotStartY=t.clientY;dotMoved=false},{passive:true});
 dotEl.addEventListener("touchmove",function(e){var t=e.touches[0];if(Math.abs(t.clientX-dotStartX)>10||Math.abs(t.clientY-dotStartY)>10){dotMoved=true;tapCount=0}}, {passive:true});
 dotEl.addEventListener("touchend",function(e){if(dotMoved) return; doSecretTap()},{passive:true});
 dotEl.addEventListener("click",function(e){if(e.detail===0) return; doSecretTap()});
 function openSecretLock(){document.getElementById("secretLock").style.display="flex";}
-function unlockSecret(){var cfg=getSecretCfg();if(!cfg.paid){document.getElementById("secretErr").textContent="You must pay first to get a code.";return}var v=document.getElementById("secretCode").value.trim();if(v&&v===cfg.code){document.getElementById("secretLock").style.display="none";window.location.href="./secret-room.html"}else{document.getElementById("secretErr").textContent="Wrong code. Try again."}}
+function unlockSecret(){var cfg=getSecretCfg();if(!cfg.paid){document.getElementById("secretErr").textContent="You must pay first to get a code.";return}var v=document.getElementById("secretCode").value.trim();if(v&&v===cfg.code){document.getElementById("secretLock").style.display="none";window.location.replace("./secret-room.html")}else{document.getElementById("secretErr").textContent="Wrong code. Try again."}}
 function closeSecret(){document.getElementById("secretLock").style.display="none";}
 function openLearnMore(){document.getElementById("learnBox").style.display="flex";}
 function closeLearnMore(){document.getElementById("learnBox").style.display="none";}
-function unlockFromLearn(){var cfg=getSecretCfg();if(!cfg.paid){document.getElementById("learnErr").textContent="You must pay first to get a code.";return}var v=document.getElementById("learnCode").value.trim();if(v&&v===cfg.code){closeLearnMore();window.location.href="./secret-room.html";}else{document.getElementById("learnErr").textContent="Wrong code. Try again.";}}
+function unlockFromLearn(){var cfg=getSecretCfg();if(!cfg.paid){document.getElementById("learnErr").textContent="You must pay first to get a code.";return}var v=document.getElementById("learnCode").value.trim();if(v&&v===cfg.code){closeLearnMore();window.location.replace("./secret-room.html");}else{document.getElementById("learnErr").textContent="Wrong code. Try again.";}}
 var learnMode="code",lockMode="code",learnTaps=5,lockTaps=5;
 function setLearnMode(m){learnMode=m;document.getElementById("learnCodeBtn").classList.toggle("active",m==="code");document.getElementById("learnTapBtn").classList.toggle("active",m==="tap");document.getElementById("learnCodeArea").classList.toggle("hidden",m!=="code");document.getElementById("learnTapArea").classList.toggle("hidden",m!=="tap");}
 function setLockMode(m){lockMode=m;document.getElementById("lockCodeBtn").classList.toggle("active",m==="code");document.getElementById("lockTapBtn").classList.toggle("active",m==="tap");document.getElementById("lockCodeArea").classList.toggle("hidden",m!=="code");document.getElementById("lockTapArea").classList.toggle("hidden",m!=="tap");}
@@ -257,8 +266,32 @@ function closePay(){document.getElementById("payBox").style.display="none";}
 function setPay(m){payMethod=m;document.getElementById("payMpesa").classList.toggle("active",m==="mpesa");document.getElementById("payCard").classList.toggle("active",m==="card");document.getElementById("payGcash").classList.toggle("active",m==="gcash");document.getElementById("payMpesaArea").classList.toggle("hidden",m!=="mpesa");document.getElementById("payCardArea").classList.toggle("hidden",m!=="card");document.getElementById("payGcashArea").classList.toggle("hidden",m!=="gcash");}
 function doPay(){document.getElementById("payWait").classList.remove("hidden");}
 function confirmPaid(){var code=String(Math.floor(1000+Math.random()*9000));var cfg=getSecretCfg();cfg.code=code;cfg.paid=true;cfg.mode="code";saveSecretCfg(cfg);var el=document.getElementById("payCodeShow");el.classList.remove("hidden");el.innerHTML="✅ Payment received!<br>Your Code is:<br><b style='font-size:22px;letter-spacing:5px'>"+code+"</b><br>Write it down.<br><button onclick='goAfterPay()' style='background:#018F99;margin-top:6px'>Enter With Code →</button>";}
-function goAfterPay(){closePay();closeLearnMore();closeSecret();window.location.href="./secret-room.html";}
+function goAfterPay(){closePay();closeLearnMore();closeSecret();window.location.replace("./secret-room.html");}
 var listenRec=null,listenOn=false;
 function toggleListenMain(){if(listenOn){if(listenRec)listenRec.stop();return}var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Listen not supported here. Try Chrome on Android.");return}listenRec=new SR();listenRec.lang="pt-PT";listenRec.continuous=true;listenRec.interimResults=true;listenRec.onstart=function(){listenOn=true;var btn=document.getElementById("listenBtn");btn.textContent="👂 Listening";btn.classList.add("on")};listenRec.onend=function(){listenOn=false;var btn=document.getElementById("listenBtn");btn.textContent="👂 Listen";btn.classList.remove("on")};listenRec.start()}
+</script>
+<script>
+// TATI PWA - Installable + Offline
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(e){});
+  });
+}
+let tatiInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault();
+  tatiInstallPrompt = e;
+  if(!document.getElementById('installTatiBtn')){
+    var b = document.createElement('button');
+    b.id = 'installTatiBtn';
+    b.textContent = '📲 Install Tati';
+    b.style.cssText = 'position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:99999;background:#018F99;color:#fff;border:none;padding:12px 20px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer';
+    b.onclick = function(){
+      if(tatiInstallPrompt){ tatiInstallPrompt.prompt(); tatiInstallPrompt.userChoice.then(function(){ tatiInstallPrompt=null; b.remove(); }); }
+    };
+    document.body.appendChild(b);
+  }
+});
+window.addEventListener('appinstalled', function(){ var b=document.getElementById('installTatiBtn'); if(b) b.remove(); });
 </script>
 </body></html>
