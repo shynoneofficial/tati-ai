@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.shynoneofficial.twa",
+        "sha256_cert_fingerprints": ["51:56:FF:38:2E:CB:C5:56:F5:3E:C0:C5:BE:C7:FF:75:58:4E:8A:37:A7:CF:31:C7:32:EB:2E:D9:1E:21:C2:39"]
+      }
+    }]
