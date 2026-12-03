@@ -1,5 +1,5 @@
 const CACHE = "tati-v4";
-const BASE = "/shynone-music/";
+const BASE = "/tati-ai/";
 
 self.addEventListener("install", e => {
   e.waitUntil(
