@@ -121,6 +121,7 @@ body{display:flex;flex-direction:column;min-height:100dvh;background:#fff;overfl
 #bottomNav a.active,#bottomNav button.active{color:#018F99}
 #bottomNav span.ic{font-size:20px;line-height:1}
 #trustNote{font-size:11px;color:#555;background:#fff3cd;border:1px solid #ffd966;border-radius:10px;padding:8px;margin-top:10px;line-height:1.4;text-align:left}
+#logoFallback{display:none;width:52px;height:52px;border-radius:12px;background:#018F99;color:#fff;align-items:center;justify-content:center;font-weight:900;font-size:22px;flex-shrink:0}
 @media(max-width:640px){
 #cinemaBanner{width:100vw!important;max-width:100vw!important;margin:4px -12px 14px!important;border-radius:0!important;height:auto!important;display:flex;flex-direction:column}
 #cinemaBanner .posterBg{position:absolute;inset:0}
@@ -132,7 +133,7 @@ body{display:flex;flex-direction:column;min-height:100dvh;background:#fff;overfl
 }
 </style></head><body>
 <div id="header">
-<div id="headerLeft"><img id="avatar" src="./Tati_logo.png" onerror="this.src='./Tate.jpg'" onclick="goHome()"><button id="homeBtnTop" onclick="goHome()">🏠 Home</button></div>
+<div id="headerLeft"><img id="avatar" src="./Tati_logo.png" onerror="this.onerror=null;this.src='./Tate.jpg';this.onerror=function(){this.style.display='none';document.getElementById('logoFallback').style.display='flex'}}" onclick="goHome()"><div id="logoFallback" onclick="goHome()">T</div><button id="homeBtnTop" onclick="goHome()">🏠 Home</button></div>
 <div id="centerLogo"><b>SHYNONE</b><br><i>MUSIC</i></div>
 <div id="headerRight">
 <a class="topBtn" id="pagesBtn" href="./pages.html"><span class="pageIcon">≡</span> <span id="pagesLabel">Pages</span></a>
@@ -287,7 +288,12 @@ var listenRec=null,listenOn=false;
 function toggleListenMain(){if(listenOn){if(listenRec)listenRec.stop();return}var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){showToast("Listen not supported here. Try Chrome on Android.");return}listenRec=new SR();listenRec.lang="pt-PT";listenRec.continuous=true;listenRec.interimResults=true;listenRec.onstart=function(){listenOn=true;var btn=document.getElementById("listenBtn");btn.textContent="👂 Listening";btn.classList.add("on")};listenRec.onend=function(){listenOn=false;var btn=document.getElementById("listenBtn");var lang=localStorage.getItem("tati_lang")||"English";var t=HOME_TEXT[lang]||HOME_TEXT["English"];btn.textContent=t.btnListen||"👂 Listen";btn.classList.remove("on")};listenRec.start()}
 </script>
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load', function(){navigator.serviceWorker.register('./sw.js').catch(function(e){});});}
+// FIXED OFFLINE - works even if sw.js is missing on GitHub - ONLY FIX HERE
+if('serviceWorker' in navigator){window.addEventListener('load', function(){
+  var swCode="self.addEventListener('install',function(e){e.waitUntil(caches.open('tati-v1').then(function(c){return c.addAll(['./','./index.html','./manifest.json','./Tati_logo.png'])}))});self.addEventListener('fetch',function(e){e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request).then(function(res){var copy=res.clone();caches.open('tati-v1').then(function(c){c.put(e.request,copy)});return res}).catch(function(){return caches.match('./index.html')})}))});";
+  var blob=new Blob([swCode],{type:'text/javascript'}); var swUrl=URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl).catch(function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); });
+});}
 let tatiInstallPrompt=null;
 window.addEventListener('beforeinstallprompt', function(e){e.preventDefault();tatiInstallPrompt=e;});
 function hideInstallBtn(){var b=document.getElementById('installTatiBtn');if(b) b.style.display='none';}
