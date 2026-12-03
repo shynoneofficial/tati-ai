@@ -315,5 +315,9 @@ if(installBtn){installBtn.addEventListener('click', function(){showInstallPopup(
 document.getElementById('installPopup').addEventListener('click', function(e){if(e.target.id==='installPopup') closeInstallPopup();});
 window.addEventListener('appinstalled', function(){hideInstallBtn();});
 setTimeout(function(){if(isInstalled()) hideInstallBtn();},1000);
+</script><script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+}
 </script>
 </body></html>
