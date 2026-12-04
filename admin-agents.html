@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Agents Work - Admin Only</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,sans-serif}
+body{background:#f6f3ee;min-height:100dvh;display:flex;flex-direction:column}
+#header{height:64px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:3px solid #0a192f;position:sticky;top:0;z-index:100}
+#header b{font-size:16px}
+#header a{text-decoration:none;color:#111;font-weight:800;font-size:13px;background:#f0f2f5;padding:8px 12px;border-radius:10px}
+#topStats{display:flex;gap:8px;padding:12px}
+.stat{flex:1;background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.stat b{font-size:20px;display:block}.stat span{font-size:11px;color:#667781}
+#list{padding:0 12px;display:flex;flex-direction:column;gap:10px;padding-bottom:80px}
+.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.08);border-left:5px solid #018F99}
+.cardTop{display:flex;gap:10px;align-items:center}
+.avatar{width:48px;height:48px;border-radius:50%;background:#0a192f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;flex-shrink:0}
+.cardTop b{font-size:15px}.cardTop small{color:#667781;font-size:12px;display:block}
+.info{background:#f6f3ee;border-radius:10px;padding:10px;font-size:13px;line-height:1.6}
+.btnRow{display:flex;gap:8px;margin-top:10px}
+.btnRow button{flex:1;padding:10px;border:none;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer}
+.payBtn{background:#00a884;color:#fff}.detailBtn{background:#0a192f;color:#fff}
+#lock{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:999;display:flex;align-items:center;justify-content:center;padding:12px}
+#lockBox{background:#fff;padding:18px;border-radius:16px;width:300px;max-width:92vw;text-align:center}
+#lockBox input{width:100%;padding:11px;font-size:18px;text-align:center;letter-spacing:6px;border:2px solid #0a192f;border-radius:10px;margin:8px 0}
+#lockBox button{width:100%;padding:11px;border:none;border-radius:10px;background:#018F99;color:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.saleRow{font-size:12px;padding:6px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between}
+.hidden{display:none!important}
+</style></head><body>
+<div id="header"><b>👥 AGENTS WORK</b><span id="bell">💰 0</span><a href="./index.html">← Home</a></div>
+<div id="topStats"><div class="stat"><b id="countAgents">0</b><span>AGENTS</span></div><div class="stat"><b id="totalHelped">0</b><span>PEOPLE HELPED</span></div><div class="stat"><b id="totalToPay">0</b><span>TO PAY FRIDAY</span></div></div>
+<div id="list"></div>
+<div id="lock"><div id="lockBox"><h3>🔒 Admin Only</h3><p style="font-size:13px;color:#555;margin:6px 0">Enter Admin Code</p><input id="adminCode" type="password" inputmode="numeric" maxlength="6" placeholder="••••"><p id="lockErr" style="color:red;font-size:12px"></p><button onclick="unlock()">Unlock →</button></div></div>
+<script>
+var ADMIN_CODE="8219";
+const WORKER_URL="https://tati-server.dilemahluza.workers.dev";
+function unlock(){var v=document.getElementById("adminCode").value.trim(); if(v===ADMIN_CODE){document.getElementById("lock").style.display="none"; load();} else document.getElementById("lockErr").textContent="Wrong code.";}
+document.getElementById("adminCode").addEventListener("keydown",function(e){if(e.key==="Enter")unlock()});
+async function load(){
+  try{
+    var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"get_all_agent_stats"})});
+    var d=await res.json(); if(!d.ok) return;
+    document.getElementById("countAgents").textContent=d.agents.length;
+    document.getElementById("totalHelped").textContent=d.agents.reduce((s,a)=>s+a.count,0);
+    document.getElementById("totalToPay").textContent=d.grandTotalToPay;
+    document.getElementById("bell").textContent="💰 "+d.grandTotalToPay;
+    var list=document.getElementById("list");
+    if(!d.agents.length){list.innerHTML="<div style='background:#fff;padding:20px;border-radius:14px;text-align:center;color:#667781'>No approved agents yet.</div>";return;}
+    list.innerHTML=d.agents.map(function(a){
+      var letter=(a.name||"?").charAt(0).toUpperCase();
+      var salesHtml=a.sales.map(function(s){return "<div class='saleRow'><span>"+new Date(s.at).toLocaleDateString()+" • "+(s.product||"Sale")+" • "+s.amount+"</span><span>+ "+s.commission+" "+(s.paid?"✅":"⏳")+"</span></div>";}).join("") || "<div style='font-size:12px;color:#999'>No sales yet</div>";
+      return "<div class='card'><div class='cardTop'><div class='avatar'>"+letter+"</div><div><b>"+a.name+" • "+a.code+"</b><small>"+(a.country||"")+" • "+(a.area||"")+" • 📞 "+a.phone+"</small></div></div>"
+      +"<div class='info' style='margin-top:10px'>👥 Helped: <b>"+a.count+" people</b><br>💰 Total sales: <b>"+a.totalSales+"</b><br>💵 Commission (20%): <b>"+a.totalCommission+"</b><br>⏳ <b>TO PAY FRIDAY: "+a.unpaid+"</b><br>💳 Pay via: "+(a.payMethod||"-")+" - "+(a.payDetail||"-")+"</div>"
+      +"<div style='margin-top:10px'>"+salesHtml+"</div>"
+      +"<div class='btnRow'><button class='payBtn' onclick=\"markPaid('"+a.code+"')\">✅ Mark Paid Friday</button><button class='detailBtn' onclick=\"copyPay('"+a.name+"','"+a.code+"','"+a.unpaid+"','"+(a.payMethod||"")+"','"+(a.payDetail||"")+"')\">📋 Copy Pay Info</button></div></div>";
+    }).join("");
+  }catch(e){}
+}
+async function markPaid(code){ if(!confirm("Did you pay "+code+"? This will mark all his sales as PAID.")) return; await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"mark_agent_paid",agentCode:code})}); alert("✅ Marked paid."); load(); }
+function copyPay(name,code,unpaid,method,detail){ navigator.clipboard.writeText("Pay "+name+" ("+code+") : "+unpaid+" via "+method+" - "+detail); alert("Copied pay info for "+name); }
+</script></body></html>
