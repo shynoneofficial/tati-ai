@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>My Dashboard - Tati Agent</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,sans-serif}
+body{background:#f6f3ee;padding-bottom:30px}
+.topbar{background:#0a192f;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.topbar a{color:#fff;text-decoration:none;font-weight:800;font-size:14px}
+.logo{font-size:22px;font-weight:900}.logo span{color:#00a884}
+.wrap{max-width:560px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card h2{font-size:18px}.card p{font-size:14px;color:#333;line-height:1.5;margin-top:6px}
+label{font-size:12px;font-weight:800;color:#667781;display:block;margin:10px 0 4px}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;outline:none}
+.btn{display:block;width:100%;padding:13px;border:none;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;text-align:center;margin-top:12px}
+.btn-green{background:#00a884;color:#fff}.btn-dark{background:#0a192f;color:#fff}
+.stats{display:flex;gap:8px}.stat{flex:1;background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.stat b{font-size:20px;display:block}.stat span{font-size:11px;color:#667781}
+.sale{background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);display:flex;justify-content:space-between;align-items:center}
+.sale b{font-size:14px}.sale small{color:#667781;font-size:12px;display:block}
+.paid{color:#00a884;font-weight:800;font-size:12px}.unpaid{color:#e53935;font-weight:800;font-size:12px}
+.hidden{display:none!important}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.keypad button{padding:14px;border:none;border-radius:12px;background:#f0f2f5;font-size:20px;font-weight:800;cursor:pointer}
+.dots{font-size:28px;letter-spacing:6px;text-align:center;margin:8px 0;min-height:36px}
+.choiceRow{display:flex;gap:8px}.choiceRow button{flex:1}
+</style></head><body>
+<div class="topbar"><a href="./index.html">←</a><div class="logo">Tati<span>.</span></div><div style="flex:1"></div><a href="./jobs.html">Jobs</a></div>
+<div class="wrap">
+<div class="card" id="loginCard"><h2>🔒 My Agent Dashboard - Login</h2><p>Log in with your Agent Code + Password from any phone.</p>
+<label>YOUR AGENT CODE</label><input id="codeInput" placeholder="Ex: JEMI-482">
+<label>YOUR PASSWORD</label>
+<div class="choiceRow"><button class="btn btn-dark" onclick="showLoginType('tap')">🔢 Tap PIN</button><button class="btn btn-dark" onclick="showLoginType('type')">⌨️ Type</button></div>
+<div id="loginTap" class="hidden"><div class="dots" id="loginDots">• • •</div><div class="keypad"><button onclick="loginTapNum('1')">1</button><button onclick="loginTapNum('2')">2</button><button onclick="loginTapNum('3')">3</button><button onclick="loginTapNum('4')">4</button><button onclick="loginTapNum('5')">5</button><button onclick="loginTapNum('6')">6</button><button onclick="loginTapNum('7')">7</button><button onclick="loginTapNum('8')">8</button><button onclick="loginTapNum('9')">9</button><button onclick="loginTapBack()">⌫</button><button onclick="loginTapNum('0')">0</button><button onclick="loginTapClear()">C</button></div></div>
+<div id="loginType" class="hidden"><input id="pwInput" type="password" placeholder="Your password" style="margin-top:10px"></div>
+<button class="btn btn-green" onclick="doLogin()">🔓 Log In →</button><p id="loginMsg" style="color:#c62828;font-size:13px"></p>
+<p style="font-size:12px;color:#667781">No password yet? Go to Jobs → Check If I'm Approved → Create Password.</p></div>
+<div id="result" class="hidden">
+<div class="stats"><div class="stat"><b id="sCount">0</b><span>PEOPLE HELPED</span></div><div class="stat"><b id="sEarned">0</b><span>MY COMMISSION</span></div><div class="stat"><b id="sUnpaid">0</b><span>TO PAY FRIDAY</span></div></div>
+<div class="card"><h2>👋 <span id="agentName"></span></h2><p>Code: <b id="agentCode"></b><br>Pay to: <b id="agentPay"></b><br>Total sales: <b id="totalSales"></b></p></div>
+<div class="card"><h2>🧾 My Sales</h2><div id="salesList" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div></div>
+<div class="card"><h2>🔑 Change Password</h2><p style="font-size:13px">Change your password any time.</p>
+<label>OLD PASSWORD</label><input id="oldPw" type="password" placeholder="Old password / PIN">
+<label>NEW PASSWORD</label><input id="newPw" type="password" placeholder="New password / PIN">
+<label>REPEAT NEW PASSWORD</label><input id="newPw2" type="password" placeholder="Repeat new">
+<button class="btn btn-dark" onclick="changePw()">🔑 Change Password →</button><p id="changeMsg" style="font-size:13px"></p>
+<button class="btn btn-green" onclick="logout()">🚪 Log Out</button></div>
+</div>
+</div>
+<script>
+const WORKER_URL="https://tati-server.dilemahluza.workers.dev";
+let loginPw=""; let loginMode="tap";
+function showLoginType(t){ loginMode=t; loginPw=""; updateLoginDots(); if(t==="tap"){document.getElementById('loginTap').classList.remove('hidden');document.getElementById('loginType').classList.add('hidden');}else{document.getElementById('loginTap').classList.add('hidden');document.getElementById('loginType').classList.remove('hidden');} }
+function updateLoginDots(){ document.getElementById('loginDots').textContent="●".repeat(loginPw.length)||"• • •"; }
+function loginTapNum(n){ loginPw+=n; updateLoginDots(); }
+function loginTapBack(){ loginPw=loginPw.slice(0,-1); updateLoginDots(); }
+function loginTapClear(){ loginPw=""; updateLoginDots(); }
+function getLoginPw(){ return loginMode==="tap" ? loginPw : document.getElementById('pwInput').value; }
+async function doLogin(){
+  var code=document.getElementById('codeInput').value.trim().toUpperCase(); var pw=getLoginPw();
+  if(!code||!pw){document.getElementById('loginMsg').textContent="Fill Code + Password.";return;}
+  try{
+    var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"login_agent",agentCode:code,password:pw})});
+    var d=await res.json();
+    if(!d.ok){ if(d.needPassword){document.getElementById('loginMsg').textContent="You have no password yet. Go to Jobs to create it.";} else document.getElementById('loginMsg').textContent=d.msg||"Wrong code / password."; return; }
+    localStorage.setItem('tati_agent_code',code);
+    sessionStorage.setItem('tati_agent_logged_in',code);
+    document.getElementById('loginCard').classList.add('hidden');
+    document.getElementById('result').classList.remove('hidden');
+    loadStats(code);
+  }catch(e){document.getElementById('loginMsg').textContent="No internet, try again.";}
+}
+async function loadStats(code){
+  code=code||localStorage.getItem('tati_agent_code')||"";
+  try{
+    var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"get_agent_stats",agentCode:code})});
+    var d=await res.json(); if(!d.ok) return;
+    document.getElementById('sCount').textContent=d.count;
+    document.getElementById('sEarned').textContent=d.totalCommission;
+    document.getElementById('sUnpaid').textContent=d.unpaid;
+    document.getElementById('agentName').textContent=d.agent.name;
+    document.getElementById('agentCode').textContent=d.agent.code;
+    document.getElementById('agentPay').textContent=(d.agent.payMethod||'')+' - '+(d.agent.payDetail||'');
+    document.getElementById('totalSales').textContent=d.totalSales;
+    var list=document.getElementById('salesList');
+    if(!d.sales.length) list.innerHTML="<p style='color:#999'>No sales yet. Share your code when someone pays.</p>";
+    else list.innerHTML=d.sales.map(function(s){return "<div class='sale'><div><b>"+(s.product||'Sale')+" - "+s.amount+"</b><small>"+new Date(s.at).toLocaleString()+" • Customer: "+(s.customerPhone||'-')+"</small></div><div style='text-align:right'><b style='color:#00a884'>+"+s.commission+"</b><br><span class='"+(s.paid?'paid':'unpaid')+"'>"+(s.paid?'✅ PAID':'⏳ UNPAID')+"</span></div></div>";}).join("");
+  }catch(e){}
+}
+async function changePw(){
+  var oldP=document.getElementById('oldPw').value; var newP=document.getElementById('newPw').value; var newP2=document.getElementById('newPw2').value;
+  if(!oldP||!newP){document.getElementById('changeMsg').textContent="Fill all fields.";return;}
+  if(newP!==newP2){document.getElementById('changeMsg').textContent="❌ New passwords don't match.";return;}
+  var code=document.getElementById('agentCode').textContent||localStorage.getItem('tati_agent_code');
+  try{
+    var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"change_agent_password",agentCode:code,oldPassword:oldP,newPassword:newP})});
+    var d=await res.json();
+    if(d.ok){document.getElementById('changeMsg').textContent="✅ Password changed!"; document.getElementById('oldPw').value="";document.getElementById('newPw').value="";document.getElementById('newPw2').value="";}
+    else document.getElementById('changeMsg').textContent="❌ "+(d.msg||"Error");
+  }catch(e){document.getElementById('changeMsg').textContent="No internet.";}
+}
+function logout(){ sessionStorage.removeItem('tati_agent_logged_in'); location.reload(); }
+(function(){ var c=localStorage.getItem('tati_agent_code'); if(c) document.getElementById('codeInput').value=c; showLoginType('tap'); })();
+</script></body></html>
