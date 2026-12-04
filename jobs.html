@@ -14,19 +14,14 @@ body{background:#f6f3ee;padding-bottom:30px}
 .card h2{font-size:18px}
 .card p{font-size:14px;color:#333;line-height:1.5;margin-top:6px}
 .earn{background:#0a192f;color:#fff;border-radius:16px;padding:16px}
-.earn h2{color:#fff}
-.earn p{color:#fff}
-.earn b{color:#00e676}
+.earn h2{color:#fff}.earn p{color:#fff}.earn b{color:#00e676}
 label{font-size:12px;font-weight:800;color:#667781;display:block;margin:10px 0 4px}
 input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;outline:none}
 .btn{display:block;width:100%;padding:13px;border:none;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;text-align:center;margin-top:12px}
-.btn-green{background:#00a884;color:#fff}
-.btn-dark{background:#0a192f;color:#fff}
-.btn-grey{background:#f0f2f5;color:#111}
+.btn-green{background:#00a884;color:#fff}.btn-dark{background:#0a192f;color:#fff}.btn-grey{background:#f0f2f5;color:#111}
 .step{display:flex;gap:10px;margin-top:10px;align-items:flex-start}
 .step span{width:28px;height:28px;background:#00a884;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;font-size:14px}
-.step b{font-size:14px}
-.step small{display:block;color:#667781;font-size:12px}
+.step b{font-size:14px}.step small{display:block;color:#667781;font-size:12px}
 .mycode{background:#fff3cd;border:2px solid #ffcc00;border-radius:12px;padding:12px;text-align:center;margin-top:10px}
 .mycode b{font-size:24px;letter-spacing:2px}
 .pending{background:#fff3cd;border:2px solid #ffcc00;border-radius:12px;padding:12px;text-align:center;margin-top:10px}
@@ -34,25 +29,23 @@ input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;fo
 .payChoice{display:flex;gap:6px;margin-top:4px}
 .payChoice button{flex:1;padding:10px;border:2px solid #ddd;background:#fff;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer}
 .payChoice button.active{background:#0a192f;color:#fff;border-color:#0a192f}
+.selfieBox{text-align:center;border:2px dashed #ddd;border-radius:12px;padding:12px;margin-top:4px}
+.selfieBox img{width:110px;height:110px;border-radius:50%;object-fit:cover;display:none;margin:0 auto 8px;background:#eee}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.keypad button{padding:16px;border:none;border-radius:12px;background:#f0f2f5;font-size:20px;font-weight:800;cursor:pointer}
+.keypad button:active{background:#0a192f;color:#fff}
+.dots{font-size:28px;letter-spacing:6px;text-align:center;margin:8px 0;min-height:36px}
+.choiceRow{display:flex;gap:8px}.choiceRow button{flex:1}
 </style></head><body>
 <div class="topbar"><a href="./index.html">←</a><div class="logo">Tati<span>.</span></div><div class="tag">Jobs</div><div style="flex:1"></div><a href="./index.html">Home</a></div>
 <div class="wrap">
-<div class="earn">
-<h2>💰 Earn Cash as a Tati Agent</h2>
-<p><b>100% Commission job.</b><br>You help people, you earn.</p>
-<p style="margin-top:10px;background:#fff;color:#111;border-radius:10px;padding:10px">Earn <b style="color:#00a884">20% commission</b> on every person you help pay for Secret Room / Safe Box.</p>
-</div>
-<div class="card">
-<h2>How it works - 3 steps</h2>
-<div class="step"><span>1</span><div><b>Apply here</b><small>Fill this form. Wait for approval.</small></div></div>
-<div class="step"><span>2</span><div><b>Get your Agent Code</b><small>After we approve you, you get your real Agent Code here.</small></div></div>
-<div class="step"><span>3</span><div><b>You get commission</b><small>Type YOUR Agent Code when they pay. We track it. You get paid.</small></div></div>
-</div>
-<div class="card">
-<h2>📝 Apply to be an Agent</h2>
-<p>Fill this. We will check and give you your Agent Code.</p>
+<div class="earn"><h2>💰 Earn Cash as a Tati Agent</h2><p><b>100% Commission job.</b><br>You help people, you earn.</p><p style="margin-top:10px;background:#fff;color:#111;border-radius:10px;padding:10px">Earn <b style="color:#00a884">20% commission</b> on every person you help pay for Secret Room / Safe Box.</p></div>
+<div class="card"><h2>How it works - 3 steps</h2><div class="step"><span>1</span><div><b>Apply here</b><small>Fill this form. Wait for approval.</small></div></div><div class="step"><span>2</span><div><b>Get your Agent Code</b><small>After we approve you, you get your real Agent Code here.</small></div></div><div class="step"><span>3</span><div><b>You get commission</b><small>Type YOUR Agent Code when they pay. We track it. You get paid.</small></div></div></div>
+<div class="card"><h2>📝 Apply to be an Agent</h2><p>Fill this. We will check and give you your Agent Code. One registration = you can also chat in Tati.</p>
 <label>YOUR NAME *</label><input id="aName" placeholder="Ex: Jemi">
 <label>YOUR NUMBER *</label><input id="aPhone" placeholder="84 123 4567" inputmode="tel">
+<label>📸 YOUR SELFIE - TAKE 1 PHOTO OF YOUR FACE *</label>
+<div class="selfieBox"><img id="selfiePreview"><input type="file" id="selfieInput" accept="image/*" capture="user" style="display:none" onchange="onSelfie(this)"><button class="btn btn-dark" type="button" onclick="document.getElementById('selfieInput').click()">📸 Take / Choose Selfie</button><p style="font-size:12px;color:#667781">We need to see who you are. No selfie = no approval.</p></div>
 <label>WHICH COUNTRY? *</label><select id="aCountry"><option>Mozambique</option><option>South Africa</option><option>Eswatini</option><option>Zimbabwe</option><option>Malawi</option><option>Zambia</option><option>Philippines</option><option>Other</option></select>
 <label>WHERE DO YOU LIVE? (City / Area)</label><input id="aArea" placeholder="Ex: Matola, Beira, Maputo...">
 <label>HOW MANY PEOPLE CAN YOU HELP PER WEEK?</label><select id="aHowMany"><option>1 - 5 people</option><option>6 - 10 people</option><option>11 - 20 people</option><option>20+ people</option></select>
@@ -61,36 +54,64 @@ input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;fo
 <label id="payDetailLabel">M-PESA NUMBER FOR PAYMENT *</label><input id="payDetail" placeholder="Ex: 84 123 4567">
 <button class="btn btn-green" id="applyBtn" onclick="applyAgent()">✅ Apply - Send to Tati →</button>
 <div id="pendingBox" class="pending hidden"><p>⏳ <b>Application sent!</b></p><p style="font-size:13px">Waiting for Tati to approve you.<br>Come back here later - your Agent Code will appear here when approved.</p><button class="btn btn-dark" onclick="checkMyStatus(true)">🔄 Check If I'm Approved →</button></div>
-<div id="myCodeBox" class="mycode hidden"><p>✅ You are an Agent!</p><p>Your Agent Code is:</p><b id="myCode"></b><p style="font-size:12px">Tell customers to type this code when they pay.<br>Take a screenshot of this code.</p><button class="btn btn-dark" onclick="copyCode()">📋 Copy My Code</button></div>
+<div id="myCodeBox" class="mycode hidden"><p>✅ You are an Agent!</p><p>Your Agent Code is:</p><b id="myCode"></b><p style="font-size:12px">Tell customers to type this code when they pay.<br>Take a screenshot of this code.</p><button class="btn btn-dark" onclick="copyCode()">📋 Copy My Code</button><a href="./agent-dashboard.html" class="btn btn-green" style="text-decoration:none;display:block">📊 See My Dashboard →</a></div>
+<!-- PASSWORD CREATION - ADDED ONLY, AFTER APPROVAL -->
+<div id="pwBox" class="hidden" style="background:#e8f5e9;border:2px solid #00a884;border-radius:12px;padding:12px;margin-top:10px;text-align:center">
+<h3>🔒 Create Your Password</h3><p style="font-size:13px">This protects your money. You will use it to log in from any phone.</p>
+<div class="choiceRow"><button class="btn btn-dark" onclick="showPwType('tap')">🔢 Tap PIN</button><button class="btn btn-dark" onclick="showPwType('type')">⌨️ Type Password</button></div>
+<div id="pwTypeBox" class="hidden">
+<p id="pwStepText" style="font-size:13px;font-weight:800">Step 1: Tap your PIN - as many numbers as you want</p>
+<div id="tapArea" class="hidden"><div class="dots" id="pwDots"></div><div class="keypad"><button onclick="tapNum('1')">1</button><button onclick="tapNum('2')">2</button><button onclick="tapNum('3')">3</button><button onclick="tapNum('4')">4</button><button onclick="tapNum('5')">5</button><button onclick="tapNum('6')">6</button><button onclick="tapNum('7')">7</button><button onclick="tapNum('8')">8</button><button onclick="tapNum('9')">9</button><button onclick="tapBack()">⌫</button><button onclick="tapNum('0')">0</button><button onclick="tapClear()">C</button></div><button class="btn btn-green" onclick="tapDone()">✅ Done - Next →</button></div>
+<div id="typeArea" class="hidden"><label style="text-align:left">TYPE PASSWORD</label><input id="pwType1" type="password" placeholder="Your password"><label style="text-align:left">REPEAT PASSWORD</label><input id="pwType2" type="password" placeholder="Repeat same password"><button class="btn btn-green" onclick="saveTypedPw()">✅ Save Password →</button></div>
+</div>
+<p id="pwMsg" style="font-size:12px;color:#c62828"></p>
+</div>
 <p style="font-size:12px;color:#667781;margin-top:8px">By applying, you agree: You are NOT an employee of SHYNONE. You earn only commission when you help someone pay. No salary.</p>
 </div>
-<div class="card">
-<h2>❓ Questions</h2>
-<p><b>Do I need money to start?</b><br>No. Just your phone.</p>
-<p><b>When do I get paid?</b><br>When your customer pays and uses your code. We pay weekly via M-Pesa / Bank / GCash.</p>
-<p><b>Can I be fired?</b><br>No boss. If you don't help anyone, you just earn 0. If you cheat, we block your code.</p>
-</div>
+<div class="card"><h2>❓ Questions</h2><p><b>Do I need money to start?</b><br>No. Just your phone.</p><p><b>When do I get paid?</b><br>When your customer pays and uses your code. We pay weekly via M-Pesa / Bank / GCash.</p><p><b>Can I be fired?</b><br>No boss. If you don't help anyone, you just earn 0. If you cheat, we block your code.</p></div>
 </div>
 <script>
 const WORKER_URL = "https://tati-server.dilemahluza.workers.dev";
 let payMethod = "M-Pesa";
+let selfieData = "";
+let pwMode = "";
+let pwStep = 1;
+let pwFirst = "";
+let pwCurrent = "";
 function setPayMethod(btn){ payMethod = btn.getAttribute("data-pay"); document.querySelectorAll("#payChoice button").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); document.getElementById("payDetailLabel").textContent = payMethod==="Bank" ? "BANK ACCOUNT / NAME *" : payMethod==="GCash" ? "GCASH NUMBER FOR PAYMENT *" : "M-PESA NUMBER FOR PAYMENT *"; document.getElementById("payDetail").placeholder = payMethod==="Bank" ? "Ex: Account number + Bank name" : "Ex: 84 123 4567"; }
+function onSelfie(input){
+  var file=input.files[0]; if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var img=new Image();
+    img.onload=function(){
+      var canvas=document.createElement("canvas"); var max=300; var w=img.width, h=img.height;
+      if(w>h){ if(w>max){h=h*max/w; w=max;} } else { if(h>max){w=w*max/h; h=max;} }
+      canvas.width=w; canvas.height=h; var ctx=canvas.getContext("2d"); ctx.drawImage(img,0,0,w,h);
+      selfieData=canvas.toDataURL("image/jpeg",0.7);
+      var prev=document.getElementById("selfiePreview"); prev.src=selfieData; prev.style.display="block";
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
 async function applyAgent(){
   var n=document.getElementById('aName').value.trim();
   var p=document.getElementById('aPhone').value.trim();
   var payDetail=document.getElementById('payDetail').value.trim();
   if(!n||p.length<9){alert('Fill your name + number first.');return;}
+  if(!selfieData){alert('📸 Please take your selfie first. We need to see who you are.');return;}
   if(!payDetail){alert('Fill how we pay you - M-Pesa / Bank / GCash.');return;}
   var btn=document.getElementById('applyBtn'); btn.textContent='⏳ Sending...'; btn.disabled=true;
   try{
-    var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"apply_agent",name:n,phone:p,country:document.getElementById('aCountry').value,area:document.getElementById('aArea').value,howMany:document.getElementById('aHowMany').value,payMethod:payMethod,payDetail:payDetail})});
+    var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"apply_agent",name:n,phone:p,country:document.getElementById('aCountry').value,area:document.getElementById('aArea').value,howMany:document.getElementById('aHowMany').value,payMethod:payMethod,payDetail:payDetail,profilePic:selfieData})});
     var data=await res.json();
     if(data.ok){
       localStorage.setItem('tati_agent_phone',p);
       localStorage.setItem('tati_agent_name',n);
       document.getElementById('pendingBox').classList.remove('hidden');
       document.getElementById('applyBtn').style.display='none';
-      alert('✅ Application sent! Waiting for approval. Come back here to check your code.');
+      alert('✅ Application sent! Waiting for approval.');
     } else { alert('Error, try again.'); btn.textContent='✅ Apply - Send to Tati →'; btn.disabled=false; }
   }catch(e){ alert('No internet / Worker error. Try again.'); btn.textContent='✅ Apply - Send to Tati →'; btn.disabled=false; }
 }
@@ -106,7 +127,12 @@ async function checkMyStatus(manual){
       document.getElementById('pendingBox').classList.add('hidden');
       document.getElementById('applyBtn').style.display='none';
       localStorage.setItem('tati_agent_code',d.code);
-      if(manual) alert('✅ Approved! Your code is '+d.code);
+      if(!d.hasPassword){
+        document.getElementById('pwBox').classList.remove('hidden');
+        if(manual) alert('✅ Approved! Your code is '+d.code+'. Now create your password below.');
+      } else {
+        if(manual) alert('✅ Approved! Your code is '+d.code);
+      }
     } else if(d.status==="pending"){
       document.getElementById('pendingBox').classList.remove('hidden');
       document.getElementById('applyBtn').style.display='none';
@@ -117,6 +143,42 @@ async function checkMyStatus(manual){
   }catch(e){}
 }
 function copyCode(){var c=document.getElementById('myCode').textContent;if(!c)return;navigator.clipboard.writeText(c);alert('Copied: '+c);}
+// ===== PASSWORD - TAP OR TYPE - ADDED ONLY =====
+function showPwType(t){
+  pwMode=t; pwStep=1; pwFirst=""; pwCurrent="";
+  document.getElementById('pwTypeBox').classList.remove('hidden');
+  document.getElementById('pwMsg').textContent="";
+  if(t==="tap"){ document.getElementById('tapArea').classList.remove('hidden'); document.getElementById('typeArea').classList.add('hidden'); document.getElementById('pwStepText').textContent="Step 1: Tap your PIN - as many numbers as you want, then Done"; updateDots(); }
+  else { document.getElementById('tapArea').classList.add('hidden'); document.getElementById('typeArea').classList.remove('hidden'); document.getElementById('pwStepText').textContent="Step 1: Type your password, then repeat it"; }
+}
+function updateDots(){ document.getElementById('pwDots').textContent="●".repeat(pwCurrent.length) || "• • •"; }
+function tapNum(n){ pwCurrent+=n; updateDots(); }
+function tapBack(){ pwCurrent=pwCurrent.slice(0,-1); updateDots(); }
+function tapClear(){ pwCurrent=""; updateDots(); }
+async function tapDone(){
+  if(pwCurrent.length<1){ document.getElementById('pwMsg').textContent="Tap at least 1 number."; return; }
+  if(pwStep===1){ pwFirst=pwCurrent; pwCurrent=""; updateDots(); pwStep=2; document.getElementById('pwStepText').textContent="Step 2: Tap SAME PIN again to confirm"; document.getElementById('pwMsg').textContent=""; }
+  else {
+    if(pwCurrent!==pwFirst){ document.getElementById('pwMsg').textContent="❌ PINs don't match. Try again from Step 1."; pwStep=1; pwFirst=""; pwCurrent=""; updateDots(); document.getElementById('pwStepText').textContent="Step 1: Tap your PIN again"; return; }
+    await savePwToWorker(pwCurrent);
+  }
+}
+async function saveTypedPw(){
+  var a=document.getElementById('pwType1').value; var b=document.getElementById('pwType2').value;
+  if(!a){ document.getElementById('pwMsg').textContent="Type a password."; return; }
+  if(a!==b){ document.getElementById('pwMsg').textContent="❌ Passwords don't match."; return; }
+  await savePwToWorker(a);
+}
+async function savePwToWorker(pw){
+  var phone=document.getElementById('aPhone').value.trim() || localStorage.getItem('tati_agent_phone')||"";
+  var code=document.getElementById('myCode').textContent||localStorage.getItem('tati_agent_code')||"";
+  try{
+    var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"set_agent_password",phone:phone,agentCode:code,password:pw})});
+    var d=await res.json();
+    if(d.ok){ document.getElementById('pwBox').classList.add('hidden'); alert('✅ Password saved! Now you can log in from any phone with your Code + Password.'); }
+    else alert('Error saving password, try again.');
+  }catch(e){ alert('No internet, try again.'); }
+}
 (function(){var p=localStorage.getItem('tati_agent_phone');if(p)document.getElementById('aPhone').value=p;var n=localStorage.getItem('tati_agent_name');if(n)document.getElementById('aName').value=n;if(p)checkMyStatus(false);})();
 </script>
 </body></html>
