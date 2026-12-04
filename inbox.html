@@ -94,10 +94,24 @@ var currentChatId=null;
 var mySound=null;
 try{mySound=new Audio("data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==")}catch(e){}
 
-function getApps(){
-  try{return JSON.parse(localStorage.getItem("tati_job_apps")||"[]")}catch(e){return[]}
+// ===== ADDED ONLY: Worker connection - appearance untouched =====
+const WORKER_URL="https://tati-server.dilemahluza.workers.dev";
+var cachedApps=[];
+async function loadAppsFromWorker(){
+  try{
+    var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"get_agent_apps"})});
+    var d=await res.json();
+    if(d.ok && d.apps){
+      // Map Worker format -> Inbox format, same fields inbox already uses
+      cachedApps=d.apps.map(function(a){
+        return {id:a.id, name:a.name, phone:a.phone, country:a.country||"", city:a.area||"", message:"Pay: "+(a.payMethod||"-")+" - "+(a.payDetail||"-")+" | Can help: "+(a.howMany||"-"), why:"Pay: "+(a.payMethod||"-")+" - "+(a.payDetail||"-"), status: a.status==="pending" ? "new" : a.status==="approved" ? "accepted" : "rejected", code:a.code||"", time:a.at||Date.now()};
+      });
+    }
+  }catch(e){}
+  return cachedApps;
 }
-function saveApps(a){localStorage.setItem("tati_job_apps",JSON.stringify(a))}
+function getApps(){ return cachedApps; }
+function saveApps(a){ cachedApps=a; }
 function playDing(){
   try{
     var ctx=new (window.AudioContext||window.webkitAudioContext)();
@@ -117,7 +131,6 @@ function showToast(t){
 function unlockInbox(){
   var v=document.getElementById("adminCode").value.trim();
   if(v===ADMIN_CODE){
-    // DO NOT save admin - lock again next time
     document.getElementById("lock").style.display="none";
     document.getElementById("adminCode").value="";
     document.getElementById("lockErr").textContent="";
@@ -133,7 +146,8 @@ function setFilter(f,btn){
   if(btn)btn.classList.add("active");
   render();
 }
-function render(){
+async function render(){
+  await loadAppsFromWorker();
   var apps=getApps();
   var filtered=apps.filter(function(a){
     if(filter==="new")return a.status==="new";
@@ -158,7 +172,7 @@ function render(){
     if(a.status==="new"){
       statusBtns="<div class='btnRow'><button class='accept' onclick=\"setStatus('"+a.id+"','accepted')\">✅ Accept</button><button class='reject' onclick=\"setStatus('"+a.id+"','rejected')\">❌ Reject</button><button class='chatBtn' onclick=\"openChat('"+a.id+"')\">💬 Chat</button></div>";
     }else if(a.status==="accepted"){
-      statusBtns="<div class='btnRow'><span class='accepted'>✅ Accepted - Agent</span><button class='chatBtn' onclick=\"openChat('"+a.id+"')\">💬 Chat</button></div>";
+      statusBtns="<div class='btnRow'><span class='accepted'>✅ Accepted - Agent"+(a.code?" • Code: "+a.code:"")+"</span><button class='chatBtn' onclick=\"openChat('"+a.id+"')\">💬 Chat</button></div>";
     }else{
       statusBtns="<div class='btnRow'><span class='rejected'>❌ Rejected</span><button class='chatBtn' onclick=\"openChat('"+a.id+"')\">💬 Chat</button></div>";
     }
@@ -168,16 +182,21 @@ function render(){
     +statusBtns+"</div>";
   }).join("");
 }
-function setStatus(id,status){
+async function setStatus(id,status){
   var apps=getApps();
   var a=apps.find(function(x){return x.id===id});
   if(!a)return;
-  a.status=status;
-  saveApps(apps);
-  var replies={};try{replies=JSON.parse(localStorage.getItem("tati_job_replies")||"{}")}catch(e){}
-  replies[id]=status;
-  localStorage.setItem("tati_job_replies",JSON.stringify(replies));
-  if(status==="accepted"){showToast("✅ "+a.name+" accepted as Agent!");}else{showToast("❌ "+a.name+" rejected.");}
+  try{
+    if(status==="accepted"){
+      var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"approve_agent",id:id})});
+      var d=await res.json();
+      if(d.ok && d.code){ a.status="accepted"; a.code=d.code; showToast("✅ "+a.name+" accepted! Code: "+d.code); }
+      else { showToast("Error, try again."); return; }
+    } else {
+      await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"reject_agent",id:id})});
+      a.status="rejected"; showToast("❌ "+a.name+" rejected.");
+    }
+  }catch(e){ showToast("No internet, try again."); return; }
   render();
 }
 function openChat(id){
@@ -217,19 +236,19 @@ function sendChatMsg(){
   renderChat();
 }
 document.getElementById("chatText").addEventListener("keydown",function(e){if(e.key==="Enter")sendChatMsg()});
-// FIXED: Always show lock on load - never auto-unlock
 document.getElementById("lock").style.display="flex";
-var lastCount=getApps().filter(function(a){return a.status==="new"}).length;
-setInterval(function(){
+var lastCount=0;
+setInterval(async function(){
+  await loadAppsFromWorker();
   var apps=getApps();
   var nowCount=apps.filter(function(a){return a.status==="new"}).length;
-  if(nowCount>lastCount){
+  if(nowCount>lastCount && lastCount>0){
     var newest=apps.filter(function(a){return a.status==="new"}).sort(function(a,b){return b.time-a.time})[0];
     if(newest)showToast("📥 New Application: "+newest.name+" from "+(newest.country||""));
     render();
   }
   lastCount=nowCount;
-},3000);
+},5000);
 render();
 </script>
 <script>
