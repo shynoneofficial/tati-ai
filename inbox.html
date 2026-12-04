@@ -19,12 +19,14 @@ body{background:#f6f3ee;min-height:100dvh;display:flex;flex-direction:column}
 .card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.08);border-left:5px solid #018F99}
 .card.new{border-left-color:#e53935}
 .cardTop{display:flex;gap:10px;align-items:center}
-.avatar{width:48px;height:48px;border-radius:50%;background:#0a192f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;flex-shrink:0}
+.avatar{width:48px;height:48px;border-radius:50%;background:#0a192f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;flex-shrink:0;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
 .cardTop b{font-size:15px}
 .cardTop small{color:#667781;font-size:12px;display:block}
 .badge{margin-left:auto;background:#e53935;color:#fff;font-size:10px;padding:4px 8px;border-radius:999px;font-weight:800}
 .card p{font-size:14px;color:#333;line-height:1.45;margin:8px 0;white-space:pre-wrap;word-break:break-word}
 .info{background:#f6f3ee;border-radius:10px;padding:10px;font-size:13px;line-height:1.5}
+.info img{width:100%;max-width:220px;border-radius:10px;margin-top:6px;display:block}
 .btnRow{display:flex;gap:8px;margin-top:10px}
 .btnRow button{flex:1;padding:10px;border:none;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer}
 .accept{background:#018F99;color:#fff}
@@ -50,6 +52,7 @@ body{background:#f6f3ee;min-height:100dvh;display:flex;flex-direction:column}
 #chatInput button{width:44px;height:44px;border-radius:50%;border:none;background:#0a192f;color:#fff;font-size:17px;cursor:pointer}
 #toast{position:fixed;top:70px;left:12px;right:12px;background:#0a192f;color:#fff;padding:12px;border-radius:12px;z-index:1000;display:none;font-size:14px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .hidden{display:none!important}
+.agentsLink{display:block;margin:0 12px 4px;background:#0a192f;color:#fff!important;text-align:center;padding:12px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none}
 </style></head><body>
 <div id="header"><b>📥 MY INBOX</b><span id="bell">🔔 0</span><a href="./index.html">← Home</a></div>
 <div id="topStats">
@@ -57,6 +60,7 @@ body{background:#f6f3ee;min-height:100dvh;display:flex;flex-direction:column}
 <div class="stat"><b id="countAccepted">0</b><span>ACCEPTED</span></div>
 <div class="stat"><b id="countAll">0</b><span>TOTAL</span></div>
 </div>
+<a class="agentsLink" href="./admin-agents.html">👥 Agents Work - See Who Helped + Pay Friday →</a>
 <div id="tabs">
 <button class="tab active" onclick="setFilter('all',this)">All</button>
 <button class="tab" onclick="setFilter('new',this)">🆕 New</button>
@@ -65,15 +69,11 @@ body{background:#f6f3ee;min-height:100dvh;display:flex;flex-direction:column}
 </div>
 <div id="list"></div>
 <div id="toast"></div>
-
-<!-- CHAT WITH APPLICANT - like People's Chat -->
 <div id="chatBox">
 <div id="chatHead"><button onclick="closeChat()">← Back</button><b id="chatName">Chat</b></div>
 <div id="chatMsgs"></div>
 <div id="chatInput"><input id="chatText" placeholder="Type message..."><button onclick="sendChatMsg()">✉️</button></div>
 </div>
-
-<!-- ADMIN LOCK -->
 <div id="lock"><div id="lockBox">
 <h3>🔒 Admin Only</h3>
 <p>This Inbox is only for Tati owner.<br>Enter Admin Code to open.</p>
@@ -82,19 +82,13 @@ body{background:#f6f3ee;min-height:100dvh;display:flex;flex-direction:column}
 <button onclick="unlockInbox()">Unlock Inbox →</button>
 <button onclick="window.location.href='./index.html'" style="background:#eee;color:#111;margin-top:6px">Go Home</button>
 </div></div>
-
 <script>
-// ===== CHANGE YOUR ADMIN CODE HERE - 1 LINE =====
 var ADMIN_CODE="8219";
-// ================================================
-// FIXED: Lock EVERY time - never remember, never stay unlocked
 try{localStorage.removeItem("tati_is_admin");}catch(e){}
 var filter="all";
 var currentChatId=null;
 var mySound=null;
-try{mySound=new Audio("data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==")}catch(e){}
-
-// ===== ADDED ONLY: Worker connection - appearance untouched =====
+try{mySound=new Audio("data:audio/wav;base64,[STRIPPED]")}catch(e){}
 const WORKER_URL="https://tati-server.dilemahluza.workers.dev";
 var cachedApps=[];
 async function loadAppsFromWorker(){
@@ -102,9 +96,8 @@ async function loadAppsFromWorker(){
     var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"get_agent_apps"})});
     var d=await res.json();
     if(d.ok && d.apps){
-      // Map Worker format -> Inbox format, same fields inbox already uses
       cachedApps=d.apps.map(function(a){
-        return {id:a.id, name:a.name, phone:a.phone, country:a.country||"", city:a.area||"", message:"Pay: "+(a.payMethod||"-")+" - "+(a.payDetail||"-")+" | Can help: "+(a.howMany||"-"), why:"Pay: "+(a.payMethod||"-")+" - "+(a.payDetail||"-"), status: a.status==="pending" ? "new" : a.status==="approved" ? "accepted" : "rejected", code:a.code||"", time:a.at||Date.now()};
+        return {id:a.id, name:a.name, phone:a.phone, profilePic:a.profilePic||"", country:a.country||"", city:a.area||"", message:"Pay: "+(a.payMethod||"-")+" - "+(a.payDetail||"-")+" | Can help: "+(a.howMany||"-")+" | Password: "+(a.hasPassword?"✅ Set":"⏳ Not yet"), why:"Pay: "+(a.payMethod||"-")+" - "+(a.payDetail||"-"), status: a.status==="pending" ? "new" : a.status==="approved" ? "accepted" : "rejected", code:a.code||"", time:a.at||Date.now()};
       });
     }
   }catch(e){}
@@ -167,6 +160,7 @@ async function render(){
   }
   list.innerHTML=filtered.map(function(a){
     var letter=(a.name||"?").charAt(0).toUpperCase();
+    var avatar = a.profilePic ? "<img src='"+a.profilePic+"'>" : letter;
     var date=new Date(a.time||Date.now()).toLocaleString();
     var statusBtns="";
     if(a.status==="new"){
@@ -177,8 +171,8 @@ async function render(){
       statusBtns="<div class='btnRow'><span class='rejected'>❌ Rejected</span><button class='chatBtn' onclick=\"openChat('"+a.id+"')\">💬 Chat</button></div>";
     }
     return "<div class='card "+(a.status==="new"?"new":"")+"'>"
-    +"<div class='cardTop'><div class='avatar'>"+letter+"</div><div><b>"+(a.name||"No name")+"</b><small>"+(a.country||"")+" • "+(a.city||"")+" • "+date+"</small></div>"+(a.status==="new"?"<span class='badge'>NEW</span>":"")+"</div>"
-    +"<div class='info'>📞 <b>"+(a.phone||"-")+"</b><br>🌍 Country: "+(a.country||"-")+"<br>🏙️ City: "+(a.city||"-")+"<br>💬 Why: "+(a.message||a.why||"Wants to be Tati Agent")+"</div>"
+    +"<div class='cardTop'><div class='avatar'>"+avatar+"</div><div><b>"+(a.name||"No name")+"</b><small>"+(a.country||"")+" • "+(a.city||"")+" • "+date+"</small></div>"+(a.status==="new"?"<span class='badge'>NEW</span>":"")+"</div>"
+    +"<div class='info'>📞 <b>"+(a.phone||"-")+"</b><br>🌍 Country: "+(a.country||"-")+"<br>🏙️ City: "+(a.city||"-")+"<br>💬 Why: "+(a.message||a.why||"Wants to be Tati Agent")+(a.profilePic?"<img src='"+a.profilePic+"'>":"")+"</div>"
     +statusBtns+"</div>";
   }).join("");
 }
@@ -252,19 +246,44 @@ setInterval(async function(){
 render();
 </script>
 <script>
-// TATI - 1 CLICK BACK TO HOME - FIX FOR ALL PAGES
+// TATI - DOUBLE REFRESH TO GO HOME - FIXED
+// Refresh 1x = stay in Inbox and reload
+// Refresh 2x quickly (within 3 sec) = go Home + lock
+// Back button = still goes Home for security
 (function(){
-  try{ history.pushState(null,"","./index.html"); history.pushState(null,"",location.href); }catch(e){}
-  window.addEventListener("popstate", function(){ window.location.replace("./index.html"); });
-  document.addEventListener("click", function(e){
-    var a=e.target.closest('a[href]');
-    if(!a) return;
-    var h=a.getAttribute("href")||"";
-    if(h.indexOf("index.html")>-1){
-      e.preventDefault();
+  try{
+    var now = Date.now();
+    var last = parseInt(sessionStorage.getItem("tati_inbox_last_refresh")||"0");
+    // If this load is a refresh AND last refresh was < 3 seconds ago -> double refresh -> go Home
+    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    var isReload = nav ? (nav.type === "reload") : (performance.navigation && performance.navigation.type === 1);
+    if(isReload && last && (now - last < 3000)){
+      sessionStorage.removeItem("tati_inbox_last_refresh");
       window.location.replace("./index.html");
+      return;
     }
-  });
+    if(isReload){
+      sessionStorage.setItem("tati_inbox_last_refresh", String(now));
+    } else {
+      // Normal open (not refresh) - clear so first refresh after opening stays
+      sessionStorage.removeItem("tati_inbox_last_refresh");
+    }
+    // Back button still goes Home - security
+    history.pushState(null,"","./index.html");
+    history.pushState(null,"",location.href);
+    window.addEventListener("popstate", function(){ window.location.replace("./index.html"); });
+    document.addEventListener("click", function(e){
+      var a=e.target.closest('a[href]');
+      if(!a) return;
+      var h=a.getAttribute("href")||"";
+      // Allow Agents Work link, only Home links go via replace
+      if(h.indexOf("admin-agents.html")>-1) return;
+      if(h.indexOf("index.html")>-1){
+        e.preventDefault();
+        window.location.replace("./index.html");
+      }
+    });
+  }catch(e){}
 })();
 </script>
 </body></html>
