@@ -18,6 +18,7 @@ body{display:flex;flex-direction:column;min-height:100dvh;background:#fff;overfl
 #headerLeft{display:flex;align-items:center;justify-content:flex-start;gap:6px}
 #avatar{width:52px;height:52px;border-radius:12px;object-fit:contain;background:transparent;border:none;flex-shrink:0;padding:0;cursor:pointer}
 #homeBtnTop{padding:8px 10px;border-radius:12px;border:none;background:#0a192f;color:#fff;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap}
+#meTodayTop{position:absolute;left:50%;transform:translateX(-50%);padding:9px 16px;border-radius:999px;border:none;background:#0a192f;color:#fff;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;z-index:10}
 #centerLogo{text-align:center;line-height:1.1;cursor:pointer;padding:6px 8px;white-space:nowrap}
 #centerLogo b{font-size:15px;font-weight:900;letter-spacing:.5px}
 #centerLogo i{font-style:normal;font-size:9px;letter-spacing:4px;color:#018F99;font-weight:800}
@@ -134,8 +135,9 @@ body{display:flex;flex-direction:column;min-height:100dvh;background:#fff;overfl
 </style></head><body>
 <div id="header">
 <div id="headerLeft"><img id="avatar" src="./Tati_logo.png" onerror="this.onerror=null;this.src='./Tate.jpg';this.onerror=function(){this.style.display='none';document.getElementById('logoFallback').style.display='flex'}}" onclick="goHome()"><div id="logoFallback" onclick="goHome()">T</div><button id="homeBtnTop" onclick="goHome()">🏠 Home</button></div>
-<div id="centerLogo"><b>SHYNONE</b><br><i>MUSIC</i></div>
+<button id="meTodayTop" onclick="openMeToday()">✨ Me Today</button>
 <div id="headerRight">
+<div id="centerLogo"><b>SHYNONE</b><br><i>MUSIC</i></div>
 <a class="topBtn" id="pagesBtn" href="./pages.html"><span class="pageIcon">≡</span> <span id="pagesLabel">Pages</span></a>
 <button id="globeBtn" onclick="toggleLangMenu(event)"><span class="langIcon">A文</span> <span style="font-size:18px;line-height:1">▾</span></button>
 </div>
@@ -206,7 +208,7 @@ body{display:flex;flex-direction:column;min-height:100dvh;background:#fff;overfl
 <div id="spotMarker"></div><div id="spotLabel">↕️ Drag me if you want</div>
 <button id="installTatiBtn">📲 Install</button>
 <div id="installPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:18px;padding:20px;max-width:340px;width:100%;text-align:center;color:#111;max-height:90vh;overflow-y:auto"><div style="font-size:40px">📲</div><h3 id="installPopupTitle" style="margin:8px 0">Install Tati</h3><p id="installPopupText" style="font-size:14px;line-height:1.5;color:#333;text-align:left"></p><button id="installPwaBtn" onclick="doPwaInstall()" style="margin-top:12px;width:100%;padding:12px;border:none;border-radius:12px;background:#0a192f;color:#fff;font-weight:800;font-size:14px;cursor:pointer">📲 Install as App (PWA)</button><a href="./tati.apk" download style="display:block;margin-top:8px;width:100%;padding:12px;border-radius:12px;background:#018F99;color:#fff;font-weight:800;font-size:14px;text-decoration:none;text-align:center;box-sizing:border-box">⬇️ Download APK (Android)</a><div id="trustNote">⚠️ <b>Not from Play Store? Don't worry, it's safe.</b><br>Your phone will say "Unknown source" because Tati is not from Play Store yet. Tap <b>Allow / Install anyway</b>. It's just because it's not from Play Store.</div><button onclick="closeInstallPopup()" style="margin-top:12px;width:100%;padding:12px;border:none;border-radius:12px;background:#eee;color:#111;font-weight:800;font-size:14px;cursor:pointer">Close</button></div></div>
-<nav id="bottomNav"><button onclick="goHome()" class="active"><span class="ic">🏠</span>Home</button><a href="./tati-cinema.html"><span class="ic">🎬</span>Films</a><a href="./people.html"><span class="ic">💬</span>Chats</a><a href="./pages.html"><span class="ic">≡</span>Pages</a><button onclick="document.getElementById('tatiSearch').focus();window.scrollTo(0,0)"><span class="ic">🔍</span>Search</button></nav>
+<nav id="bottomNav"><button onclick="goHome()" class="active"><span class="ic">🏠</span>Home</button><a href="./tati-cinema.html"><span class="ic">🎬</span>Films</a><a href="./people.html"><span class="ic">💬</span>Chats</a><a href="./jobs.html"><span class="ic">💰</span>Jobs</a><button onclick="document.getElementById('tatiSearch').focus();window.scrollTo(0,0)"><span class="ic">🔍</span>Search</button></nav>
 <div id="tatiToast"></div>
 <script>
 const WORKER_URL="https://tati-server.dilemahluza.workers.dev";
@@ -214,6 +216,7 @@ let chatHistory=[];
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function showToast(msg){var t=document.getElementById("tatiToast");t.textContent=msg;t.style.display="block";clearTimeout(t._timer);t._timer=setTimeout(function(){t.style.display="none"},2200)}
 function goHome(){window.location.href="./index.html";}
+function openMeToday(){window.location.href="./me-today.html";}
 function goToPage(url){if(!url||url==="#")return;window.location.href=url;}
 function addBubble(t,type){var b=document.createElement("div");b.className="bubble "+type;b.innerHTML="<span>"+esc(t)+"</span>";document.getElementById("chat").appendChild(b);var c=document.getElementById("chatView");c.scrollTop=c.scrollHeight}
 function openTextPage(){document.getElementById("homeView").classList.add("hidden");document.getElementById("chatView").classList.remove("hidden");document.getElementById("inputArea").classList.remove("hidden");document.getElementById("textLink").classList.add("active");if(document.getElementById("chat").children.length===0){var t=applyHomeLang(localStorage.getItem("tati_lang")||"English");addBubble(t.greet,"tati")}document.getElementById("textInput").focus()}
