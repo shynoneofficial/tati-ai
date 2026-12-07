@@ -47,38 +47,25 @@ input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;fo
 textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:14px;outline:none;min-height:70px}
 .chip{display:inline-block;padding:7px 12px;border:2px solid #ddd;border-radius:999px;font-size:12px;font-weight:800;margin:4px 4px 0 0;cursor:pointer;background:#fff}
 .chip.on{background:#0a192f;color:#fff;border-color:#0a192f}
+/* ===== COMPUTER ONLY - PHONE NOT TOUCHED ===== */
+@media(min-width:900px){
+  .wrap{max-width:1320px;padding:20px 22px;gap:18px;display:grid;grid-template-columns:1.25fr 1fr;align-items:start}
+  .wrap>.earn{grid-column:1/span 2}
+  .col-left{display:flex;flex-direction:column;gap:18px}
+  .col-right{display:flex;flex-direction:column;gap:18px}
+  .card{padding:22px;border-radius:18px}
+  .card h2{font-size:21px}
+  .earn{padding:24px;border-radius:18px}
+  .earn h2{font-size:24px}
+  .topbar{padding:14px 24px}
+}
+@media(min-width:1300px){ .wrap{max-width:1440px;grid-template-columns:1.35fr 1fr} }
 </style></head><body>
 <div class="topbar"><a href="./index.html">←</a><div class="logo">Tati<span>.</span></div><div class="tag">Jobs</div><div style="flex:1"></div><a href="./index.html">Home</a></div>
 <div class="wrap">
 <div class="earn"><h2>💰 Earn Cash as a Tati Agent</h2><p><b>100% Commission job.</b><br>You help people, you earn.</p><p style="margin-top:10px;background:#fff;color:#111;border-radius:10px;padding:10px">Earn <b style="color:#00a884">20% commission</b> on every person you help pay for Secret Room / Safe Box.</p></div>
-<div class="card"><h2>How it works - 3 steps</h2><div class="step"><span>1</span><div><b>Apply here</b><small>Fill this form. Wait for approval.</small></div></div><div class="step"><span>2</span><div><b>Get your Agent Code</b><small>After we approve you, you get your real Agent Code here.</small></div></div><div class="step"><span>3</span><div><b>You get commission</b><small>Type YOUR Agent Code when they pay. We track it. You get paid.</small></div></div></div>
-<div class="card"><h2>📝 Apply to be an Agent</h2><p>Fill this. We will check and give you your Agent Code. One registration = you can also chat in Tati.</p>
-<label>YOUR NAME *</label><input id="aName" placeholder="Ex: Jemi">
-<label>YOUR NUMBER *</label><input id="aPhone" placeholder="84 123 4567" inputmode="tel">
-<label>📸 YOUR SELFIE - TAKE 1 PHOTO OF YOUR FACE *</label>
-<div class="selfieBox"><img id="selfiePreview"><input type="file" id="selfieInput" accept="image/*" capture="user" style="display:none" onchange="onSelfie(this)"><button class="btn btn-dark" type="button" onclick="document.getElementById('selfieInput').click()">📸 Take / Choose Selfie</button><p style="font-size:12px;color:#667781">We need to see who you are. No selfie = no approval.</p></div>
-<label>WHICH COUNTRY? *</label><select id="aCountry"><option>Mozambique</option><option>South Africa</option><option>Eswatini</option><option>Zimbabwe</option><option>Malawi</option><option>Zambia</option><option>Philippines</option><option>Other</option></select>
-<label>WHERE DO YOU LIVE? (City / Area)</label><input id="aArea" placeholder="Ex: Matola, Beira, Maputo...">
-<label>HOW MANY PEOPLE CAN YOU HELP PER WEEK?</label><select id="aHowMany"><option>1 - 5 people</option><option>6 - 10 people</option><option>11 - 20 people</option><option>20+ people</option></select>
-<label>HOW DO YOU WANT TO GET PAID? *</label>
-<div class="payChoice" id="payChoice"><button type="button" data-pay="M-Pesa" class="active" onclick="setPayMethod(this)">M-Pesa</button><button type="button" data-pay="Bank" onclick="setPayMethod(this)">Bank</button><button type="button" data-pay="GCash" onclick="setPayMethod(this)">GCash</button></div>
-<label id="payDetailLabel">M-PESA NUMBER FOR PAYMENT *</label><input id="payDetail" placeholder="Ex: 84 123 4567">
-<button class="btn btn-green" id="applyBtn" onclick="applyAgent()">✅ Apply - Send to Tati →</button>
-<div id="pendingBox" class="pending hidden"><p>⏳ <b>Application sent!</b></p><p style="font-size:13px">Waiting for Tati to approve you.<br>Come back here later - your Agent Code will appear here when approved.</p><button class="btn btn-dark" onclick="checkMyStatus(true)">🔄 Check If I'm Approved →</button></div>
-<div id="myCodeBox" class="mycode hidden"><p>✅ You are an Agent!</p><p>Your Agent Code is:</p><b id="myCode"></b><p style="font-size:12px">Tell customers to type this code when they pay.<br>Take a screenshot of this code.</p><button class="btn btn-dark" onclick="copyCode()">📋 Copy My Code</button><a href="./agent-dashboard.html" class="btn btn-green" style="text-decoration:none;display:block">📊 See My Dashboard →</a></div>
-<div id="pwBox" class="hidden" style="background:#e8f5e9;border:2px solid #00a884;border-radius:12px;padding:12px;margin-top:10px;text-align:center">
-<h3>🔒 Create Your Password</h3><p style="font-size:13px">This protects your money. You will use it to log in from any phone.</p>
-<div class="choiceRow"><button class="btn btn-dark" onclick="showPwType('tap')">🔢 Tap PIN</button><button class="btn btn-dark" onclick="showPwType('type')">⌨️ Type Password</button></div>
-<div id="pwTypeBox" class="hidden">
-<p id="pwStepText" style="font-size:13px;font-weight:800">Step 1: Tap your PIN - as many numbers as you want</p>
-<div id="tapArea" class="hidden"><div class="dots" id="pwDots"></div><div class="keypad"><button onclick="tapNum('1')">1</button><button onclick="tapNum('2')">2</button><button onclick="tapNum('3')">3</button><button onclick="tapNum('4')">4</button><button onclick="tapNum('5')">5</button><button onclick="tapNum('6')">6</button><button onclick="tapNum('7')">7</button><button onclick="tapNum('8')">8</button><button onclick="tapNum('9')">9</button><button onclick="tapBack()">⌫</button><button onclick="tapNum('0')">0</button><button onclick="tapClear()">C</button></div><button class="btn btn-green" onclick="tapDone()">✅ Done - Next →</button></div>
-<div id="typeArea" class="hidden"><label style="text-align:left">TYPE PASSWORD</label><input id="pwType1" type="password" placeholder="Your password"><label style="text-align:left">REPEAT PASSWORD</label><input id="pwType2" type="password" placeholder="Repeat same password"><button class="btn btn-green" onclick="saveTypedPw()">✅ Save Password →</button></div>
-</div>
-<p id="pwMsg" style="font-size:12px;color:#c62828"></p>
-</div>
-<p style="font-size:12px;color:#667781;margin-top:8px">By applying, you agree: You are NOT an employee of SHYNONE. You earn only commission when you help someone pay. No salary.</p>
-</div>
-<!-- ============ JOBS MARKETPLACE - ADDED, AGENT ABOVE UNTOUCHED ============ -->
+<!-- LEFT COLUMN - COMPUTER: OUR APP'S JOB - TATI JOBS FIRST -->
+<div class="col-left">
 <div class="card"><h2>📅 Me Today - Centre</h2><p id="meTodayText">No job today yet. Your today's jobs will show here.</p><p class="notice" id="meTodaySub">Tap a job below to apply or post.</p><button class="btn btn-grey" onclick="loadJobsFromWorker()">🔄 Refresh My Jobs</button></div>
 <div class="card"><h2>💼 Jobs</h2><p>Two places: Tati Jobs are inside Tati. External Jobs are from outside Tati.</p><div class="tabs" style="margin-top:10px"><button id="tabTati" class="active" onclick="showJobTab('tati')">Tati Jobs</button><button id="tabExt" onclick="showJobTab('ext')">External Jobs</button></div>
 <div id="jobsTati">
@@ -110,7 +97,38 @@ textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-s
 <label>EXTERNAL JOBS LIST</label><div id="extJobsList"><p class="notice">No external jobs yet.</p></div>
 </div>
 </div>
+</div>
+<!-- RIGHT COLUMN - COMPUTER: AGENT + QUESTIONS -->
+<div class="col-right">
+<div class="card"><h2>How it works - 3 steps</h2><div class="step"><span>1</span><div><b>Apply here</b><small>Fill this form. Wait for approval.</small></div></div><div class="step"><span>2</span><div><b>Get your Agent Code</b><small>After we approve you, you get your real Agent Code here.</small></div></div><div class="step"><span>3</span><div><b>You get commission</b><small>Type YOUR Agent Code when they pay. We track it. You get paid.</small></div></div></div>
+<div class="card"><h2>📝 Apply to be an Agent</h2><p>Fill this. We will check and give you your Agent Code. One registration = you can also chat in Tati.</p>
+<label>YOUR NAME *</label><input id="aName" placeholder="Ex: Jemi">
+<label>YOUR NUMBER *</label><input id="aPhone" placeholder="84 123 4567" inputmode="tel">
+<label>📸 YOUR SELFIE - TAKE 1 PHOTO OF YOUR FACE *</label>
+<div class="selfieBox"><img id="selfiePreview"><input type="file" id="selfieInput" accept="image/*" capture="user" style="display:none" onchange="onSelfie(this)"><button class="btn btn-dark" type="button" onclick="document.getElementById('selfieInput').click()">📸 Take / Choose Selfie</button><p style="font-size:12px;color:#667781">We need to see who you are. No selfie = no approval.</p></div>
+<label>WHICH COUNTRY? *</label><select id="aCountry"><option>Mozambique</option><option>South Africa</option><option>Eswatini</option><option>Zimbabwe</option><option>Malawi</option><option>Zambia</option><option>Philippines</option><option>Other</option></select>
+<label>WHERE DO YOU LIVE? (City / Area)</label><input id="aArea" placeholder="Ex: Matola, Beira, Maputo...">
+<label>HOW MANY PEOPLE CAN YOU HELP PER WEEK?</label><select id="aHowMany"><option>1 - 5 people</option><option>6 - 10 people</option><option>11 - 20 people</option><option>20+ people</option></select>
+<label>HOW DO YOU WANT TO GET PAID? *</label>
+<div class="payChoice" id="payChoice"><button type="button" data-pay="M-Pesa" class="active" onclick="setPayMethod(this)">M-Pesa</button><button type="button" data-pay="Bank" onclick="setPayMethod(this)">Bank</button><button type="button" data-pay="GCash" onclick="setPayMethod(this)">GCash</button></div>
+<label id="payDetailLabel">M-PESA NUMBER FOR PAYMENT *</label><input id="payDetail" placeholder="Ex: 84 123 4567">
+<button class="btn btn-green" id="applyBtn" onclick="applyAgent()">✅ Apply - Send to Tati →</button>
+<div id="pendingBox" class="pending hidden"><p>⏳ <b>Application sent!</b></p><p style="font-size:13px">Waiting for Tati to approve you.<br>Come back here later - your Agent Code will appear here when approved.</p><button class="btn btn-dark" onclick="checkMyStatus(true)">🔄 Check If I'm Approved →</button></div>
+<div id="myCodeBox" class="mycode hidden"><p>✅ You are an Agent!</p><p>Your Agent Code is:</p><b id="myCode"></b><p style="font-size:12px">Tell customers to type this code when they pay.<br>Take a screenshot of this code.</p><button class="btn btn-dark" onclick="copyCode()">📋 Copy My Code</button><a href="./agent-dashboard.html" class="btn btn-green" style="text-decoration:none;display:block">📊 See My Dashboard →</a></div>
+<div id="pwBox" class="hidden" style="background:#e8f5e9;border:2px solid #00a884;border-radius:12px;padding:12px;margin-top:10px;text-align:center">
+<h3>🔒 Create Your Password</h3><p style="font-size:13px">This protects your money. You will use it to log in from any phone.</p>
+<div class="choiceRow"><button class="btn btn-dark" onclick="showPwType('tap')">🔢 Tap PIN</button><button class="btn btn-dark" onclick="showPwType('type')">⌨️ Type Password</button></div>
+<div id="pwTypeBox" class="hidden">
+<p id="pwStepText" style="font-size:13px;font-weight:800">Step 1: Tap your PIN - as many numbers as you want</p>
+<div id="tapArea" class="hidden"><div class="dots" id="pwDots"></div><div class="keypad"><button onclick="tapNum('1')">1</button><button onclick="tapNum('2')">2</button><button onclick="tapNum('3')">3</button><button onclick="tapNum('4')">4</button><button onclick="tapNum('5')">5</button><button onclick="tapNum('6')">6</button><button onclick="tapNum('7')">7</button><button onclick="tapNum('8')">8</button><button onclick="tapNum('9')">9</button><button onclick="tapBack()">⌫</button><button onclick="tapNum('0')">0</button><button onclick="tapClear()">C</button></div><button class="btn btn-green" onclick="tapDone()">✅ Done - Next →</button></div>
+<div id="typeArea" class="hidden"><label style="text-align:left">TYPE PASSWORD</label><input id="pwType1" type="password" placeholder="Your password"><label style="text-align:left">REPEAT PASSWORD</label><input id="pwType2" type="password" placeholder="Repeat same password"><button class="btn btn-green" onclick="saveTypedPw()">✅ Save Password →</button></div>
+</div>
+<p id="pwMsg" style="font-size:12px;color:#c62828"></p>
+</div>
+<p style="font-size:12px;color:#667781;margin-top:8px">By applying, you agree: You are NOT an employee of SHYNONE. You earn only commission when you help someone pay. No salary.</p>
+</div>
 <div class="card"><h2>❓ Questions</h2><p><b>Do I need money to start?</b><br>No. Just your phone.</p><p><b>When do I get paid?</b><br>When your customer pays and uses your code. We pay weekly via M-Pesa / Bank / GCash.</p><p><b>Can I be fired?</b><br>No boss. If you don't help anyone, you just earn 0. If you cheat, we block your code.</p></div>
+</div>
 </div>
 <script>
 const WORKER_URL = "https://tati-server.dilemahluza.workers.dev";
@@ -221,7 +239,6 @@ async function savePwToWorker(pw){
   }catch(e){ alert('No internet, try again.'); }
 }
 (function(){var p=localStorage.getItem('tati_agent_phone');if(p)document.getElementById('aPhone').value=p;var n=localStorage.getItem('tati_agent_name');if(n)document.getElementById('aName').value=n;if(p)checkMyStatus(false);})();
-// ===== JOBS MARKETPLACE - WORKER ONLY, NOTHING IN PHONE MEMORY =====
 var JOB_CATS=["Cleaning","Cooking","Babysitting","Construction","Driving","Gardening","Shop Work","Hair / Beauty","Security","Farming","Teaching","Other"];
 var _selSeekerCats=[],_selEmpCats=[],_guardianOn=false,_jobsCache=[];
 async function jobsCall(b){try{var r=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});return await r.json();}catch(e){return{ok:false};}}
