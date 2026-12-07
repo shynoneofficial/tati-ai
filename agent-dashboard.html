@@ -29,7 +29,8 @@ input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size
 <div class="topbar"><a href="./index.html">←</a><div class="logo">Tati<span>.</span></div><div style="flex:1"></div><a href="./jobs.html">Jobs</a></div>
 <div class="wrap">
 <div class="card" id="loginCard"><h2>🔒 My Agent Dashboard - Login</h2><p>Log in with your Agent Code + Password from any phone.</p>
-<label>YOUR AGENT CODE</label><input id="codeInput" placeholder="Ex: JEMI-482">
+<label>YOUR NUMBER</label><input id="phoneInput" placeholder="Ex: 84 123 4567" inputmode="tel">
+<label>YOUR AGENT CODE</label><input id="codeInput" placeholder="Ex: AG-4821">
 <label>YOUR PASSWORD</label>
 <div class="choiceRow"><button class="btn btn-dark" onclick="showLoginType('tap')">🔢 Tap PIN</button><button class="btn btn-dark" onclick="showLoginType('type')">⌨️ Type</button></div>
 <div id="loginTap" class="hidden"><div class="dots" id="loginDots">• • •</div><div class="keypad"><button onclick="loginTapNum('1')">1</button><button onclick="loginTapNum('2')">2</button><button onclick="loginTapNum('3')">3</button><button onclick="loginTapNum('4')">4</button><button onclick="loginTapNum('5')">5</button><button onclick="loginTapNum('6')">6</button><button onclick="loginTapNum('7')">7</button><button onclick="loginTapNum('8')">8</button><button onclick="loginTapNum('9')">9</button><button onclick="loginTapBack()">⌫</button><button onclick="loginTapNum('0')">0</button><button onclick="loginTapClear()">C</button></div></div>
@@ -58,23 +59,26 @@ function loginTapBack(){ loginPw=loginPw.slice(0,-1); updateLoginDots(); }
 function loginTapClear(){ loginPw=""; updateLoginDots(); }
 function getLoginPw(){ return loginMode==="tap" ? loginPw : document.getElementById('pwInput').value; }
 async function doLogin(){
+  var phone=document.getElementById('phoneInput').value.trim();
   var code=document.getElementById('codeInput').value.trim().toUpperCase(); var pw=getLoginPw();
-  if(!code||!pw){document.getElementById('loginMsg').textContent="Fill Code + Password.";return;}
+  if(!phone||!code||!pw){document.getElementById('loginMsg').textContent="Fill Number + Code + Password.";return;}
   try{
-    var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"login_agent",agentCode:code,password:pw})});
+    var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"login_agent",phone:phone,agentCode:code,password:pw})});
     var d=await res.json();
     if(!d.ok){ if(d.needPassword){document.getElementById('loginMsg').textContent="You have no password yet. Go to Jobs to create it.";} else document.getElementById('loginMsg').textContent=d.msg||"Wrong code / password."; return; }
+    localStorage.setItem('tati_agent_phone',phone);
     localStorage.setItem('tati_agent_code',code);
     sessionStorage.setItem('tati_agent_logged_in',code);
     document.getElementById('loginCard').classList.add('hidden');
     document.getElementById('result').classList.remove('hidden');
-    loadStats(code);
+    loadStats(code,phone);
   }catch(e){document.getElementById('loginMsg').textContent="No internet, try again.";}
 }
-async function loadStats(code){
+async function loadStats(code,phone){
   code=code||localStorage.getItem('tati_agent_code')||"";
+  phone=phone||localStorage.getItem('tati_agent_phone')||"";
   try{
-    var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"get_agent_stats",agentCode:code})});
+    var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"get_agent_stats",agentCode:code,phone:phone})});
     var d=await res.json(); if(!d.ok) return;
     document.getElementById('sCount').textContent=d.count;
     document.getElementById('sEarned').textContent=d.totalCommission;
@@ -93,13 +97,14 @@ async function changePw(){
   if(!oldP||!newP){document.getElementById('changeMsg').textContent="Fill all fields.";return;}
   if(newP!==newP2){document.getElementById('changeMsg').textContent="❌ New passwords don't match.";return;}
   var code=document.getElementById('agentCode').textContent||localStorage.getItem('tati_agent_code');
+  var phone=localStorage.getItem('tati_agent_phone')||document.getElementById('phoneInput').value.trim();
   try{
-    var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"change_agent_password",agentCode:code,oldPassword:oldP,newPassword:newP})});
+    var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"change_agent_password",agentCode:code,phone:phone,oldPassword:oldP,newPassword:newP})});
     var d=await res.json();
     if(d.ok){document.getElementById('changeMsg').textContent="✅ Password changed!"; document.getElementById('oldPw').value="";document.getElementById('newPw').value="";document.getElementById('newPw2').value="";}
     else document.getElementById('changeMsg').textContent="❌ "+(d.msg||"Error");
   }catch(e){document.getElementById('changeMsg').textContent="No internet.";}
 }
 function logout(){ sessionStorage.removeItem('tati_agent_logged_in'); location.reload(); }
-(function(){ var c=localStorage.getItem('tati_agent_code'); if(c) document.getElementById('codeInput').value=c; showLoginType('tap'); })();
+(function(){ var c=localStorage.getItem('tati_agent_code'); if(c) document.getElementById('codeInput').value=c; var p=localStorage.getItem('tati_agent_phone'); if(p) document.getElementById('phoneInput').value=p; showLoginType('tap'); })();
 </script></body></html>
