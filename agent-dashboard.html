@@ -25,6 +25,10 @@ input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size
 .keypad button{padding:14px;border:none;border-radius:12px;background:#f0f2f5;font-size:20px;font-weight:800;cursor:pointer}
 .dots{font-size:28px;letter-spacing:6px;text-align:center;margin:8px 0;min-height:36px}
 .choiceRow{display:flex;gap:8px}.choiceRow button{flex:1}
+.chatMsgs{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.chatBubble{max-width:85%;padding:9px 11px;font-size:14px;border-radius:12px;white-space:pre-wrap;word-break:break-word}
+.chatBubble.me{align-self:flex-end;background:#d9fdd3}
+.chatBubble.them{align-self:flex-start;background:#f0f2f5}
 </style></head><body>
 <div class="topbar"><a href="./index.html">←</a><div class="logo">Tati<span>.</span></div><div style="flex:1"></div><a href="./jobs.html">Jobs</a></div>
 <div class="wrap">
@@ -40,6 +44,7 @@ input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size
 <div id="result" class="hidden">
 <div class="stats"><div class="stat"><b id="sCount">0</b><span>PEOPLE HELPED</span></div><div class="stat"><b id="sEarned">0</b><span>MY COMMISSION</span></div><div class="stat"><b id="sUnpaid">0</b><span>TO PAY FRIDAY</span></div></div>
 <div class="card"><h2>👋 <span id="agentName"></span></h2><p>Code: <b id="agentCode"></b><br>Pay to: <b id="agentPay"></b><br>Total sales: <b id="totalSales"></b></p></div>
+<div class="card"><h2>💬 Chat with Tati - Payment</h2><p style="font-size:13px">This is where Tati tells you payment is coming. Reply here to confirm your pay details.</p><div id="dashChatMsgs" class="chatMsgs"><p style="color:#999;font-size:13px">No messages yet.</p></div><div style="display:flex;gap:6px"><input id="dashChatText" placeholder="Type reply..."><button class="btn btn-dark" style="width:80px;margin-top:0" onclick="sendDashChat()">Send</button></div><button class="btn btn-dark" onclick="loadDashChat()">🔄 Refresh Chat</button></div>
 <div class="card"><h2>🧾 My Sales</h2><div id="salesList" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div></div>
 <div class="card"><h2>🔑 Change Password</h2><p style="font-size:13px">Change your password any time.</p>
 <label>OLD PASSWORD</label><input id="oldPw" type="password" placeholder="Old password / PIN">
@@ -72,6 +77,7 @@ async function doLogin(){
     document.getElementById('loginCard').classList.add('hidden');
     document.getElementById('result').classList.remove('hidden');
     loadStats(code,phone);
+    loadDashChat();
   }catch(e){document.getElementById('loginMsg').textContent="No internet, try again.";}
 }
 async function loadStats(code,phone){
@@ -92,6 +98,25 @@ async function loadStats(code,phone){
     else list.innerHTML=d.sales.map(function(s){return "<div class='sale'><div><b>"+(s.product||'Sale')+" - "+s.amount+"</b><small>"+new Date(s.at).toLocaleString()+" • Customer: "+(s.customerPhone||'-')+"</small></div><div style='text-align:right'><b style='color:#00a884'>+"+s.commission+"</b><br><span class='"+(s.paid?'paid':'unpaid')+"'>"+(s.paid?'✅ PAID':'⏳ UNPAID')+"</span></div></div>";}).join("");
   }catch(e){}
 }
+async function loadDashChat(){
+  var phone=localStorage.getItem('tati_agent_phone')||document.getElementById('phoneInput').value.trim();
+  if(!phone) return;
+  try{
+    var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"get_agent_chat",phone:phone})});
+    var d=await res.json(); var msgs=(d.ok&&d.messages)?d.messages:[];
+    var box=document.getElementById('dashChatMsgs');
+    if(!msgs.length){box.innerHTML="<p style='color:#999;font-size:13px'>No messages yet. Tati will message you here when payment is coming.</p>";return;}
+    box.innerHTML=msgs.map(function(m){return "<div class='chatBubble "+(m.from==="applicant"?"me":"them")+"'>"+String(m.text||"").replace(/</g,"&lt;")+"</div>";}).join("");
+    box.scrollTop=box.scrollHeight;
+  }catch(e){}
+}
+async function sendDashChat(){
+  var phone=localStorage.getItem('tati_agent_phone')||document.getElementById('phoneInput').value.trim();
+  var inp=document.getElementById('dashChatText'); var txt=inp.value.trim(); if(!phone||!txt) return; inp.value="";
+  try{await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"send_agent_chat",phone:phone,from:"applicant",text:txt})}); loadDashChat();}catch(e){alert('No internet, try again.');}
+}
+document.getElementById('dashChatText').addEventListener('keydown',function(e){if(e.key==='Enter')sendDashChat();});
+setInterval(function(){ if(!document.getElementById('result').classList.contains('hidden')) loadDashChat(); },5000);
 async function changePw(){
   var oldP=document.getElementById('oldPw').value; var newP=document.getElementById('newPw').value; var newP2=document.getElementById('newPw2').value;
   if(!oldP||!newP){document.getElementById('changeMsg').textContent="Fill all fields.";return;}
