@@ -4,91 +4,180 @@
 <title>Me Today - Tati</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
-body{background:#f6f3ee;min-height:100dvh;padding-bottom:80px}
-#top{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#fff;position:sticky;top:0;z-index:10}
-#top a{text-decoration:none;color:#111;font-weight:700;font-size:14px}
-#top b{font-size:19px;font-weight:900;letter-spacing:-.3px}
-#card{background:#fff;margin:14px;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.08)}
-#userRow{display:flex;align-items:center;gap:10px;padding:14px 16px}
-#userRow .ava{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#018F99,#0a192f);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;flex-shrink:0}
-#userRow b{font-size:15px;display:block}
-#userRow small{color:#888;font-size:12px}
-#followBtn{margin-left:auto;padding:8px 16px;border-radius:999px;border:1.5px solid #0a192f;background:#fff;font-weight:800;font-size:13px;cursor:pointer}
-#followBtn.following{background:#018F99;color:#fff;border-color:#018F99}
-#photoArea{width:100%;aspect-ratio:4/4.2;background:linear-gradient(160deg,#0a192f,#018F99);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;color:#fff;position:relative;overflow:hidden}
-#photoArea img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
-#photoArea.hasPhoto img{display:block}
-#photoArea.hasPhoto .hint{display:none}
-.hint{padding:20px}
-.hint .big{font-size:48px}
-.hint h3{font-size:19px;margin:8px 0 4px}
-.hint p{font-size:13px;opacity:.85;line-height:1.5}
-#photoBtns{display:flex;gap:10px;position:relative;z-index:2;width:100%;padding:0 18px}
-#photoBtns label,#photoBtns button{flex:1;padding:13px;border:none;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer;text-align:center;background:#fff;color:#0a192f;box-shadow:0 4px 12px rgba(0,0,0,.2)}
-#mid{padding:16px}
-#caption{width:100%;border:none;outline:none;font-size:15px;resize:none;min-height:48px;line-height:1.5}
-#caption::placeholder{color:#aaa}
-#divider{height:1px;background:#eee;margin:4px 0 14px}
-#actions{display:flex;gap:10px}
-#actions button{flex:1;padding:13px;border-radius:999px;border:none;font-weight:800;font-size:14px;cursor:pointer}
-#createBtn{background:#0a192f;color:#fff}
-#postBtn{background:#018F99;color:#fff}
-#feedTitle{padding:4px 18px 10px;font-size:15px;font-weight:800}
-#feed{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:0 14px 14px}
-.feedItem{aspect-ratio:1/1;border-radius:16px;overflow:hidden;position:relative;background:#ddd}
-.feedItem img{width:100%;height:100%;object-fit:cover}
-.feedItem span{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;padding:4px 7px;border-radius:999px}
-#bottomNav{position:fixed;left:0;right:0;bottom:0;height:64px;background:#fff;border-top:1px solid #eee;display:flex}
-#bottomNav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#999;font-size:11px;font-weight:700}
+body{background:#f0f2f5;min-height:100dvh;padding-bottom:70px}
+#top{height:50px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;position:sticky;top:0;z-index:20;border-bottom:1px solid #ddd}
+#top b{font-size:18px;color:#018F99;font-weight:900}
+#layout{max-width:1200px;margin:0 auto;padding:12px}
+/* 1. TOP - keep as you liked */
+#composer{background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+#composerTop{display:flex;gap:10px;align-items:flex-start}
+#composerTop .ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#018F99,#0a192f);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+#composerTop textarea{flex:1;background:#f0f2f5;border:none;border-radius:14px;padding:10px 12px;font-size:14px;outline:none;resize:none;min-height:52px}
+#composerBtns{display:flex;gap:8px;margin-top:10px;padding-left:52px}
+#composerBtns label,#composerBtns button{flex:1;padding:9px;border:none;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;text-align:center}
+#upBtn{background:#018F99;color:#fff}
+#takeBtn{background:#0a192f;color:#fff}
+#postBtn{background:#fff;color:#018F99;border:1.5px solid #018F99!important}
+#previewMini{display:none;gap:8px;margin:10px 0 0 52px;align-items:center}
+#previewMini.show{display:flex}
+#previewMini img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+#previewMini span{font-size:12px;color:#555}
+/* 2. MIDDLE LINE - ONLY PHOTOS, NO CREATE */
+#storiesCard{background:#fff;border-radius:10px;margin-top:12px;padding:12px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+#storiesCard h4{font-size:13px;margin-bottom:8px}
+#storiesCard h4 small{color:#888;font-weight:400}
+#storiesRow{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}
+.storyCard{width:140px;flex-shrink:0;cursor:pointer}
+.storyImg{width:140px;height:185px;border-radius:12px;overflow:hidden;background:#eee}
+.storyImg img{width:100%;height:100%;object-fit:cover}
+.storyCap{font-size:12px;line-height:1.45;margin-top:6px;word-break:break-word;white-space:pre-wrap}
+.storyCap b{font-size:12px;color:#111;display:block;margin-bottom:2px}
+.storyTime{font-size:10px;color:#999;margin-top:2px}
+#emptyLine{font-size:13px;color:#888;text-align:center;padding:18px;line-height:1.5;border:1.5px dashed #ddd;border-radius:10px}
+/* 3. PEOPLE LIST - Computer: many rows filling screen, Phone: list down */
+#peopleCard{background:#fff;border-radius:10px;margin-top:12px;box-shadow:0 1px 2px rgba(0,0,0,.1);padding:12px}
+#peopleCard h4{font-size:13px;margin-bottom:10px}
+#peopleGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.personCard{display:flex;gap:10px;padding:10px;align-items:center;border:1px solid #eee;border-radius:10px;cursor:pointer;background:#fff}
+.personCard.active{border-color:#018F99;background:#eef8f9}
+.personCard .ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#018F99,#0a192f);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.personCard b{font-size:13px;display:block}
+.personCard small{font-size:11px;color:#888}
+.followBtn{margin-left:auto;padding:7px 12px;border-radius:999px;border:1.5px solid #0a192f;background:#fff;font-weight:700;font-size:11px;cursor:pointer;flex-shrink:0}
+.followBtn.following{background:#018F99;color:#fff;border-color:#018F99}
+#personLine{display:none;background:#fff;border-radius:10px;margin-top:12px;padding:12px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+#personLine.show{display:block}
+#personLineHead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#personLineHead .ava{width:36px;height:36px;border-radius:50%;background:#0a192f;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+#personPhotos{display:flex;gap:12px;overflow-x:auto}
+/* FULL SCREEN + ZOOM */
+#modal{position:fixed;inset:0;background:#000;display:none;flex-direction:column;z-index:999}
+#modalTop{display:flex;justify-content:space-between;align-items:center;padding:10px;color:#fff;gap:8px}
+#modalTop button{background:#fff;border:none;padding:7px 11px;border-radius:999px;font-weight:800;cursor:pointer;font-size:12px}
+#modalStage{flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none}
+#modalStage img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .15s;transform-origin:center}
+#modalCap{background:#000;color:#fff;padding:12px 14px;font-size:14px;line-height:1.5;white-space:pre-wrap;max-height:30vh;overflow-y:auto}
+#bottomNav{position:fixed;left:0;right:0;bottom:0;height:56px;background:#fff;border-top:1px solid #eee;display:flex}
+#bottomNav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;color:#999;font-size:11px;font-weight:700}
 #bottomNav a.active{color:#018F99}
+@media(max-width:600px){
+#peopleGrid{grid-template-columns:1fr}
+#composerBtns{padding-left:0;flex-wrap:wrap}
+#composerBtns label,#composerBtns button{flex:1 1 30%}
+}
 </style></head><body>
-<div id="top"><a href="./index.html">← Back</a><b>Me Today</b><a href="./index.html">✕</a></div>
+<div id="top"><b>Tati</b><span>🔍 &nbsp; 💬 &nbsp; 🔔</span></div>
+<div id="layout">
+  <!-- 1. TOP -->
+  <div id="composer">
+    <div id="composerTop"><div class="ava">M</div><textarea id="caption" placeholder="What are you doing today? ✍️ Type as long as you want..."></textarea></div>
+    <div id="previewMini"><img id="previewImg"><span>Your photo - ready to post.</span></div>
+    <div id="composerBtns"><label id="upBtn" for="fileInput">📁 Upload Photo</label><button id="takeBtn" onclick="document.getElementById('fileInput').click()">📷 Take Photo</button><button id="postBtn" onclick="postToday()">Post →</button></div>
+    <input type="file" id="fileInput" accept="image/*" hidden>
+  </div>
 
-<div id="card">
-  <div id="userRow">
-    <div class="ava">M</div>
-    <div><b>Me</b><small>Today • 24h only</small></div>
-    <button id="followBtn" onclick="toggleFollow(this)">+ Follow</button>
+  <!-- 2. MIDDLE LINE - ONLY PHOTOS -->
+  <div id="storiesCard">
+    <h4>📸 Me Today <small>• Max 5 a day • Newest first • Tap photo for full screen + zoom</small></h4>
+    <div id="storiesRow"></div>
+    <div id="emptyLine" style="display:none">No photos yet.<br>Empty - waiting for first post.<br>Upload / Take a photo above 👆</div>
   </div>
-  <div id="photoArea">
-    <img id="preview" alt="">
-    <div class="hint"><div class="big">📸</div><h3>What are you doing today?</h3><p>Share your moment.<br>It disappears in 24 hours.</p></div>
-    <div id="photoBtns">
-      <label for="fileInput">📁 Upload</label>
-      <button onclick="document.getElementById('fileInput').click()">📷 Take Photo</button>
-    </div>
-    <input type="file" id="fileInput" accept="image/*" capture="environment" hidden>
+
+  <!-- 3. PEOPLE - Computer: many rows, Phone: list down -->
+  <div id="peopleCard">
+    <h4>👥 People who posted today <small>• Click a person to see his line + Follow</small></h4>
+    <div id="peopleGrid"></div>
+    <div id="emptyPeople" style="font-size:12px;color:#888;padding:8px 0">No one has posted yet.</div>
   </div>
-  <div id="mid">
-    <textarea id="caption" placeholder="Write a caption... ✨"></textarea>
-    <div id="divider"></div>
-    <div id="actions">
-      <button id="createBtn" onclick="window.location.href='./create.html'">✨ Create Page</button>
-      <button id="postBtn" onclick="postToday()">Post →</button>
-    </div>
+
+  <!-- PERSON'S LINE -->
+  <div id="personLine">
+    <div id="personLineHead"><div class="ava" id="plAva">M</div><div><b id="plName">You</b><div style="font-size:11px;color:#888" id="plSub"></div></div><button class="followBtn" id="plFollow" onclick="toggleFollow(this)">+ Follow</button></div>
+    <div id="personPhotos"></div>
   </div>
 </div>
 
-<div id="feedTitle">✨ Today from everyone</div>
-<div id="feed">
-  <div class="feedItem"><img src="./Tati_logo.png"><span>@you</span></div>
-  <div class="feedItem"><img src="./Tati_logo.png"><span>@tati</span></div>
-  <div class="feedItem"><img src="./Tati_logo.png"><span>@friend</span></div>
-  <div class="feedItem"><img src="./Tati_logo.png"><span>@friend2</span></div>
-  <div class="feedItem"><img src="./Tati_logo.png"><span>@friend3</span></div>
-  <div class="feedItem"><img src="./Tati_logo.png"><span>@friend4</span></div>
+<!-- FULL SCREEN + ZOOM -->
+<div id="modal">
+  <div id="modalTop"><span id="modalName">Me Today</span><span><button onclick="zoomOut()">− Zoom Out</button> <button onclick="zoomIn()">+ Zoom In</button> <button onclick="resetZoom()">Reset</button> <button onclick="closeModal()">✕ Close</button></span></div>
+  <div id="modalStage"><img id="modalImg"></div>
+  <div id="modalCap"></div>
 </div>
 
 <nav id="bottomNav">
   <a href="./index.html">🏠<span>Home</span></a>
   <a href="./me-today.html" class="active">📸<span>Me Today</span></a>
   <a href="./people.html">💬<span>Chats</span></a>
-  <a href="./tati-cinema.html">🎬<span>Films</span></a>
+  <a href="./pages.html">📄<span>Pages</span></a>
   <a href="./jobs.html">💰<span>Jobs</span></a>
 </nav>
 <script>
+let myPhoto="";let selectedPerson="You";let scale=1,tx=0,ty=0,startX=0,startY=0,dragging=false,lastDist=0;
+function getPosts(){try{return JSON.parse(localStorage.getItem('tati_me_today')||'[]');}catch(e){return[]}}
+function savePosts(p){localStorage.setItem('tati_me_today',JSON.stringify(p));}
+function timeStr(t){var d=new Date(t);return d.getHours()+":"+String(d.getMinutes()).padStart(2,'0');}
 function toggleFollow(btn){btn.classList.toggle('following');btn.textContent=btn.classList.contains('following')?'✓ Following':'+ Follow';}
-document.getElementById('fileInput').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var img=document.getElementById('preview');img.src=URL.createObjectURL(f);document.getElementById('photoArea').classList.add('hasPhoto');});
-function postToday(){if(!document.getElementById('preview').src){alert('Take or upload a photo first');return}alert('Posted! ✅');document.getElementById('caption').value='';}
+function applyZoom(){document.getElementById('modalImg').style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';}
+function zoomIn(){scale=Math.min(4,scale+0.5);applyZoom();}
+function zoomOut(){scale=Math.max(1,scale-0.5);if(scale===1){tx=0;ty=0}applyZoom();}
+function resetZoom(){scale=1;tx=0;ty=0;applyZoom();}
+function openModal(img,cap,name){scale=1;tx=0;ty=0;applyZoom();document.getElementById('modalImg').src=img;document.getElementById('modalCap').textContent=cap||'';document.getElementById('modalName').textContent=name+' • Me Today';document.getElementById('modal').style.display='flex';}
+function closeModal(){document.getElementById('modal').style.display='none';resetZoom();}
+var stage=document.getElementById('modalStage');
+stage.addEventListener('wheel',function(e){e.preventDefault();if(e.deltaY<0)zoomIn();else zoomOut();},{passive:false});
+stage.addEventListener('dblclick',function(){if(scale===1)zoomIn();else resetZoom();});
+stage.addEventListener('touchstart',function(e){if(e.touches.length===2){lastDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}else if(e.touches.length===1){dragging=true;startX=e.touches[0].clientX-tx;startY=e.touches[0].clientY-ty;}},{passive:true});
+stage.addEventListener('touchmove',function(e){if(e.touches.length===2){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(lastDist){scale=Math.max(1,Math.min(4,scale+(d-lastDist)/200));applyZoom();}lastDist=d;}else if(dragging&&scale>1){tx=e.touches[0].clientX-startX;ty=e.touches[0].clientY-startY;applyZoom();}},{passive:true});
+stage.addEventListener('touchend',function(){dragging=false;lastDist=0;});
+function makeStoryCard(p){
+  var c=document.createElement('div');c.className='storyCard';
+  var capDiv=document.createElement('div');capDiv.className='storyCap';
+  var b=document.createElement('b');b.textContent=p.name;capDiv.appendChild(b);
+  var txt=document.createTextNode(p.cap||'');capDiv.appendChild(txt);
+  var imgWrap=document.createElement('div');imgWrap.className='storyImg';
+  var img=document.createElement('img');img.src=p.img;imgWrap.appendChild(img);
+  imgWrap.onclick=function(){openModal(p.img,p.cap,p.name)};
+  var t=document.createElement('div');t.className='storyTime';t.textContent=timeStr(p.time)+' • Tap photo for full screen';
+  c.appendChild(imgWrap);c.appendChild(capDiv);c.appendChild(t);return c;
+}
+function render(){
+  var posts=getPosts().sort(function(a,b){return b.time-a.time;});
+  var row=document.getElementById('storiesRow');row.innerHTML='';
+  posts.forEach(function(p){row.appendChild(makeStoryCard(p));});
+  document.getElementById('emptyLine').style.display=posts.length?'none':'block';
+  var people={};posts.forEach(function(p){if(!people[p.name])people[p.name]=[];people[p.name].push(p);});
+  var grid=document.getElementById('peopleGrid');grid.innerHTML='';
+  document.getElementById('emptyPeople').style.display=posts.length?'none':'block';
+  Object.keys(people).forEach(function(name){
+    var r=document.createElement('div');r.className='personCard'+(name===selectedPerson?' active':'');
+    r.innerHTML='<div class="ava">'+name[0]+'</div><div><b>'+name+'</b><small>'+people[name].length+' photo(s) today</small></div><button class="followBtn" onclick="event.stopPropagation();toggleFollow(this)">+ Follow</button>';
+    r.onclick=function(){selectedPerson=name;showPersonLine(name,people[name]);render();};
+    grid.appendChild(r);
+  });
+}
+function showPersonLine(name,photos){
+  var box=document.getElementById('personLine');box.classList.add('show');
+  document.getElementById('plAva').textContent=name[0];
+  document.getElementById('plName').textContent=name;
+  document.getElementById('plSub').textContent=photos.length+' photo(s) today';
+  var f=document.getElementById('plFollow');f.textContent='+ Follow';f.classList.remove('following');
+  var wrap=document.getElementById('personPhotos');wrap.innerHTML='';
+  photos.sort(function(a,b){return b.time-a.time;}).forEach(function(p){wrap.appendChild(makeStoryCard(p));});
+  box.scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('fileInput').addEventListener('change',function(e){
+  var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){myPhoto=ev.target.result;document.getElementById('previewImg').src=myPhoto;document.getElementById('previewMini').classList.add('show');};r.readAsDataURL(f);
+});
+function postToday(){
+  if(!myPhoto){alert('Take or upload a photo first');return}
+  var cap=document.getElementById('caption').value;
+  var posts=getPosts();var today=new Date().toDateString();
+  var todayCount=posts.filter(function(p){return new Date(p.time).toDateString()===today && p.name==='You';}).length;
+  if(todayCount>=5){alert('Max 5 photos a day. You already posted 5 today.');return}
+  posts.unshift({img:myPhoto,cap:cap,name:'You',time:Date.now()});savePosts(posts);
+  document.getElementById('caption').value='';myPhoto='';document.getElementById('previewMini').classList.remove('show');
+  selectedPerson='You';render();showPersonLine('You',posts.filter(function(p){return p.name==='You';}));
+}
+render();
 </script>
 </body></html>
