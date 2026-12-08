@@ -214,16 +214,17 @@ let chatHistory=[];
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function showToast(msg){var t=document.getElementById("tatiToast");t.textContent=msg;t.style.display="block";clearTimeout(t._timer);t._timer=setTimeout(function(){t.style.display="none"},2200)}
 function goHome(){window.location.href="./index.html";}
-function openMeToday(){window.location.href="./people.html#me-today";}
+function openMeToday(){window.location.href="./me-today.html";}
 function goToPage(url){if(!url||url==="#")return;window.location.href=url;}
 function addBubble(t,type){var b=document.createElement("div");b.className="bubble "+type;b.innerHTML="<span>"+esc(t)+"</span>";document.getElementById("chat").appendChild(b);var c=document.getElementById("chatView");c.scrollTop=c.scrollHeight}
 function openTextPage(){document.getElementById("homeView").classList.add("hidden");document.getElementById("chatView").classList.remove("hidden");document.getElementById("inputArea").classList.remove("hidden");document.getElementById("textLink").classList.add("active");if(document.getElementById("chat").children.length===0){var t=applyHomeLang(localStorage.getItem("tati_lang")||"English");addBubble(t.greet,"tati")}document.getElementById("textInput").focus()}
 async function sendToTati(q){chatHistory.push({role:"user",content:q});addBubble("...","tati");var thinking=document.getElementById("chat").lastChild;try{var res=await fetch(WORKER_URL+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:chatHistory})});var data=await res.json().catch(()=>({}));thinking.remove();if(!res.ok||!data.reply){addBubble("Brain error: "+(data.error||("Worker said "+res.status))+". Check GROQ key in Worker, my friend.","tati");return}var reply=data.reply;chatHistory.push({role:"assistant",content:reply});if(chatHistory.length>20)chatHistory=chatHistory.slice(-20);addBubble(reply,"tati")}catch(e){thinking.remove();addBubble("Sorry, I can't reach my brain right now ("+e.message+"). Check data / Worker URL.","tati")}}
 document.getElementById("sendBtn").onclick=function(){var q=document.getElementById("textInput").value.trim();if(!q)return;addBubble(q,"user");document.getElementById("textInput").value="";sendToTati(q)};
 document.getElementById("textInput").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();document.getElementById("sendBtn").click()}});
-document.getElementById("centerLogo").onclick=function(e){e.stopPropagation();goHome()};
+document.getElementById("centerLogo").onclick=function(e){e.stopPropagation();window.open("https://shynoneofficial.github.io/shynone-music/","_blank");};
 var TATI_SEARCH_ITEMS=[
 {title:"🎬 Tati Cinema",desc:"1 Hour Movie • Tuesday 9 PM • Only 30 Days",keys:"cinema movie film sinema",url:"./tati-cinema.html"},
+{title:"📸 Me Today",desc:"Post your photo today, 24h only",keys:"me today metoday photo status",url:"./me-today.html"},
 {title:"💰 Earn Cash - Become Agent",desc:"Help people install Tati, get 20% commission",keys:"earn cash money agent job jobs work",url:"./jobs.html"},
 {title:"🔒 Secret Room",desc:"Private chat, 50 MT / month",keys:"secret room axihundleni private hidden",url:"#secret"},
 {title:"📦 Safe Box",desc:"Keep documents, photos safe",keys:"safe box caixa segura documents photos",url:"./safe.html"},
