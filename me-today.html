@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Me Today - Tati</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,sans-serif}
+body{background:#f6f3ee;padding-bottom:30px}
+.topbar{background:#0a192f;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.topbar a{color:#fff;text-decoration:none;font-weight:800;font-size:14px}
+.logo{font-size:22px;font-weight:900}.logo span{color:#00a884}
+.wrap{max-width:560px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card h2{font-size:18px}.card p{font-size:14px;color:#333;line-height:1.5;margin-top:6px}
+label{font-size:12px;font-weight:800;color:#667781;display:block;margin:10px 0 4px}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;outline:none}
+.btn{display:block;width:100%;padding:13px;border:none;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;text-align:center;margin-top:12px}
+.btn-green{background:#00a884;color:#fff}.btn-dark{background:#0a192f;color:#fff}.btn-grey{background:#f0f2f5;color:#111}
+.btn-small{padding:7px 10px;font-size:12px;margin-top:4px}
+.hidden{display:none!important}
+.mineRow{display:flex;gap:10px;overflow-x:auto;padding:6px 0}
+.person{flex:0 0 84px;text-align:center}
+.person img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #00a884;background:#eee;display:block;margin:0 auto 4px;cursor:pointer}
+.person b{font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.person small{font-size:10px;color:#667781}
+.myPhotos{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.myPhotos img{width:80px;height:80px;border-radius:10px;object-fit:cover}
+.viewer{position:fixed;inset:0;background:#000;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.viewer img{max-width:100%;max-height:72vh;border-radius:12px;object-fit:contain}
+.viewer p{color:#fff;margin-top:10px;font-size:14px;text-align:center}
+.notice{font-size:12px;color:#667781;margin-top:6px}
+.choice{display:flex;gap:6px}.choice button{flex:1;padding:10px;border:2px solid #ddd;background:#fff;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer}.choice button.active{background:#0a192f;color:#fff;border-color:#0a192f}
+</style></head><body>
+<div class="topbar"><a href="./index.html">←</a><div class="logo">Tati<span>.</span></div><div style="flex:1"></div><a href="./index.html">Home</a></div>
+<div class="wrap">
+<div class="card"><h2>📸 Me Today</h2><p>Post your photo today. Disappears after <b>24h</b>. Free. Page is optional.</p><p id="leftText" style="font-weight:800">Today: 0 / 5 used</p><p id="followersText" style="font-weight:800;color:#00a884">👥 My Followers: 0</p></div>
+<div class="card"><h2>📄 My Page - Optional</h2><p id="pageStatus">No Page yet. Me Today works fine without a Page.</p><a id="createPageBtn" href="./pages.html" class="btn btn-dark" style="text-decoration:none">📄 Create My Page →</a><p class="notice">Creates Page the normal way in Pages. After you create it, it links to Me Today automatically.</p><a id="myPageLink" href="#" class="btn btn-green hidden" style="text-decoration:none">📄 See My Page →</a></div>
+<div class="card"><h2>➕ Post My Photo Today</h2>
+<label>YOUR NUMBER</label><input id="mePhone" placeholder="84 123 4567" inputmode="tel">
+<label>YOUR NAME</label><input id="meName" placeholder="Ex: Jemi">
+<label>YOUR PHOTO - PHOTO ONLY</label><input type="file" id="meFile" accept="image/*" style="display:none" onchange="onMePhoto(this)">
+<button class="btn btn-dark" onclick="document.getElementById('meFile').click()">📸 Take / Choose Photo</button>
+<img id="mePreview" style="display:none;width:100%;border-radius:12px;margin-top:10px;max-height:280px;object-fit:cover">
+<label>AFTER 24H, WHAT HAPPENS?</label><div class="choice" id="keepChoice"><button type="button" id="keepYesBtn" data-keep="yes" onclick="setKeep(this)">✅ Keep on My Page</button><button type="button" data-keep="no" class="active" onclick="setKeep(this)">🗑️ Disappear Only</button></div><p id="keepHint" class="notice">No Page yet, so photos will disappear. Create Page above to Keep.</p>
+<label>WHO CAN SEE THIS?</label><select id="meAudience"><option value="public">🌍 Public - Everyone</option><option value="friends">👥 Friends Only - Followers + Chats</option></select>
+<label>🚫 DON'T SHOW TO THESE NUMBERS (optional)</label><input id="meBlocked" placeholder="Ex: 841234567, 851234567">
+<button class="btn btn-green" onclick="postMeToday()">✅ Post Me Today →</button><p id="postMsg" class="notice"></p></div>
+<div class="card"><h2>👀 My Photos Today</h2><div id="myList" class="myPhotos"><p class="notice">No photo today yet.</p></div></div>
+<div class="card"><h2>🌍 Everyone Today</h2><p>Tap photo to view. Follow people you like.</p><div id="allList" class="mineRow"><p class="notice">No Me Today yet.</p></div><button class="btn btn-grey" onclick="loadMeToday()">🔄 Refresh</button></div>
+</div>
+<div id="viewer" class="viewer hidden" onclick="if(event.target.id==='viewer'||event.target.id==='viewerImg')this.classList.add('hidden')"><img id="viewerImg"><p id="viewerText"></p><button class="btn btn-green" id="viewerFollow" style="max-width:280px">➕ Follow</button><a id="viewerPage" class="btn btn-dark" style="max-width:280px;text-decoration:none">📄 See Their Page</a><p style="font-size:12px;color:#aaa">Tap photo to close</p></div>
+<script>
+const WORKER_URL="https://tati-server.dilemahluza.workers.dev";
+const PAGES_WORKER_URL="https://tati-pages.dilemahluza.workers.dev";
+let mePhotoData=""; let keepOnPage="no"; let hasPage=false;
+function cleanP(p){var s=String(p||"").replace(/\D/g,"");if(s.startsWith("258")&&s.length===12)s=s.slice(3);if(s.startsWith("0")&&s.length===10)s=s.slice(1);return s;}
+function setKeep(btn){if(btn.id==="keepYesBtn" && !hasPage){alert('Create My Page first to Keep. Photos will disappear for now.');return;}keepOnPage=btn.getAttribute("data-keep");document.querySelectorAll("#keepChoice button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");}
+function onMePhoto(input){var file=input.files[0];if(!file)return;if(file.type.indexOf("video")>=0){alert("No videos for now. Photo only.");return;}var reader=new FileReader();reader.onload=function(e){var img=new Image();img.onload=function(){var canvas=document.createElement("canvas");var max=600;var w=img.width,h=img.height;if(w>h){if(w>max){h=h*max/w;w=max;}}else{if(h>max){w=w*max/h;h=max;}}canvas.width=w;canvas.height=h;canvas.getContext("2d").drawImage(img,0,0,w,h);mePhotoData=canvas.toDataURL("image/jpeg",0.6);var p=document.getElementById("mePreview");p.src=mePhotoData;p.style.display="block";};img.src=e.target.result;};reader.readAsDataURL(file);}
+async function checkMyPageAndFollowers(){var ph=document.getElementById('mePhone').value.trim();if(!ph)return;document.getElementById('createPageBtn').href='./pages.html?from=me_today&phone='+encodeURIComponent(cleanP(ph));
+try{var r=await fetch(PAGES_WORKER_URL+"/pages?user_id="+encodeURIComponent(cleanP(ph)));var list=await r.json();hasPage=Array.isArray(list)&&list.length>0;}catch(e){hasPage=false;}
+try{var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"get_followers_count",phone:ph})});var d=await res.json();if(d.ok)document.getElementById('followersText').textContent='👥 My Followers: '+(d.count||0);}catch(e){}
+if(hasPage){document.getElementById('pageStatus').textContent='✅ Page linked! Your Kept photos will move there.';document.getElementById('myPageLink').classList.remove('hidden');document.getElementById('myPageLink').href='./pages.html?user_id='+encodeURIComponent(cleanP(ph));document.getElementById('keepHint').textContent='✅ Page linked - you can now Keep photos.';}else{document.getElementById('pageStatus').textContent='No Page yet. Me Today works fine without a Page.';document.getElementById('myPageLink').classList.add('hidden');document.getElementById('keepHint').textContent='No Page yet, so photos will disappear. Create Page above to Keep.';}}
+async function postMeToday(){var ph=document.getElementById('mePhone').value.trim();var nm=document.getElementById('meName').value.trim();if(!ph||ph.length<9){alert('Type your number first.');return;}if(!mePhotoData){alert('Choose a photo first.');return;}if(keepOnPage==="yes" && !hasPage){alert('Create Page first to Keep. Posting as Disappear for now.');keepOnPage="no";}document.getElementById('postMsg').textContent='⏳ Posting...';var blocked=document.getElementById('meBlocked').value.split(",").map(function(s){return s.trim();}).filter(function(s){return s;});try{var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"post_me_today",phone:ph,name:nm,photo:mePhotoData,keepOnPage:keepOnPage,audience:document.getElementById('meAudience').value,blocked:blocked})});var d=await res.json();if(d.ok){document.getElementById('postMsg').textContent='✅ Posted! '+(keepOnPage==="yes"?"After 24h it will move to your Page.":"After 24h it will disappear.");mePhotoData="";document.getElementById('mePreview').style.display='none';document.getElementById('meFile').value="";loadMeToday();}else{document.getElementById('postMsg').textContent='❌ '+(d.msg||'Error. Max 5 per day?');}}catch(e){document.getElementById('postMsg').textContent='No internet, try again.';}}
+async function loadMeToday(){var ph=document.getElementById('mePhone').value.trim()||localStorage.getItem('tati_phone')||"";try{var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"list_me_today",phone:ph,viewerPhone:ph})});var d=await res.json();var all=(d.ok&&d.items)?d.items:[];var mine=all.filter(function(x){return x.phone.replace(/\D/g,"").slice(-9)===(ph||"").replace(/\D/g,"").slice(-9);});document.getElementById('leftText').textContent='Today: '+mine.length+' / 5 used';var myBox=document.getElementById('myList');if(!mine.length)myBox.innerHTML='<p class="notice">No photo today yet.</p>';else myBox.innerHTML=mine.map(function(x){var left=Math.max(0,x.expiresAt-Date.now());var h=Math.floor(left/3600000);var m=Math.floor((left%3600000)/60000);return '<div style="position:relative"><img src="'+x.photo+'"><button onclick="delMeToday(\''+x.id+'\')" style="position:absolute;top:2px;right:2px;background:#e53935;color:#fff;border:none;border-radius:50%;width:22px;height:22px;cursor:pointer">×</button><small style="display:block;font-size:10px;text-align:center">'+h+'h '+m+'m left • '+(x.keepOnPage==="yes"?"📌 Keep":"🗑️ Gone")+'</small></div>';}).join('');var allBox=document.getElementById('allList');if(!all.length)allBox.innerHTML='<p class="notice">No Me Today yet.</p>';else allBox.innerHTML=all.map(function(x){var left=Math.max(0,x.expiresAt-Date.now());var h=Math.floor(left/3600000);return '<div class="person"><img src="'+x.photo+'" onclick="openViewer(\''+x.id+'\')"><b>'+String(x.name||x.phone).replace(/</g,"&lt;")+'</b><small>'+h+'h left</small><button class="btn btn-dark btn-small" onclick="followPerson(\''+x.phone+'\',this)">➕ Follow</button></div>';}).join('');window._meTodayCache=all;}catch(e){}}
+function openViewer(id){var x=(window._meTodayCache||[]).find(function(i){return i.id===id;});if(!x)return;document.getElementById('viewerImg').src=x.photo;document.getElementById('viewerText').textContent=(x.name||x.phone)+' • Expires in '+Math.max(0,Math.floor((x.expiresAt-Date.now())/3600000))+'h • '+(x.keepOnPage==="yes"?"Will move to Page":"Will disappear");document.getElementById('viewerPage').href='./pages.html?phone='+encodeURIComponent(cleanP(x.phone));document.getElementById('viewerFollow').onclick=function(){followPerson(x.phone,document.getElementById('viewerFollow'));};document.getElementById('viewer').classList.remove('hidden');}
+async function followPerson(targetPhone,btn){var me=document.getElementById('mePhone').value.trim()||localStorage.getItem('tati_phone')||"";if(!me){alert('Type your number at top first, then Follow.');return;}if(cleanP(me)===cleanP(targetPhone)){alert('That is you.');return;}try{var res=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"follow_user",from:me,to:targetPhone})});var d=await res.json();if(d.ok){if(btn)btn.textContent='✅ Following';checkMyPageAndFollowers();alert('✅ Following! You will see their Me Today. Also follow their Page in Pages.');}}catch(e){alert('No internet.');}}
+async function delMeToday(id){if(!confirm('Delete this photo?'))return;var ph=document.getElementById('mePhone').value.trim();try{await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"delete_me_today",id:id,phone:ph})});loadMeToday();}catch(e){}}
+document.getElementById('mePhone').addEventListener('change',function(){checkMyPageAndFollowers();});
+(function(){var p=localStorage.getItem('tati_phone')||localStorage.getItem('tati_agent_phone')||"";if(p)document.getElementById('mePhone').value=p;var n=localStorage.getItem('tati_name')||localStorage.getItem('tati_agent_name')||"";if(n)document.getElementById('meName').value=n;checkMyPageAndFollowers();loadMeToday();})();
+setInterval(loadMeToday,30000);
+</script></body></html>
