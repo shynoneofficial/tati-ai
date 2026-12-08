@@ -1,68 +1,82 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Me Today - Tati</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,sans-serif}
-body{background:#fff;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:80px}
-#top{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:2px solid #0a192f;position:sticky;top:0;background:#fff;z-index:10}
-#top b{font-size:18px;font-weight:900}
-#top a{text-decoration:none;color:#018F99;font-weight:800;font-size:14px}
-#wrap{flex:1;display:flex;flex-direction:column;gap:0;width:100%}
-#photoArea{width:100%;min-height:52vh;background:#f0f2f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;border-bottom:1px solid #ddd;position:relative;overflow:hidden}
-#photoArea img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+body{background:#f6f3ee;min-height:100dvh;padding-bottom:80px}
+#top{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#fff;position:sticky;top:0;z-index:10}
+#top a{text-decoration:none;color:#111;font-weight:700;font-size:14px}
+#top b{font-size:19px;font-weight:900;letter-spacing:-.3px}
+#card{background:#fff;margin:14px;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+#userRow{display:flex;align-items:center;gap:10px;padding:14px 16px}
+#userRow .ava{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#018F99,#0a192f);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;flex-shrink:0}
+#userRow b{font-size:15px;display:block}
+#userRow small{color:#888;font-size:12px}
+#followBtn{margin-left:auto;padding:8px 16px;border-radius:999px;border:1.5px solid #0a192f;background:#fff;font-weight:800;font-size:13px;cursor:pointer}
+#followBtn.following{background:#018F99;color:#fff;border-color:#018F99}
+#photoArea{width:100%;aspect-ratio:4/4.2;background:linear-gradient(160deg,#0a192f,#018F99);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;color:#fff;position:relative;overflow:hidden}
+#photoArea img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
 #photoArea.hasPhoto img{display:block}
-#photoArea.hasPhoto .photoHint{display:none}
-.photoHint{font-size:15px;color:#555;line-height:1.4}
-#photoBtns{display:flex;gap:10px;width:100%;max-width:520px;z-index:2}
-#photoBtns label,#photoBtns button{flex:1;padding:14px 10px;border:none;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;text-align:center}
-#takeBtn{background:#0a192f;color:#fff}
-#uploadBtn{background:#018F99;color:#fff}
-#mid{padding:16px;display:flex;flex-direction:column;gap:14px;width:100%}
-#caption{width:100%;border:1.5px solid #ddd;border-radius:12px;padding:14px;font-size:15px;outline:none;resize:none;min-height:70px}
-#caption:focus{border-color:#018F99}
-#actions{display:flex;gap:10px;width:100%}
-#actions button{flex:1;padding:14px;border-radius:12px;border:none;font-weight:800;font-size:15px;cursor:pointer}
-#followBtn{background:#fff;color:#0a192f;border:2px solid #0a192f!important}
-#followBtn.following{background:#018F99;color:#fff;border-color:#018F99!important}
+#photoArea.hasPhoto .hint{display:none}
+.hint{padding:20px}
+.hint .big{font-size:48px}
+.hint h3{font-size:19px;margin:8px 0 4px}
+.hint p{font-size:13px;opacity:.85;line-height:1.5}
+#photoBtns{display:flex;gap:10px;position:relative;z-index:2;width:100%;padding:0 18px}
+#photoBtns label,#photoBtns button{flex:1;padding:13px;border:none;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer;text-align:center;background:#fff;color:#0a192f;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+#mid{padding:16px}
+#caption{width:100%;border:none;outline:none;font-size:15px;resize:none;min-height:48px;line-height:1.5}
+#caption::placeholder{color:#aaa}
+#divider{height:1px;background:#eee;margin:4px 0 14px}
+#actions{display:flex;gap:10px}
+#actions button{flex:1;padding:13px;border-radius:999px;border:none;font-weight:800;font-size:14px;cursor:pointer}
 #createBtn{background:#0a192f;color:#fff}
-#postBtn{width:100%;padding:15px;border:none;border-radius:12px;background:#018F99;color:#fff;font-weight:900;font-size:16px;cursor:pointer}
-#feed{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#eee}
-.feedItem{aspect-ratio:1/1;background:#ddd;position:relative;overflow:hidden}
-.feedItem img{width:100%;height:100%;object-fit:cover;display:block}
-.feedItem span{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:4px 8px;border-radius:999px}
-#bottomNav{position:fixed;left:0;right:0;bottom:0;height:64px;background:#fff;border-top:2px solid #0a192f;display:flex;z-index:9000}
-#bottomNav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#111;font-size:11px;font-weight:800}
+#postBtn{background:#018F99;color:#fff}
+#feedTitle{padding:4px 18px 10px;font-size:15px;font-weight:800}
+#feed{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:0 14px 14px}
+.feedItem{aspect-ratio:1/1;border-radius:16px;overflow:hidden;position:relative;background:#ddd}
+.feedItem img{width:100%;height:100%;object-fit:cover}
+.feedItem span{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;padding:4px 7px;border-radius:999px}
+#bottomNav{position:fixed;left:0;right:0;bottom:0;height:64px;background:#fff;border-top:1px solid #eee;display:flex}
+#bottomNav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#999;font-size:11px;font-weight:700}
 #bottomNav a.active{color:#018F99}
 </style></head><body>
-<div id="top"><a href="./index.html">← Back</a><b>📸 Me Today</b><a href="./index.html">Home</a></div>
+<div id="top"><a href="./index.html">← Back</a><b>Me Today</b><a href="./index.html">✕</a></div>
 
-<div id="wrap">
+<div id="card">
+  <div id="userRow">
+    <div class="ava">M</div>
+    <div><b>Me</b><small>Today • 24h only</small></div>
+    <button id="followBtn" onclick="toggleFollow(this)">+ Follow</button>
+  </div>
   <div id="photoArea">
     <img id="preview" alt="">
-    <div class="photoHint">📸<br><b>What are you doing today?</b><br>Take a photo or upload one.<br>It disappears in 24h.</div>
+    <div class="hint"><div class="big">📸</div><h3>What are you doing today?</h3><p>Share your moment.<br>It disappears in 24 hours.</p></div>
     <div id="photoBtns">
-      <label id="uploadBtn" for="fileInput">📁 Upload Photo</label>
-      <button id="takeBtn" onclick="document.getElementById('fileInput').click()">📷 Take Photo</button>
+      <label for="fileInput">📁 Upload</label>
+      <button onclick="document.getElementById('fileInput').click()">📷 Take Photo</button>
     </div>
     <input type="file" id="fileInput" accept="image/*" capture="environment" hidden>
   </div>
-
   <div id="mid">
-    <textarea id="caption" placeholder="Write a caption... What are you doing today?"></textarea>
+    <textarea id="caption" placeholder="Write a caption... ✨"></textarea>
+    <div id="divider"></div>
     <div id="actions">
-      <button id="followBtn" onclick="toggleFollow(this)">+ Follow</button>
       <button id="createBtn" onclick="window.location.href='./create.html'">✨ Create Page</button>
+      <button id="postBtn" onclick="postToday()">Post →</button>
     </div>
-    <button id="postBtn" onclick="postToday()">Post Me Today →</button>
   </div>
+</div>
 
-  <div id="feed">
-    <div class="feedItem"><img src="./Tati_logo.png"><span>@you • Today</span></div>
-    <div class="feedItem"><img src="./Tati_logo.png"><span>@tati • Today</span></div>
-    <div class="feedItem"><img src="./Tati_logo.png"><span>@friend • Today</span></div>
-    <div class="feedItem"><img src="./Tati_logo.png"><span>@friend2 • Today</span></div>
-  </div>
+<div id="feedTitle">✨ Today from everyone</div>
+<div id="feed">
+  <div class="feedItem"><img src="./Tati_logo.png"><span>@you</span></div>
+  <div class="feedItem"><img src="./Tati_logo.png"><span>@tati</span></div>
+  <div class="feedItem"><img src="./Tati_logo.png"><span>@friend</span></div>
+  <div class="feedItem"><img src="./Tati_logo.png"><span>@friend2</span></div>
+  <div class="feedItem"><img src="./Tati_logo.png"><span>@friend3</span></div>
+  <div class="feedItem"><img src="./Tati_logo.png"><span>@friend4</span></div>
 </div>
 
 <nav id="bottomNav">
@@ -72,10 +86,9 @@ body{background:#fff;min-height:100dvh;display:flex;flex-direction:column;paddin
   <a href="./tati-cinema.html">🎬<span>Films</span></a>
   <a href="./jobs.html">💰<span>Jobs</span></a>
 </nav>
-
 <script>
 function toggleFollow(btn){btn.classList.toggle('following');btn.textContent=btn.classList.contains('following')?'✓ Following':'+ Follow';}
-document.getElementById('fileInput').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var url=URL.createObjectURL(f);var img=document.getElementById('preview');img.src=url;document.getElementById('photoArea').classList.add('hasPhoto');});
-function postToday(){var cap=document.getElementById('caption').value.trim();if(!document.getElementById('preview').src){alert('Take or upload a photo first');return}alert('Posted! ✅ '+(cap||'Me Today'));document.getElementById('caption').value='';}
+document.getElementById('fileInput').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var img=document.getElementById('preview');img.src=URL.createObjectURL(f);document.getElementById('photoArea').classList.add('hasPhoto');});
+function postToday(){if(!document.getElementById('preview').src){alert('Take or upload a photo first');return}alert('Posted! ✅');document.getElementById('caption').value='';}
 </script>
 </body></html>
