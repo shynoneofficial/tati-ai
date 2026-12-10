@@ -25,13 +25,13 @@ body{background:#f0f2f5;min-height:100dvh;padding-bottom:70px}
 #storiesCard h4{font-size:13px;margin-bottom:8px}
 #storiesCard h4 small{color:#888;font-weight:400}
 #storiesRow{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}
-.storyCard{width:140px;flex-shrink:0;cursor:pointer}
-.storyImg{width:140px;height:185px;border-radius:12px;overflow:hidden;background:#eee}
+.storyCard{width:150px;flex-shrink:0;cursor:pointer}
+.storyImg{width:150px;height:185px;border-radius:12px;overflow:hidden;background:#eee}
 .storyImg img{width:100%;height:100%;object-fit:cover}
 .storyCap{font-size:12px;line-height:1.45;margin-top:6px;word-break:break-word;white-space:pre-wrap}
 .storyCap b{font-size:12px;color:#111;display:block;margin-bottom:2px}
 .storyTime{font-size:10px;color:#999;margin-top:2px}
-.reactRow{display:flex;gap:6px;margin-top:6px}
+.reactRow{display:flex;gap:4px;margin-top:6px}
 .reactBtn{flex:1;background:#f0f2f5;border:none;border-radius:999px;padding:5px 0;font-size:12px;cursor:pointer}
 .reactBtn.active{background:#d6f2f4;font-weight:800}
 #emptyLine{font-size:13px;color:#888;text-align:center;padding:18px;line-height:1.5;border:1.5px dashed #ddd;border-radius:10px}
@@ -51,6 +51,9 @@ body{background:#f0f2f5;min-height:100dvh;padding-bottom:70px}
 #personLineHead .ava{width:36px;height:36px;border-radius:50%;background:#0a192f;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
 #personPhotos{display:flex;gap:12px;overflow-x:auto}
 #statusLine{font-size:11px;color:#888;text-align:center;padding:6px}
+#idBar{background:#eef8f9;border:1px solid #018F99;border-radius:10px;padding:10px;margin-bottom:12px}
+#idBar input{width:100%;padding:8px;border:1px solid #ddd;border-radius:8px;font-size:13px;margin-bottom:6px}
+#idBar button{background:#018F99;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer;width:100%}
 #modal{position:fixed;inset:0;background:#000;display:none;flex-direction:column;z-index:999}
 #modalTop{display:flex;justify-content:space-between;align-items:center;padding:10px;color:#fff;gap:8px}
 #modalTop button{background:#fff;border:none;padding:7px 11px;border-radius:999px;font-weight:800;cursor:pointer;font-size:12px}
@@ -64,8 +67,14 @@ body{background:#f0f2f5;min-height:100dvh;padding-bottom:70px}
 </style></head><body>
 <div id="top"><b>Tati</b><span>🔍 &nbsp; 💬 &nbsp; 🔔</span></div>
 <div id="layout">
+  <div id="idBar">
+    <input id="phoneInput" placeholder="Your phone number - e.g. 258840000000">
+    <input id="nameInput" placeholder="Your name - e.g. Maria">
+    <button onclick="saveIdentity()">Save My Identity</button>
+    <div style="font-size:11px;color:#666;margin-top:6px">Your phone is your ID. Different phone = different person. Other device will see your NAME, not "You".</div>
+  </div>
   <div id="composer">
-    <div id="composerTop"><div class="ava">M</div><textarea id="caption" placeholder="What are you doing today? ✍️ Type as long as you want..."></textarea></div>
+    <div id="composerTop"><div class="ava" id="myAva">?</div><textarea id="caption" placeholder="What are you doing today? ✍️ Type as long as you want..."></textarea></div>
     <div id="previewMini"><img id="previewImg"><span>Your photo - ready to post.</span></div>
     <div id="composerBtns"><label id="upBtn" for="fileInput">📁 Upload Photo</label><button id="takeBtn" onclick="document.getElementById('fileInput').click()">📷 Take Photo</button><button id="postBtn" onclick="postToday()">Post →</button></div>
     <input type="file" id="fileInput" accept="image/*" hidden>
@@ -100,8 +109,23 @@ body{background:#f0f2f5;min-height:100dvh;padding-bottom:70px}
 </nav>
 <script>
 const API = "https://tati-pages.dilemahluza.workers.dev";
-let myPhoto="";let selectedPerson="You";let scale=1,tx=0,ty=0,startX=0,startY=0,dragging=false,lastDist=0;
+let myPhoto="";let selectedPerson="";let scale=1,tx=0,ty=0,startX=0,startY=0,dragging=false,lastDist=0;
 let allPosts=[];
+// Identity is ONLY phone + name to tell Worker who you are. Posts are NOT stored here, only in Worker KV.
+let myPhone = ""; let myName = "";
+try{ myPhone = localStorage.getItem('tati_phone')||""; myName = localStorage.getItem('tati_name')||""; }catch(e){}
+function saveIdentity(){
+  const p = document.getElementById('phoneInput').value.trim();
+  const n = document.getElementById('nameInput').value.trim();
+  if(!p || !n){ alert('Type phone AND name'); return; }
+  myPhone=p; myName=n;
+  try{ localStorage.setItem('tati_phone',p); localStorage.setItem('tati_name',n); }catch(e){}
+  document.getElementById('myAva').textContent = n[0].toUpperCase();
+  alert('Saved as '+n+' ('+p+'). Other devices will see '+n);
+  loadPosts();
+}
+if(myPhone){ document.getElementById('phoneInput').value=myPhone; }
+if(myName){ document.getElementById('nameInput').value=myName; document.getElementById('myAva').textContent=myName[0].toUpperCase(); }
 function timeStr(t){var d=new Date(t);return d.getHours()+":"+String(d.getMinutes()).padStart(2,'0');}
 function toggleFollow(btn){btn.classList.toggle('following');btn.textContent=btn.classList.contains('following')?'✓ Following':'+ Follow';}
 function applyZoom(){document.getElementById('modalImg').style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';}
@@ -119,11 +143,12 @@ stage.addEventListener('touchend',function(){dragging=false;lastDist=0;});
 async function loadPosts(){
   document.getElementById('statusLine').textContent='Loading from Worker...';
   try{
-    const r = await fetch(API + '/me-today');
+    const q = myPhone ? '?user_id='+encodeURIComponent(myPhone) : '';
+    const r = await fetch(API + '/me-today' + q);
     const data = await r.json();
-    const arr = Array.isArray(data) ? data : (data.posts || data.items || data.data || []);
-    allPosts = arr.map(p=>({ id: p.id || p._id || String(p.time), img: p.img || p.image || p.photo || p.photoUrl || p.url, cap: p.cap || p.caption || p.text || p.message || '', name: p.name || p.author || p.user || 'You', time: p.time || p.createdAt || p.created_at || Date.now(), reactions: p.reactions || p.reacts || {}, myReaction: p.myReaction || '' }));
-    document.getElementById('statusLine').textContent='Worker • '+allPosts.length+' posts';
+    const arr = Array.isArray(data) ? data : (data.posts || []);
+    allPosts = arr.map(p=>({ id: p.id, img: p.img || p.photo, cap: p.cap || p.caption || '', name: p.name || 'Someone', user_id: p.user_id || '', time: p.time || Date.now(), reactions: p.reactions || {like:0,love:0,laugh:0,wow:0,sad:0}, myReaction: p.myReaction || null }));
+    document.getElementById('statusLine').textContent='Worker • '+allPosts.length+' posts • You are: '+(myName ? myName+' ('+myPhone+')' : 'No identity yet - type phone + name above');
   }catch(e){
     allPosts = [];
     document.getElementById('statusLine').textContent='Worker error - could not load';
@@ -132,22 +157,23 @@ async function loadPosts(){
 }
 function makeReactRow(p){
   const wrap=document.createElement('div'); wrap.className='reactRow';
-  [['❤️','heart'],['😂','laugh'],['👍','like']].forEach(([emoji,key])=>{
-    const btn=document.createElement('button'); btn.className='reactBtn'+(p.myReaction===key?' active':''); btn.type='button';
-    const count = (p.reactions && p.reactions[key]) || 0;
+  [['❤️','love'],['😂','laugh'],['👍','like']].forEach(([emoji,kind])=>{
+    const btn=document.createElement('button'); btn.className='reactBtn'+(p.myReaction===kind?' active':''); btn.type='button';
+    const count = (p.reactions && p.reactions[kind]) || 0;
     btn.textContent = emoji+' '+(count||'');
-    btn.onclick=function(e){ e.stopPropagation(); react(p, key); };
+    btn.onclick=function(e){ e.stopPropagation(); react(p, kind); };
     wrap.appendChild(btn);
   });
   return wrap;
 }
-async function react(p, key){
-  const already = (p.myReaction===key);
-  const action = already ? 'remove' : 'add';
-  if(already){ p.myReaction=''; if(p.reactions) p.reactions[key]=Math.max(0,((p.reactions[key])||1)-1); }
-  else { const old=p.myReaction; if(old && p.reactions) p.reactions[old]=Math.max(0,((p.reactions[old])||1)-1); p.myReaction=key; if(!p.reactions) p.reactions={}; p.reactions[key]=((p.reactions[key])||0)+1; }
-  render();
-  try{ await fetch(API+'/me-today/'+encodeURIComponent(p.id)+'/react', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({emoji:key, reaction:key, action: action, id:p.id, postId:p.id})}); await loadPosts(); }catch(e){}
+async function react(p, kind){
+  if(!myPhone){ alert('Type your phone + name above first, so Worker knows who liked'); return; }
+  try{
+    const r = await fetch(API+'/me-today/react', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({post_id: p.id, user_id: myPhone, kind: kind})});
+    const txt = await r.text();
+    if(!r.ok) alert('Like failed: '+txt);
+    await loadPosts();
+  }catch(e){ alert('Like failed - Worker error'); }
 }
 function makeStoryCard(p){
   var c=document.createElement('div');c.className='storyCard';
@@ -189,34 +215,14 @@ document.getElementById('fileInput').addEventListener('change',function(e){
   var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){myPhoto=ev.target.result;document.getElementById('previewImg').src=myPhoto;document.getElementById('previewMini').classList.add('show');};r.readAsDataURL(f);
 });
 async function postToday(){
+  if(!myPhone || !myName){ alert('Type your phone + name above first, then Save My Identity'); return; }
   if(!myPhoto){alert('Take or upload a photo first');return}
   var cap=document.getElementById('caption').value;
-  var today=new Date().toDateString();
-  var todayCount=allPosts.filter(function(p){return new Date(p.time).toDateString()===today && p.name==='You';}).length;
-  if(todayCount>=5){alert('Max 5 photos a day. You already posted 5 today.');return}
-  const newPost={
-    id:'m'+Date.now(),
-    photo: myPhoto,
-    image: myPhoto,
-    img: myPhoto,
-    photoUrl: myPhoto,
-    url: myPhoto,
-    caption: cap,
-    cap: cap,
-    text: cap,
-    message: cap,
-    name: 'You',
-    author: 'You',
-    user: 'You',
-    time: Date.now(),
-    createdAt: Date.now(),
-    reactions: {}
-  };
   document.getElementById('postBtn').textContent='Posting to Worker...';
   try{
-    const r=await fetch(API+'/me-today',{method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(newPost)});
+    const r=await fetch(API+'/me-today',{method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({user_id: myPhone, user_name: myName, name: myName, photo: myPhoto, cap: cap, caption: cap})});
     const txt=await r.text();
-    document.getElementById('statusLine').textContent='Worker says: '+txt.slice(0,120);
+    document.getElementById('statusLine').textContent='Worker says: '+txt.slice(0,150);
     if(!r.ok) throw new Error(txt);
   }catch(e){
     document.getElementById('statusLine').textContent='Worker POST failed: '+e.message;
