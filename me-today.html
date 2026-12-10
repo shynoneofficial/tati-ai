@@ -8,7 +8,6 @@ body{background:#f0f2f5;min-height:100dvh;padding-bottom:70px}
 #top{height:50px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;position:sticky;top:0;z-index:20;border-bottom:1px solid #ddd}
 #top b{font-size:18px;color:#018F99;font-weight:900}
 #layout{max-width:1200px;margin:0 auto;padding:12px}
-/* 1. TOP - keep as you liked */
 #composer{background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
 #composerTop{display:flex;gap:10px;align-items:flex-start}
 #composerTop .ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#018F99,#0a192f);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
@@ -22,7 +21,6 @@ body{background:#f0f2f5;min-height:100dvh;padding-bottom:70px}
 #previewMini.show{display:flex}
 #previewMini img{width:64px;height:64px;border-radius:8px;object-fit:cover}
 #previewMini span{font-size:12px;color:#555}
-/* 2. MIDDLE LINE - ONLY PHOTOS, NO CREATE */
 #storiesCard{background:#fff;border-radius:10px;margin-top:12px;padding:12px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
 #storiesCard h4{font-size:13px;margin-bottom:8px}
 #storiesCard h4 small{color:#888;font-weight:400}
@@ -33,8 +31,10 @@ body{background:#f0f2f5;min-height:100dvh;padding-bottom:70px}
 .storyCap{font-size:12px;line-height:1.45;margin-top:6px;word-break:break-word;white-space:pre-wrap}
 .storyCap b{font-size:12px;color:#111;display:block;margin-bottom:2px}
 .storyTime{font-size:10px;color:#999;margin-top:2px}
+.reactions{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.reactBtn{border:1px solid #eee;background:#f8f8f8;border-radius:999px;padding:4px 8px;font-size:11px;cursor:pointer}
+.reactBtn.active{background:#eef8f9;border-color:#018F99}
 #emptyLine{font-size:13px;color:#888;text-align:center;padding:18px;line-height:1.5;border:1.5px dashed #ddd;border-radius:10px}
-/* 3. PEOPLE LIST - Computer: many rows filling screen, Phone: list down */
 #peopleCard{background:#fff;border-radius:10px;margin-top:12px;box-shadow:0 1px 2px rgba(0,0,0,.1);padding:12px}
 #peopleCard h4{font-size:13px;margin-bottom:10px}
 #peopleGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
@@ -50,7 +50,6 @@ body{background:#f0f2f5;min-height:100dvh;padding-bottom:70px}
 #personLineHead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 #personLineHead .ava{width:36px;height:36px;border-radius:50%;background:#0a192f;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
 #personPhotos{display:flex;gap:12px;overflow-x:auto}
-/* FULL SCREEN + ZOOM */
 #modal{position:fixed;inset:0;background:#000;display:none;flex-direction:column;z-index:999}
 #modalTop{display:flex;justify-content:space-between;align-items:center;padding:10px;color:#fff;gap:8px}
 #modalTop button{background:#fff;border:none;padding:7px 11px;border-radius:999px;font-weight:800;cursor:pointer;font-size:12px}
@@ -60,124 +59,108 @@ body{background:#f0f2f5;min-height:100dvh;padding-bottom:70px}
 #bottomNav{position:fixed;left:0;right:0;bottom:0;height:56px;background:#fff;border-top:1px solid #eee;display:flex}
 #bottomNav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;color:#999;font-size:11px;font-weight:700}
 #bottomNav a.active{color:#018F99}
-@media(max-width:600px){
-#peopleGrid{grid-template-columns:1fr}
-#composerBtns{padding-left:0;flex-wrap:wrap}
-#composerBtns label,#composerBtns button{flex:1 1 30%}
-}
+@media(max-width:600px){#peopleGrid{grid-template-columns:1fr}#composerBtns{padding-left:0;flex-wrap:wrap}#composerBtns label,#composerBtns button{flex:1 1 30%}}
 </style></head><body>
 <div id="top"><b>Tati</b><span>🔍 &nbsp; 💬 &nbsp; 🔔</span></div>
 <div id="layout">
-  <!-- 1. TOP -->
-  <div id="composer">
-    <div id="composerTop"><div class="ava">M</div><textarea id="caption" placeholder="What are you doing today? ✍️ Type as long as you want..."></textarea></div>
-    <div id="previewMini"><img id="previewImg"><span>Your photo - ready to post.</span></div>
-    <div id="composerBtns"><label id="upBtn" for="fileInput">📁 Upload Photo</label><button id="takeBtn" onclick="document.getElementById('fileInput').click()">📷 Take Photo</button><button id="postBtn" onclick="postToday()">Post →</button></div>
-    <input type="file" id="fileInput" accept="image/*" hidden>
-  </div>
-
-  <!-- 2. MIDDLE LINE - ONLY PHOTOS -->
-  <div id="storiesCard">
-    <h4>📸 Me Today <small>• Max 5 a day • Newest first • Tap photo for full screen + zoom</small></h4>
-    <div id="storiesRow"></div>
-    <div id="emptyLine" style="display:none">No photos yet.<br>Empty - waiting for first post.<br>Upload / Take a photo above 👆</div>
-  </div>
-
-  <!-- 3. PEOPLE - Computer: many rows, Phone: list down -->
-  <div id="peopleCard">
-    <h4>👥 People who posted today <small>• Click a person to see his line + Follow</small></h4>
-    <div id="peopleGrid"></div>
-    <div id="emptyPeople" style="font-size:12px;color:#888;padding:8px 0">No one has posted yet.</div>
-  </div>
-
-  <!-- PERSON'S LINE -->
-  <div id="personLine">
-    <div id="personLineHead"><div class="ava" id="plAva">M</div><div><b id="plName">You</b><div style="font-size:11px;color:#888" id="plSub"></div></div><button class="followBtn" id="plFollow" onclick="toggleFollow(this)">+ Follow</button></div>
-    <div id="personPhotos"></div>
-  </div>
+<div id="composer"><div id="composerTop"><div class="ava" id="myAva">M</div><textarea id="caption" placeholder="What are you doing today? ✍️ Type as long as you want..."></textarea></div><div id="previewMini"><img id="previewImg"><span>Your photo - ready to post.</span></div><div id="composerBtns"><label id="upBtn" for="fileInput">📁 Upload Photo</label><button id="takeBtn" onclick="document.getElementById('fileInput').click()">📷 Take Photo</button><button id="postBtn" onclick="postToday()">Post →</button></div><input type="file" id="fileInput" accept="image/*" hidden></div>
+<div id="storiesCard"><h4>📸 Me Today <small>• Max 5 a day • Newest first • Tap photo for full screen + zoom</small></h4><div id="storiesRow"></div><div id="emptyLine" style="display:none">No photos yet.<br>Empty - waiting for first post.<br>Upload / Take a photo above 👆</div></div>
+<div id="peopleCard"><h4>👥 People who posted today <small>• Click a person to see his line + Follow</small></h4><div id="peopleGrid"></div><div id="emptyPeople" style="font-size:12px;color:#888;padding:8px 0">No one has posted yet.</div></div>
+<div id="personLine"><div id="personLineHead"><div class="ava" id="plAva">M</div><div><b id="plName">You</b><div style="font-size:11px;color:#888" id="plSub"></div></div><button class="followBtn" id="plFollow" onclick="toggleFollow(this)">+ Follow</button></div><div id="personPhotos"></div></div>
 </div>
-
-<!-- FULL SCREEN + ZOOM -->
-<div id="modal">
-  <div id="modalTop"><span id="modalName">Me Today</span><span><button onclick="zoomOut()">− Zoom Out</button> <button onclick="zoomIn()">+ Zoom In</button> <button onclick="resetZoom()">Reset</button> <button onclick="closeModal()">✕ Close</button></span></div>
-  <div id="modalStage"><img id="modalImg"></div>
-  <div id="modalCap"></div>
-</div>
-
-<nav id="bottomNav">
-  <a href="./index.html">🏠<span>Home</span></a>
-  <a href="./me-today.html" class="active">📸<span>Me Today</span></a>
-  <a href="./people.html">💬<span>Chats</span></a>
-  <a href="./pages.html">📄<span>Pages</span></a>
-  <a href="./jobs.html">💰<span>Jobs</span></a>
-</nav>
+<div id="modal"><div id="modalTop"><span id="modalName">Me Today</span><span><button onclick="zoomOut()">− Zoom Out</button> <button onclick="zoomIn()">+ Zoom In</button> <button onclick="resetZoom()">Reset</button> <button onclick="closeModal()">✕ Close</button></span></div><div id="modalStage"><img id="modalImg"></div><div id="modalCap"></div></div>
+<nav id="bottomNav"><a href="./index.html">🏠<span>Home</span></a><a href="./me-today.html" class="active">📸<span>Me Today</span></a><a href="./people.html">💬<span>Chats</span></a><a href="./pages.html">📄<span>Pages</span></a><a href="./jobs.html">💰<span>Jobs</span></a></nav>
 <script>
-let myPhoto="";let selectedPerson="You";let scale=1,tx=0,ty=0,startX=0,startY=0,dragging=false,lastDist=0;
-function getPosts(){try{return JSON.parse(localStorage.getItem('tati_me_today')||'[]');}catch(e){return[]}}
-function savePosts(p){localStorage.setItem('tati_me_today',JSON.stringify(p));}
-function timeStr(t){var d=new Date(t);return d.getHours()+":"+String(d.getMinutes()).padStart(2,'0');}
-function toggleFollow(btn){btn.classList.toggle('following');btn.textContent=btn.classList.contains('following')?'✓ Following':'+ Follow';}
-function applyZoom(){document.getElementById('modalImg').style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';}
-function zoomIn(){scale=Math.min(4,scale+0.5);applyZoom();}
-function zoomOut(){scale=Math.max(1,scale-0.5);if(scale===1){tx=0;ty=0}applyZoom();}
-function resetZoom(){scale=1;tx=0;ty=0;applyZoom();}
-function openModal(img,cap,name){scale=1;tx=0;ty=0;applyZoom();document.getElementById('modalImg').src=img;document.getElementById('modalCap').textContent=cap||'';document.getElementById('modalName').textContent=name+' • Me Today';document.getElementById('modal').style.display='flex';}
-function closeModal(){document.getElementById('modal').style.display='none';resetZoom();}
+const API = "https://YOUR-PAGES-WORKER.workers.dev";
+function myPhone(){ return localStorage.getItem('tati_phone') || localStorage.getItem('tati_my_phone') || localStorage.getItem('tati_user_id') || '258000000000'; }
+function myName(){ return localStorage.getItem('tati_my_name') || localStorage.getItem('tati_name') || 'You'; }
+document.getElementById('myAva').textContent = myName()[0].toUpperCase();
+let allPosts=[]; let myPhoto=""; let selectedPerson=myName(); let scale=1,tx=0,ty=0,startX=0,startY=0,dragging=false,lastDist=0;
+function getCached(){ try{ return JSON.parse(localStorage.getItem('tati_me_today_cache')||'[]'); }catch(e){ return []; } }
+function setCached(p){ localStorage.setItem('tati_me_today_cache', JSON.stringify(p)); }
+function timeStr(t){ var d=new Date(t); return d.getHours()+":"+String(d.getMinutes()).padStart(2,'0'); }
+function toggleFollow(btn){ btn.classList.toggle('following'); btn.textContent=btn.classList.contains('following')?'✓ Following':'+ Follow'; }
+function applyZoom(){ document.getElementById('modalImg').style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')'; }
+function zoomIn(){ scale=Math.min(4,scale+0.5); applyZoom(); }
+function zoomOut(){ scale=Math.max(1,scale-0.5); if(scale===1){tx=0;ty=0} applyZoom(); }
+function resetZoom(){ scale=1;tx=0;ty=0; applyZoom(); }
+function openModal(img,cap,name){ scale=1;tx=0;ty=0;applyZoom(); document.getElementById('modalImg').src=img; document.getElementById('modalCap').textContent=cap||''; document.getElementById('modalName').textContent=name+' • Me Today'; document.getElementById('modal').style.display='flex'; }
+function closeModal(){ document.getElementById('modal').style.display='none'; resetZoom(); }
 var stage=document.getElementById('modalStage');
-stage.addEventListener('wheel',function(e){e.preventDefault();if(e.deltaY<0)zoomIn();else zoomOut();},{passive:false});
-stage.addEventListener('dblclick',function(){if(scale===1)zoomIn();else resetZoom();});
-stage.addEventListener('touchstart',function(e){if(e.touches.length===2){lastDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}else if(e.touches.length===1){dragging=true;startX=e.touches[0].clientX-tx;startY=e.touches[0].clientY-ty;}},{passive:true});
-stage.addEventListener('touchmove',function(e){if(e.touches.length===2){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(lastDist){scale=Math.max(1,Math.min(4,scale+(d-lastDist)/200));applyZoom();}lastDist=d;}else if(dragging&&scale>1){tx=e.touches[0].clientX-startX;ty=e.touches[0].clientY-startY;applyZoom();}},{passive:true});
-stage.addEventListener('touchend',function(){dragging=false;lastDist=0;});
+stage.addEventListener('wheel',function(e){ e.preventDefault(); if(e.deltaY<0)zoomIn(); else zoomOut(); },{passive:false});
+stage.addEventListener('dblclick',function(){ if(scale===1)zoomIn(); else resetZoom(); });
+stage.addEventListener('touchstart',function(e){ if(e.touches.length===2){ lastDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY); } else if(e.touches.length===1){ dragging=true; startX=e.touches[0].clientX-tx; startY=e.touches[0].clientY-ty; } },{passive:true});
+stage.addEventListener('touchmove',function(e){ if(e.touches.length===2){ var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY); if(lastDist){ scale=Math.max(1,Math.min(4,scale+(d-lastDist)/200)); applyZoom(); } lastDist=d; } else if(dragging&&scale>1){ tx=e.touches[0].clientX-startX; ty=e.touches[0].clientY-startY; applyZoom(); } },{passive:true});
+stage.addEventListener('touchend',function(){ dragging=false; lastDist=0; });
+const REACTS=[{k:'like',e:'👍'},{k:'love',e:'❤️'},{k:'laugh',e:'😂'},{k:'wow',e:'😮'},{k:'sad',e:'😢'}];
+async function react(postId, kind){
+  let p=allPosts.find(x=>x.id===postId); if(!p) return;
+  if(!p.reactions) p.reactions={};
+  if(p.myReaction===kind){ p.reactions[kind]=Math.max(0,(p.reactions[kind]||0)-1); p.myReaction=null; }
+  else { if(p.myReaction){ p.reactions[p.myReaction]=Math.max(0,(p.reactions[p.myReaction]||0)-1); } p.reactions[kind]=(p.reactions[kind]||0)+1; p.myReaction=kind; }
+  setCached(allPosts); render();
+  try{ await fetch(API+"/me-today/react", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({post_id:postId,user_id:myPhone(),kind:kind})}); }catch(e){}
+}
 function makeStoryCard(p){
-  var c=document.createElement('div');c.className='storyCard';
-  var capDiv=document.createElement('div');capDiv.className='storyCap';
-  var b=document.createElement('b');b.textContent=p.name;capDiv.appendChild(b);
-  var txt=document.createTextNode(p.cap||'');capDiv.appendChild(txt);
-  var imgWrap=document.createElement('div');imgWrap.className='storyImg';
-  var img=document.createElement('img');img.src=p.img;imgWrap.appendChild(img);
-  imgWrap.onclick=function(){openModal(p.img,p.cap,p.name)};
-  var t=document.createElement('div');t.className='storyTime';t.textContent=timeStr(p.time)+' • Tap photo for full screen';
-  c.appendChild(imgWrap);c.appendChild(capDiv);c.appendChild(t);return c;
+  var c=document.createElement('div'); c.className='storyCard';
+  var imgWrap=document.createElement('div'); imgWrap.className='storyImg';
+  var img=document.createElement('img'); img.src=p.img; imgWrap.appendChild(img);
+  imgWrap.onclick=function(){ openModal(p.img,p.cap,p.name) };
+  var capDiv=document.createElement('div'); capDiv.className='storyCap';
+  var b=document.createElement('b'); b.textContent=p.name; capDiv.appendChild(b);
+  capDiv.appendChild(document.createTextNode(p.cap||''));
+  var t=document.createElement('div'); t.className='storyTime'; t.textContent=timeStr(p.time)+' • Tap photo for full screen';
+  var reactDiv=document.createElement('div'); reactDiv.className='reactions';
+  REACTS.forEach(function(r){
+    var rb=document.createElement('button'); rb.className='reactBtn'+(p.myReaction===r.k?' active':'');
+    rb.textContent=r.e+' '+(p.reactions&&p.reactions[r.k]?p.reactions[r.k]:'');
+    rb.onclick=function(ev){ ev.stopPropagation(); react(p.id,r.k); };
+    reactDiv.appendChild(rb);
+  });
+  c.appendChild(imgWrap); c.appendChild(capDiv); c.appendChild(t); c.appendChild(reactDiv); return c;
 }
 function render(){
-  var posts=getPosts().sort(function(a,b){return b.time-a.time;});
-  var row=document.getElementById('storiesRow');row.innerHTML='';
-  posts.forEach(function(p){row.appendChild(makeStoryCard(p));});
+  var posts=allPosts.slice().sort(function(a,b){ return b.time-a.time; });
+  var row=document.getElementById('storiesRow'); row.innerHTML=''; posts.forEach(function(p){ row.appendChild(makeStoryCard(p)); });
   document.getElementById('emptyLine').style.display=posts.length?'none':'block';
-  var people={};posts.forEach(function(p){if(!people[p.name])people[p.name]=[];people[p.name].push(p);});
-  var grid=document.getElementById('peopleGrid');grid.innerHTML='';
-  document.getElementById('emptyPeople').style.display=posts.length?'none':'block';
+  var people={}; posts.forEach(function(p){ if(!people[p.name]) people[p.name]=[]; people[p.name].push(p); });
+  var grid=document.getElementById('peopleGrid'); grid.innerHTML=''; document.getElementById('emptyPeople').style.display=posts.length?'none':'block';
   Object.keys(people).forEach(function(name){
-    var r=document.createElement('div');r.className='personCard'+(name===selectedPerson?' active':'');
+    var r=document.createElement('div'); r.className='personCard'+(name===selectedPerson?' active':'');
     r.innerHTML='<div class="ava">'+name[0]+'</div><div><b>'+name+'</b><small>'+people[name].length+' photo(s) today</small></div><button class="followBtn" onclick="event.stopPropagation();toggleFollow(this)">+ Follow</button>';
-    r.onclick=function(){selectedPerson=name;showPersonLine(name,people[name]);render();};
-    grid.appendChild(r);
+    r.onclick=function(){ selectedPerson=name; showPersonLine(name,people[name]); render(); }; grid.appendChild(r);
   });
 }
 function showPersonLine(name,photos){
-  var box=document.getElementById('personLine');box.classList.add('show');
-  document.getElementById('plAva').textContent=name[0];
-  document.getElementById('plName').textContent=name;
-  document.getElementById('plSub').textContent=photos.length+' photo(s) today';
-  var f=document.getElementById('plFollow');f.textContent='+ Follow';f.classList.remove('following');
-  var wrap=document.getElementById('personPhotos');wrap.innerHTML='';
-  photos.sort(function(a,b){return b.time-a.time;}).forEach(function(p){wrap.appendChild(makeStoryCard(p));});
-  box.scrollIntoView({behavior:'smooth'});
+  var box=document.getElementById('personLine'); box.classList.add('show');
+  document.getElementById('plAva').textContent=name[0]; document.getElementById('plName').textContent=name; document.getElementById('plSub').textContent=photos.length+' photo(s) today';
+  var f=document.getElementById('plFollow'); f.textContent='+ Follow'; f.classList.remove('following');
+  var wrap=document.getElementById('personPhotos'); wrap.innerHTML=''; photos.slice().sort(function(a,b){return b.time-a.time;}).forEach(function(p){ wrap.appendChild(makeStoryCard(p)); }); box.scrollIntoView({behavior:'smooth'});
+}
+async function loadPosts(){
+  allPosts=getCached(); render();
+  try{
+    let res=await fetch(API+"/me-today?user_id="+encodeURIComponent(myPhone()));
+    if(!res.ok) return; let posts=await res.json(); if(Array.isArray(posts)){ allPosts=posts; setCached(posts); render(); }
+  }catch(e){}
 }
 document.getElementById('fileInput').addEventListener('change',function(e){
-  var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){myPhoto=ev.target.result;document.getElementById('previewImg').src=myPhoto;document.getElementById('previewMini').classList.add('show');};r.readAsDataURL(f);
+  var f=e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(ev){
+    var im=new Image(); im.onload=function(){ var canvas=document.createElement('canvas'); var max=800; var w=im.width,h=im.height; if(w>max){ h=h*max/w; w=max; } canvas.width=w; canvas.height=h; canvas.getContext('2d').drawImage(im,0,0,w,h); myPhoto=canvas.toDataURL('image/jpeg',0.75); document.getElementById('previewImg').src=myPhoto; document.getElementById('previewMini').classList.add('show'); }; im.src=ev.target.result;
+  }; r.readAsDataURL(f);
 });
-function postToday(){
-  if(!myPhoto){alert('Take or upload a photo first');return}
+async function postToday(){
+  if(!myPhoto){ alert('Take or upload a photo first'); return; }
   var cap=document.getElementById('caption').value;
-  var posts=getPosts();var today=new Date().toDateString();
-  var todayCount=posts.filter(function(p){return new Date(p.time).toDateString()===today && p.name==='You';}).length;
-  if(todayCount>=5){alert('Max 5 photos a day. You already posted 5 today.');return}
-  posts.unshift({img:myPhoto,cap:cap,name:'You',time:Date.now()});savePosts(posts);
-  document.getElementById('caption').value='';myPhoto='';document.getElementById('previewMini').classList.remove('show');
-  selectedPerson='You';render();showPersonLine('You',posts.filter(function(p){return p.name==='You';}));
+  var today=new Date().toDateString();
+  var todayCount=allPosts.filter(function(p){ return new Date(p.time).toDateString()===today && String(p.user_id)===String(myPhone()); }).length;
+  if(todayCount>=5){ alert('Max 5 photos a day. You already posted 5 today.'); return; }
+  var newPost={id:'mt_'+Date.now(),img:myPhoto,cap:cap,name:myName(),user_id:myPhone(),time:Date.now(),reactions:{}};
+  allPosts.unshift(newPost); setCached(allPosts); render();
+  document.getElementById('caption').value=''; myPhoto=''; document.getElementById('previewMini').classList.remove('show');
+  selectedPerson=myName(); showPersonLine(myName(), allPosts.filter(function(p){ return p.name===myName(); }));
+  try{ await fetch(API+"/me-today", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user_id:myPhone(),name:myName(),cap:cap,photo:myPhoto})}); loadPosts(); }catch(e){}
 }
-render();
+loadPosts();
 </script>
 </body></html>
