@@ -121,8 +121,8 @@ async function loadPosts(){
   try{
     const r = await fetch(API + '/me-today');
     const data = await r.json();
-    const arr = Array.isArray(data) ? data : (data.posts || data.items || []);
-    allPosts = arr.map(p=>({ id: p.id || p._id || String(p.time), img: p.img || p.image || p.photo, cap: p.cap || p.caption || p.text || '', name: p.name || p.author || 'You', time: p.time || p.createdAt || Date.now(), reactions: p.reactions || p.reacts || {}, myReaction: p.myReaction || '' }));
+    const arr = Array.isArray(data) ? data : (data.posts || data.items || data.data || []);
+    allPosts = arr.map(p=>({ id: p.id || p._id || String(p.time), img: p.img || p.image || p.photo || p.photoUrl || p.url, cap: p.cap || p.caption || p.text || p.message || '', name: p.name || p.author || p.user || 'You', time: p.time || p.createdAt || p.created_at || Date.now(), reactions: p.reactions || p.reacts || {}, myReaction: p.myReaction || '' }));
     document.getElementById('statusLine').textContent='Worker • '+allPosts.length+' posts';
   }catch(e){
     allPosts = [];
@@ -147,7 +147,7 @@ async function react(p, key){
   if(already){ p.myReaction=''; if(p.reactions) p.reactions[key]=Math.max(0,((p.reactions[key])||1)-1); }
   else { const old=p.myReaction; if(old && p.reactions) p.reactions[old]=Math.max(0,((p.reactions[old])||1)-1); p.myReaction=key; if(!p.reactions) p.reactions={}; p.reactions[key]=((p.reactions[key])||0)+1; }
   render();
-  try{ await fetch(API+'/me-today/'+encodeURIComponent(p.id)+'/react', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({emoji:key, action: action})}); await loadPosts(); }catch(e){}
+  try{ await fetch(API+'/me-today/'+encodeURIComponent(p.id)+'/react', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({emoji:key, reaction:key, action: action, id:p.id, postId:p.id})}); await loadPosts(); }catch(e){}
 }
 function makeStoryCard(p){
   var c=document.createElement('div');c.className='storyCard';
@@ -194,12 +194,29 @@ async function postToday(){
   var today=new Date().toDateString();
   var todayCount=allPosts.filter(function(p){return new Date(p.time).toDateString()===today && p.name==='You';}).length;
   if(todayCount>=5){alert('Max 5 photos a day. You already posted 5 today.');return}
-  const newPost={id:'m'+Date.now(), img:myPhoto, cap:cap, name:'You', time:Date.now(), reactions:{}};
+  const newPost={
+    id:'m'+Date.now(),
+    photo: myPhoto,
+    image: myPhoto,
+    img: myPhoto,
+    photoUrl: myPhoto,
+    url: myPhoto,
+    caption: cap,
+    cap: cap,
+    text: cap,
+    message: cap,
+    name: 'You',
+    author: 'You',
+    user: 'You',
+    time: Date.now(),
+    createdAt: Date.now(),
+    reactions: {}
+  };
   document.getElementById('postBtn').textContent='Posting to Worker...';
   try{
     const r=await fetch(API+'/me-today',{method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(newPost)});
     const txt=await r.text();
-    document.getElementById('statusLine').textContent='Worker says: '+txt.slice(0,100);
+    document.getElementById('statusLine').textContent='Worker says: '+txt.slice(0,120);
     if(!r.ok) throw new Error(txt);
   }catch(e){
     document.getElementById('statusLine').textContent='Worker POST failed: '+e.message;
