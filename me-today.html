@@ -60,11 +60,7 @@ body{background:#f0f2f5;min-height:100dvh;padding-bottom:70px}
 #bottomNav{position:fixed;left:0;right:0;bottom:0;height:56px;background:#fff;border-top:1px solid #eee;display:flex}
 #bottomNav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;color:#999;font-size:11px;font-weight:700}
 #bottomNav a.active{color:#018F99}
-@media(max-width:600px){
-#peopleGrid{grid-template-columns:1fr}
-#composerBtns{padding-left:0;flex-wrap:wrap}
-#composerBtns label,#composerBtns button{flex:1 1 30%}
-}
+@media(max-width:600px){#peopleGrid{grid-template-columns:1fr}#composerBtns{padding-left:0;flex-wrap:wrap}#composerBtns label,#composerBtns button{flex:1 1 30%}}
 </style></head><body>
 <div id="top"><b>Tati</b><span>🔍 &nbsp; 💬 &nbsp; 🔔</span></div>
 <div id="layout">
@@ -76,7 +72,7 @@ body{background:#f0f2f5;min-height:100dvh;padding-bottom:70px}
   </div>
   <div id="storiesCard">
     <h4>📸 Me Today <small>• Max 5 a day • Newest first • Tap photo for full screen + zoom</small></h4>
-    <div id="statusLine">Loading...</div>
+    <div id="statusLine">Loading from Worker...</div>
     <div id="storiesRow"></div>
     <div id="emptyLine" style="display:none">No photos yet.<br>Empty - waiting for first post.<br>Upload / Take a photo above 👆</div>
   </div>
@@ -106,10 +102,6 @@ body{background:#f0f2f5;min-height:100dvh;padding-bottom:70px}
 const API = "https://tati-pages.dilemahluza.workers.dev";
 let myPhoto="";let selectedPerson="You";let scale=1,tx=0,ty=0,startX=0,startY=0,dragging=false,lastDist=0;
 let allPosts=[];
-let myReactions = {};
-try{ myReactions = JSON.parse(localStorage.getItem('tati_my_reacts')||'{}'); }catch(e){ myReactions={}; }
-function getLocal(){ try{return JSON.parse(localStorage.getItem('tati_me_today')||'[]');}catch(e){return[]} }
-function saveLocal(p){ localStorage.setItem('tati_me_today',JSON.stringify(p)); }
 function timeStr(t){var d=new Date(t);return d.getHours()+":"+String(d.getMinutes()).padStart(2,'0');}
 function toggleFollow(btn){btn.classList.toggle('following');btn.textContent=btn.classList.contains('following')?'✓ Following':'+ Follow';}
 function applyZoom(){document.getElementById('modalImg').style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';}
@@ -124,47 +116,39 @@ stage.addEventListener('dblclick',function(){if(scale===1)zoomIn();else resetZoo
 stage.addEventListener('touchstart',function(e){if(e.touches.length===2){lastDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}else if(e.touches.length===1){dragging=true;startX=e.touches[0].clientX-tx;startY=e.touches[0].clientY-ty;}},{passive:true});
 stage.addEventListener('touchmove',function(e){if(e.touches.length===2){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(lastDist){scale=Math.max(1,Math.min(4,scale+(d-lastDist)/200));applyZoom();}lastDist=d;}else if(dragging&&scale>1){tx=e.touches[0].clientX-startX;ty=e.touches[0].clientY-startY;applyZoom();}},{passive:true});
 stage.addEventListener('touchend',function(){dragging=false;lastDist=0;});
-
 async function loadPosts(){
-  document.getElementById('statusLine').textContent='Loading...';
+  document.getElementById('statusLine').textContent='Loading from Worker...';
   try{
     const r = await fetch(API + '/me-today');
     const data = await r.json();
     const arr = Array.isArray(data) ? data : (data.posts || data.items || []);
-    if(arr.length || r.ok){
-      allPosts = arr.map(p=>({ id: p.id || p._id || String(p.time), img: p.img || p.image || p.photo, cap: p.cap || p.caption || p.text || '', name: p.name || p.author || 'You', time: p.time || p.createdAt || Date.now(), reactions: p.reactions || p.reacts || {} }));
-      saveLocal(allPosts);
-      document.getElementById('statusLine').textContent='Connected • '+allPosts.length+' posts';
-    } else { allPosts = getLocal(); document.getElementById('statusLine').textContent='Offline - showing saved posts'; }
+    allPosts = arr.map(p=>({ id: p.id || p._id || String(p.time), img: p.img || p.image || p.photo, cap: p.cap || p.caption || p.text || '', name: p.name || p.author || 'You', time: p.time || p.createdAt || Date.now(), reactions: p.reactions || p.reacts || {}, myReaction: p.myReaction || '' }));
+    document.getElementById('statusLine').textContent='Worker • '+allPosts.length+' posts';
   }catch(e){
-    allPosts = getLocal();
-    document.getElementById('statusLine').textContent='Offline - showing saved posts';
+    allPosts = [];
+    document.getElementById('statusLine').textContent='Worker error - could not load';
   }
   render();
 }
-
 function makeReactRow(p){
   const wrap=document.createElement('div'); wrap.className='reactRow';
   [['❤️','heart'],['😂','laugh'],['👍','like']].forEach(([emoji,key])=>{
-    const btn=document.createElement('button'); btn.className='reactBtn'+(myReactions[p.id+key]?' active':''); btn.type='button';
+    const btn=document.createElement('button'); btn.className='reactBtn'+(p.myReaction===key?' active':''); btn.type='button';
     const count = (p.reactions && p.reactions[key]) || 0;
     btn.textContent = emoji+' '+(count||'');
-    btn.onclick=function(e){ e.stopPropagation(); react(p, key, btn); };
+    btn.onclick=function(e){ e.stopPropagation(); react(p, key); };
     wrap.appendChild(btn);
   });
   return wrap;
 }
-async function react(p, key, btn){
-  const idKey = p.id+key;
-  const already = !!myReactions[idKey];
-  if(already){ delete myReactions[idKey]; p.reactions[key]=Math.max(0,((p.reactions&&p.reactions[key])||1)-1); }
-  else { myReactions[idKey]=1; if(!p.reactions) p.reactions={}; p.reactions[key]=((p.reactions[key])||0)+1; }
-  localStorage.setItem('tati_my_reacts', JSON.stringify(myReactions));
-  saveLocal(allPosts); render();
-  try{ await fetch(API+'/me-today/'+encodeURIComponent(p.id)+'/react', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({emoji:key, action: already?'remove':'add'})}); }catch(e){}
-  try{ await fetch(API+'/me-today/react', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id:p.id, emoji:key, action: already?'remove':'add'})}); }catch(e){}
+async function react(p, key){
+  const already = (p.myReaction===key);
+  const action = already ? 'remove' : 'add';
+  if(already){ p.myReaction=''; if(p.reactions) p.reactions[key]=Math.max(0,((p.reactions[key])||1)-1); }
+  else { const old=p.myReaction; if(old && p.reactions) p.reactions[old]=Math.max(0,((p.reactions[old])||1)-1); p.myReaction=key; if(!p.reactions) p.reactions={}; p.reactions[key]=((p.reactions[key])||0)+1; }
+  render();
+  try{ await fetch(API+'/me-today/'+encodeURIComponent(p.id)+'/react', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({emoji:key, action: action})}); await loadPosts(); }catch(e){}
 }
-
 function makeStoryCard(p){
   var c=document.createElement('div');c.className='storyCard';
   var capDiv=document.createElement('div');capDiv.className='storyCap';
@@ -211,21 +195,21 @@ async function postToday(){
   var todayCount=allPosts.filter(function(p){return new Date(p.time).toDateString()===today && p.name==='You';}).length;
   if(todayCount>=5){alert('Max 5 photos a day. You already posted 5 today.');return}
   const newPost={id:'m'+Date.now(), img:myPhoto, cap:cap, name:'You', time:Date.now(), reactions:{}};
-  document.getElementById('postBtn').textContent='Posting...';
+  document.getElementById('postBtn').textContent='Posting to Worker...';
   try{
     const r=await fetch(API+'/me-today',{method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(newPost)});
-    if(!r.ok) throw new Error('Worker error');
-    document.getElementById('statusLine').textContent='Posted! ✅';
+    const txt=await r.text();
+    document.getElementById('statusLine').textContent='Worker says: '+txt.slice(0,100);
+    if(!r.ok) throw new Error(txt);
   }catch(e){
-    document.getElementById('statusLine').textContent='Posted locally - Worker will sync on reload';
+    document.getElementById('statusLine').textContent='Worker POST failed: '+e.message;
+    document.getElementById('postBtn').textContent='Post →';
+    return;
   }
-  allPosts.unshift(newPost); saveLocal(allPosts);
   document.getElementById('caption').value='';myPhoto='';document.getElementById('previewMini').classList.remove('show');
   document.getElementById('postBtn').textContent='Post →';
-  selectedPerson='You';render();showPersonLine('You',allPosts.filter(function(p){return p.name==='You';}));
-  setTimeout(loadPosts, 1000);
+  await loadPosts();
 }
 loadPosts();
-setInterval(loadPosts, 30000);
 </script>
 </body></html>
