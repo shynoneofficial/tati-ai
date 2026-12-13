@@ -14,7 +14,7 @@ body.chatOpen{overflow:hidden}
 #topCard{background:#fff;margin:12px;border-radius:14px;padding:16px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 #topCard h2{font-size:20px}
 #topCard p{font-size:13px;color:#667781;margin-top:6px;line-height:1.4}
-#netBadge{display:inline-flex;align-items:center;gap:10px;background:#e8f5e9;color:#018F99;padding:10px 14px;border-radius:999px;font-size:13px;font-weight:800;margin-top:10px}
+#netBadge{display:inline-flex;align-items:center;gap:10px;background:#f0f0f0;color:#999;padding:10px 14px;border-radius:999px;font-size:13px;font-weight:800;margin-top:10px}
 .bars{display:inline-flex;align-items:flex-end;gap:4px;height:24px}
 .bars span{display:block;width:7px;border-radius:3px;background:#ccc}
 .bars span.on{background:#00c853}
@@ -32,7 +32,7 @@ body.chatOpen{overflow:hidden}
 .person b{font-size:15px}
 .person small{display:block;color:#667781;font-size:12px;margin-top:2px}
 .person .right{margin-left:auto;text-align:right;flex-shrink:0}
-.person .dot{width:10px;height:10px;border-radius:50%;background:#00e676;display:inline-block}
+.person .dot{width:10px;height:10px;border-radius:50%;background:#ccc;display:inline-block}
 #chatView{display:none;position:fixed;inset:0;top:0;left:0;right:0;bottom:0;width:100%;height:100dvh;background:#f6f3ee;z-index:20000;flex-direction:column;overflow:hidden}
 #chatHead{height:64px;min-height:64px;background:#fff;border-bottom:2px solid #0a192f;display:flex;align-items:center;gap:10px;padding:0 12px;flex-shrink:0}
 #chatHead button{border:none;background:#f0f2f5;padding:8px 12px;border-radius:999px;font-weight:800;cursor:pointer}
@@ -62,14 +62,14 @@ body.chatOpen{overflow:hidden}
 <h2>🛰️ Chat Mahala</h2>
 <p>Send messages <b>without internet</b>, <b>without data</b>, <b>without airtime</b>.<br>It might be a little bit slower, please be patient. 💜</p>
 <p style="margin-top:8px;font-size:12px;color:#111;background:#fff3cd;border:1px solid #ffd966;border-radius:10px;padding:8px">📎 You can send <b>photos, documents, voice & files</b>.<br>🎬 Videos: only <b>small videos up to 5 MB</b>. Videos over 5 MB cannot be sent.</p>
-<div id="netBadge"><span class="bars" id="netBars"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></span> Mahala Network <span style="font-size:11px;font-weight:400">• No data needed</span></div>
+<div id="netBadge"><span class="bars" id="netBars"><span></span><span></span><span></span><span></span><span></span></span> Mahala Network <span id="netStatus" style="font-size:11px;font-weight:400">• Checking...</span></div>
 </div>
 <div id="searchWrap"><input id="searchInput" placeholder="🔍 Search people..." oninput="filterPeople()"></div>
 <div id="addRow"><button id="addNumberBtn" onclick="openAddPopup()">+ Add by Number</button><button onclick="document.getElementById('searchInput').focus()" style="background:#fff;border:1px solid #ddd;color:#111">🔍 Search</button></div>
-<div id="autoLabel">People found automatically:</div>
+<div id="autoLabel">Your Mahala chats:</div>
 <div id="infoBox">💜 <b>No internet? No problem.</b><br>Always Mahala. Always Free.</div>
 <div id="list"></div>
-<div id="addPopup"><div id="addPopupInner"><h3>+ Add by Number</h3><p>Send to anyone, even if you don't have them in contacts.<br>Just type their number, like WhatsApp.</p><input id="addName" placeholder="Name (e.g. Mama Ana)"><input id="addPhone" type="tel" placeholder="Phone number: 84 123 4567"><button onclick="saveNewPerson()">Add Person →</button><button onclick="closeAddPopup()" style="background:#eee;color:#111">Cancel</button></div></div>
+<div id="addPopup"><div id="addPopupInner"><h3>+ Add by Number</h3><p>Send to anyone, even if you don't have them saved.<br>Only the number is needed.</p><input id="addPhone" type="tel" placeholder="Phone number: 84 123 4567"><input id="addName" placeholder="Name (optional) - if you don't know it, leave it empty"><button onclick="saveNewPerson()">Add Person →</button><button onclick="closeAddPopup()" style="background:#eee;color:#111">Cancel</button></div></div>
 <div id="chatView">
 <div id="chatHead"><button onclick="closeChat()">← Back</button><b id="chatName">Chat</b><small style="color:#018F99;font-size:12px">OFFLINE • via Mahala</small></div>
 <div id="messages"></div>
@@ -77,24 +77,26 @@ body.chatOpen{overflow:hidden}
 </div>
 <nav id="bottomNav"><a href="./me-today.html"><span class="meTodayCircle">Me</span>Me Today</a><a href="./tati-cinema.html"><span class="ic">🎬</span>Films</a><a href="./mahala.html"><span class="ic">🛰️</span>Chat Mahala<small style="font-size:8px;color:#018F99">OFFLINE</small></a><a href="./jobs.html"><span class="ic">💰</span>Jobs</a><a href="./index.html"><span class="ic">🔍</span>Search</a></nav>
 <script>
-var PEOPLE=[{name:"Aunty Maria",last:"Oi, estás bem?",initial:"M",online:true,phone:"841234567"},{name:"João - Shop",last:"Loja aberta até 18h",initial:"J",online:true,phone:"821234567"},{name:"Célia",last:"Recebi 💜 - via Mahala",initial:"C",online:false,phone:"831234567"}];
+var PEOPLE=[];
+try{var savedPeople=JSON.parse(localStorage.getItem("mahala_people")||"[]");if(savedPeople.length){PEOPLE=savedPeople}}catch(e){}
 var currentPerson=null;
-function updateBars(level){var bars=document.getElementById("netBars").children;for(var i=0;i<bars.length;i++){bars[i].className=i<level?"on":"";}if(level===0){document.getElementById("netBadge").style.background="#f0f0f0";document.getElementById("netBadge").style.color="#999"}}
-function renderPeople(f){var list=document.getElementById("list");var q=(f||"").toLowerCase();var fl=PEOPLE.filter(function(p){return p.name.toLowerCase().indexOf(q)>-1||(p.phone||"").indexOf(q)>-1});if(!fl.length){list.innerHTML="<p style='text-align:center;color:#999;font-size:13px'>No people found. Try + Add by Number.</p>";return}list.innerHTML=fl.map(function(p){return "<div class='person' onclick='openChat("+PEOPLE.indexOf(p)+")'><div class='av'>"+p.initial+"</div><div><b>"+p.name+"</b><small>"+p.last+"</small></div><div class='right'><span class='dot' style='background:"+(p.online?"#00e676":"#ccc")+"'></span></div></div>"}).join("")}
+function updateBars(level){var bars=document.getElementById("netBars").children;for(var i=0;i<bars.length;i++){bars[i].className=i<level?"on":""}var badge=document.getElementById("netBadge");var st=document.getElementById("netStatus");if(level===0){badge.style.background="#f0f0f0";badge.style.color="#999";st.textContent="• Checking..."}else{badge.style.background="#e8f5e9";badge.style.color="#018F99";st.textContent="• No data needed"}}
+function savePeople(){try{localStorage.setItem("mahala_people",JSON.stringify(PEOPLE))}catch(e){}}
+function renderPeople(f){var list=document.getElementById("list");var q=(f||"").toLowerCase();var fl=PEOPLE.filter(function(p){return p.name.toLowerCase().indexOf(q)>-1||(p.phone||"").indexOf(q)>-1});if(!fl.length){list.innerHTML="<p style='text-align:center;color:#999;font-size:13px'>No people yet.<br>Tap <b>+ Add by Number</b> to add someone real.</p>";return}list.innerHTML=fl.map(function(p){return "<div class='person' onclick='openChat("+PEOPLE.indexOf(p)+")'><div class='av'>"+p.initial+"</div><div><b>"+p.name+"</b><small>"+(p.last||"")+"</small></div><div class='right'><span class='dot'></span></div></div>"}).join("")}
 function filterPeople(){renderPeople(document.getElementById("searchInput").value)}
-function openChat(i){currentPerson=PEOPLE[i];document.getElementById("chatName").textContent=currentPerson.name;document.getElementById("chatView").style.display="flex";document.body.classList.add("chatOpen");var msgs=document.getElementById("messages");msgs.innerHTML="";var key="mahala_"+currentPerson.name;var saved=[];try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){saved=[]}if(!saved.length){addBubble(currentPerson.last,"other")}else{saved.forEach(function(m){if(m.file){addFileBubble(m.file,m.fileName,m.fileType,m.type)}else{addBubble(m.text,m.type)}})}msgs.scrollTop=msgs.scrollHeight}
+function openChat(i){currentPerson=PEOPLE[i];document.getElementById("chatName").textContent=currentPerson.name;document.getElementById("chatView").style.display="flex";document.body.classList.add("chatOpen");var msgs=document.getElementById("messages");msgs.innerHTML="";var key="mahala_"+currentPerson.phone;var saved=[];try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){saved=[]}if(saved.length){saved.forEach(function(m){if(m.file){addFileBubble(m.file,m.fileName,m.fileType,m.type)}else{addBubble(m.text,m.type)}})}else{addBubble("This is the start of your Mahala chat.","other")}msgs.scrollTop=msgs.scrollHeight}
 function closeChat(){document.getElementById("chatView").style.display="none";document.body.classList.remove("chatOpen")}
 function addBubble(t,ty){var b=document.createElement("div");b.className="bubble "+ty;b.textContent=t;document.getElementById("messages").appendChild(b);document.getElementById("messages").scrollTop=document.getElementById("messages").scrollHeight}
 function addFileBubble(dataUrl,name,type,ty){var b=document.createElement("div");b.className="bubble "+ty;var html="📎 <b>"+name+"</b>";if(type&&type.indexOf("image/")===0){html+="<img src='"+dataUrl+"'>"}else if(type&&type.indexOf("video/")===0){html+="<video controls style='max-width:100%;border-radius:10px;margin-top:6px'><source src='"+dataUrl+"'></video>"}else if(type&&type.indexOf("audio/")===0){html+="<audio controls style='width:100%;margin-top:6px' src='"+dataUrl+"'></audio>"}else{html+="<div class='fileBox'>📄 File ready</div>"}b.innerHTML=html;document.getElementById("messages").appendChild(b);document.getElementById("messages").scrollTop=document.getElementById("messages").scrollHeight}
-function saveMsg(t,ty){if(!currentPerson)return;var k="mahala_"+currentPerson.name;var s=[];try{s=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){s=[]}s.push({text:t,type:ty});try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}}
-function saveFileMsg(dataUrl,name,type){if(!currentPerson)return;var k="mahala_"+currentPerson.name;var s=[];try{s=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){s=[]}s.push({file:dataUrl,fileName:name,fileType:type,type:"user"});try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}}
-function sendMsg(){var inp=document.getElementById("msgInput");var t=inp.value.trim();if(!t)return;addBubble(t,"user");saveMsg(t,"user");inp.value="";setTimeout(function(){var r="Recebi 💜 - via Mahala, sem internet!";addBubble(r,"other");saveMsg(r,"other")},1200)}
+function saveMsg(t,ty){if(!currentPerson)return;var k="mahala_"+currentPerson.phone;var s=[];try{s=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){s=[]}s.push({text:t,type:ty});try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}}
+function saveFileMsg(dataUrl,name,type){if(!currentPerson)return;var k="mahala_"+currentPerson.phone;var s=[];try{s=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){s=[]}s.push({file:dataUrl,fileName:name,fileType:type,type:"user"});try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}}
+function sendMsg(){var inp=document.getElementById("msgInput");var t=inp.value.trim();if(!t)return;addBubble(t,"user");saveMsg(t,"user");inp.value=""}
 function formatMB(b){return (b/1024/1024).toFixed(1)+" MB"}
-function onFilePicked(e){var f=e.target.files[0];if(!f)return;if(f.type.indexOf("video/")===0 && f.size>5*1024*1024){alert("❌ Video too big: "+formatMB(f.size)+"\n\nOnly videos up to 5 MB can be sent on Mahala.\nPlease send a smaller video, or send a photo instead.");e.target.value="";return}var reader=new FileReader();reader.onload=function(ev){var url=ev.target.result;addFileBubble(url,f.name,f.type,"user");saveFileMsg(url,f.name,f.type);setTimeout(function(){addBubble("Recebi teu ficheiro 💜 - via Mahala","other");saveMsg("Recebi teu ficheiro 💜 - via Mahala","other")},1000)};reader.readAsDataURL(f);e.target.value=""}
+function onFilePicked(e){var f=e.target.files[0];if(!f)return;if(f.type.indexOf("video/")===0 && f.size>5*1024*1024){alert("❌ Video too big: "+formatMB(f.size)+"\n\nOnly videos up to 5 MB can be sent on Mahala.\nPlease send a smaller video, or send a photo instead.");e.target.value="";return}var reader=new FileReader();reader.onload=function(ev){var url=ev.target.result;addFileBubble(url,f.name,f.type,"user");saveFileMsg(url,f.name,f.type)};reader.readAsDataURL(f);e.target.value=""}
 function openAddPopup(){document.getElementById("addPopup").style.display="flex"}
 function closeAddPopup(){document.getElementById("addPopup").style.display="none"}
-function saveNewPerson(){var n=document.getElementById("addName").value.trim();var ph=document.getElementById("addPhone").value.trim();if(!n||!ph){alert("Please type name and phone number");return}var init=n.charAt(0).toUpperCase();PEOPLE.push({name:n,last:"New contact • via Mahala",initial:init,online:false,phone:ph});renderPeople("");closeAddPopup();document.getElementById("addName").value="";document.getElementById("addPhone").value="";openChat(PEOPLE.length-1)}
+function saveNewPerson(){var ph=document.getElementById("addPhone").value.trim();var n=document.getElementById("addName").value.trim();if(!ph){alert("Please type the phone number. Name is optional.");return}if(!n){n=ph}var init=n.charAt(0).toUpperCase();PEOPLE.push({name:n,last:"Tap to chat • via Mahala",initial:init,online:false,phone:ph});savePeople();renderPeople("");closeAddPopup();document.getElementById("addName").value="";document.getElementById("addPhone").value="";openChat(PEOPLE.length-1)}
 renderPeople("");
-updateBars(4);
+updateBars(0);
 </script>
 </body></html>
