@@ -11,8 +11,10 @@ body.chatOpen{overflow:hidden}
 #header a{color:#111;text-decoration:none;font-weight:800;font-size:14px}
 #header b{font-size:16px}
 #header small{display:block;font-size:10px;color:#018F99;text-align:center}
+#header .satBig{font-size:22px}
 #topCard{background:#fff;margin:12px;border-radius:14px;padding:16px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 #topCard h2{font-size:20px}
+#topCard .satBig2{font-size:28px}
 #topCard p{font-size:13px;color:#667781;margin-top:6px;line-height:1.4}
 #netBadge{display:inline-flex;align-items:center;gap:10px;background:#f0f0f0;color:#999;padding:10px 14px;border-radius:999px;font-size:13px;font-weight:800;margin-top:10px}
 .bars{display:inline-flex;align-items:flex-end;gap:4px;height:24px}
@@ -55,11 +57,12 @@ body.chatOpen{overflow:hidden}
 #bottomNav{position:fixed;left:0;right:0;bottom:0;height:64px;background:#fff;border-top:2px solid #0a192f;display:flex;z-index:9000}
 #bottomNav a,#bottomNav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#111;font-size:11px;font-weight:800;border:none;background:#fff;cursor:pointer}
 #bottomNav span.ic{font-size:20px;line-height:1}
+#bottomNav .mahalaIcon{font-size:28px!important;line-height:1}
 .meTodayCircle{width:32px;height:32px;border-radius:50%;background:#0a192f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;border:2.5px solid #018F99;outline:2px solid #fff;box-shadow:0 0 0 2px #018F99}
 </style></head><body>
-<div id="header"><a href="./index.html">← Back</a><div><b>🛰️ Chat Mahala</b><small>OFFLINE • ALWAYS MAHALA</small></div><span style="width:50px"></span></div>
+<div id="header"><a href="./index.html">← Back</a><div><b><span class="satBig">🛰️</span> Chat Mahala</b><small>OFFLINE • ALWAYS MAHALA</small></div><span style="width:50px"></span></div>
 <div id="topCard">
-<h2>🛰️ Chat Mahala</h2>
+<h2><span class="satBig2">🛰️</span> Chat Mahala</h2>
 <p>Send messages <b>without internet</b>, <b>without data</b>, <b>without airtime</b>.<br>It might be a little bit slower, please be patient. 💜</p>
 <p style="margin-top:8px;font-size:12px;color:#111;background:#fff3cd;border:1px solid #ffd966;border-radius:10px;padding:8px">📎 You can send <b>photos, documents, voice & files</b>.<br>🎬 Videos: only <b>small videos up to 5 MB</b>. Videos over 5 MB cannot be sent.</p>
 <div id="netBadge"><span class="bars" id="netBars"><span></span><span></span><span></span><span></span><span></span></span> Mahala Network <span id="netStatus" style="font-size:11px;font-weight:400">• Checking...</span></div>
@@ -75,7 +78,7 @@ body.chatOpen{overflow:hidden}
 <div id="messages"></div>
 <div id="inputBar"><button id="attachBtn" onclick="document.getElementById('fileInput').click()">📎</button><input type="file" id="fileInput" style="display:none" onchange="onFilePicked(event)"><input type="text" id="msgInput" placeholder="Type Mahala message..." onkeydown="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()">✉️</button></div>
 </div>
-<nav id="bottomNav"><a href="./me-today.html"><span class="meTodayCircle">Me</span>Me Today</a><a href="./tati-cinema.html"><span class="ic">🎬</span>Films</a><a href="./mahala.html"><span class="ic">🛰️</span>Chat Mahala<small style="font-size:8px;color:#018F99">OFFLINE</small></a><a href="./jobs.html"><span class="ic">💰</span>Jobs</a><a href="./index.html"><span class="ic">🔍</span>Search</a></nav>
+<nav id="bottomNav"><a href="./me-today.html"><span class="meTodayCircle">Me</span>Me Today</a><a href="./tati-cinema.html"><span class="ic">🎬</span>Films</a><a href="./mahala.html"><span class="ic mahalaIcon">🛰️</span>Chat Mahala<small style="font-size:8px;color:#018F99">OFFLINE</small></a><a href="./jobs.html"><span class="ic">💰</span>Jobs</a><a href="./index.html"><span class="ic">🔍</span>Search</a></nav>
 <script>
 var PEOPLE=[];
 try{var savedPeople=JSON.parse(localStorage.getItem("mahala_people")||"[]");if(savedPeople.length){PEOPLE=savedPeople}}catch(e){}
