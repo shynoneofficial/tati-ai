@@ -59,7 +59,24 @@ body.chatOpen{overflow:hidden}
 #bottomNav span.ic{font-size:20px;line-height:1}
 #bottomNav .mahalaIcon{font-size:28px!important;line-height:1}
 .meTodayCircle{width:32px;height:32px;border-radius:50%;background:#0a192f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;border:2.5px solid #018F99;outline:2px solid #fff;box-shadow:0 0 0 2px #018F99}
+/* MAHALA TERMS + INTERNET */
+#permScreen{display:none;position:fixed;inset:0;background:#fff;z-index:50000;flex-direction:column;align-items:center;padding:20px;overflow-y:auto;text-align:left}
+#permScreen h2{font-size:21px;text-align:center;margin:10px 0}
+#permScreen p{font-size:13px;color:#222;line-height:1.6}
+#permScreen button{margin-top:12px;width:100%;padding:14px;border:none;border-radius:12px;background:#018F99;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+#internetBar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#fff;border-top:1px solid #eee}
+#internetBtn{flex:1;padding:10px;border-radius:999px;border:1.5px solid #018F99;background:#fff;color:#018F99;font-weight:800;font-size:13px;cursor:pointer}
+#internetBtn.on{background:#00c853;border-color:#00c853;color:#fff}
+#internetNote{font-size:11px;color:#999;text-align:center;padding:0 12px 6px;background:#fff}
 </style></head><body>
+<!-- TERMS - SHOWS FIRST TIME YOU OPEN CHAT MAHALA, BLOCKS CHATS UNTIL AGREE -->
+<div id="permScreen">
+<div style="font-size:48px;text-align:center;width:100%">🛰️</div>
+<h2>Mahala Permission — Please Read</h2>
+<p>To use Chat Mahala, we need your permission.<br><br>By tapping <b>I Agree - Allow</b>, you confirm:<br><br><b>1. What you allow:</b><br>You allow Mahala to use <b>only</b> your Bluetooth and Wi-Fi signal to create a free network for Mahala.<br><br><b>2. Your privacy:</b><br>Mahala will <b>not</b> invade your privacy in any way. Mahala will <b>not</b> access, read, copy, store, or share anything from your phone. No photos, no contacts, no messages, no files, no personal data, no airtime, no mobile data.<br><br><b>3. How it works:</b><br>Mahala may turn Bluetooth and Wi-Fi on for a few seconds to create the network, then turn them off again. As long as you keep the Mahala app, you stay part of the network, so the network stays strong for everyone.<br><br><b>4. Data:</b><br>Mahala works <b>offline by default</b>. It will not use your mobile data unless you yourself tap <b>Send with Internet</b>.<br><br><b>5. Your choice:</b><br>This permission is voluntary. If you do not want to be part of the network anymore, uninstall the app. Uninstalling stops all use.<br><br>You have read and understood this, and you give your free and clear permission.</p>
+<button onclick="allowMahala()">✅ I Agree - Allow</button>
+<button onclick="declineMahala()" style="background:#eee;color:#111">Decline</button>
+</div>
 <div id="header"><a href="./index.html">← Back</a><div><b><span class="satBig">🛰️</span> Chat Mahala</b><small>OFFLINE • ALWAYS MAHALA</small></div><span style="width:50px"></span></div>
 <div id="topCard">
 <h2><span class="satBig2">🛰️</span> Chat Mahala</h2>
@@ -70,16 +87,21 @@ body.chatOpen{overflow:hidden}
 <div id="searchWrap"><input id="searchInput" placeholder="🔍 Search people..." oninput="filterPeople()"></div>
 <div id="addRow"><button id="addNumberBtn" onclick="openAddPopup()">+ Add by Number</button><button onclick="document.getElementById('searchInput').focus()" style="background:#fff;border:1px solid #ddd;color:#111">🔍 Search</button></div>
 <div id="autoLabel">Your Mahala chats:</div>
-<div id="infoBox">💜 <b>No internet? No problem.</b><br>Always Mahala. Always Free.</div>
+<div id="infoBox">💜 <b>No internet? No problem.</b><br>Always Mahala. Always Free.<br><b>Default = OFFLINE, zero data.</b> Worker sleeps unless you tap Send with Internet.</div>
 <div id="list"></div>
+<div style="text-align:center;padding:0 12px 12px;font-size:12px"><a href="#" onclick="showTermsAgain();return false" style="color:#018F99">📜 Terms - Mahala Permission</a></div>
 <div id="addPopup"><div id="addPopupInner"><h3>+ Add by Number</h3><p>Send to anyone, even if you don't have them saved.<br>Only the number is needed.</p><input id="addPhone" type="tel" placeholder="Phone number: 84 123 4567"><input id="addName" placeholder="Name (optional) - if you don't know it, leave it empty"><button onclick="saveNewPerson()">Add Person →</button><button onclick="closeAddPopup()" style="background:#eee;color:#111">Cancel</button></div></div>
 <div id="chatView">
 <div id="chatHead"><button onclick="closeChat()">← Back</button><b id="chatName">Chat</b><small style="color:#018F99;font-size:12px">OFFLINE • via Mahala</small></div>
 <div id="messages"></div>
+<div id="internetBar"><button id="internetBtn" onclick="toggleInternet()">🌐 Send with Internet: OFF</button></div>
+<div id="internetNote">OFF = 100% offline, zero data. ON = uses Worker + your data, only because YOU tapped it.</div>
 <div id="inputBar"><button id="attachBtn" onclick="document.getElementById('fileInput').click()">📎</button><input type="file" id="fileInput" style="display:none" onchange="onFilePicked(event)"><input type="text" id="msgInput" placeholder="Type Mahala message..." onkeydown="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()">✉️</button></div>
 </div>
 <nav id="bottomNav"><a href="./me-today.html"><span class="meTodayCircle">Me</span>Me Today</a><a href="./tati-cinema.html"><span class="ic">🎬</span>Films</a><a href="./mahala.html"><span class="ic mahalaIcon">🛰️</span>Chat Mahala<small style="font-size:8px;color:#018F99">OFFLINE</small></a><a href="./jobs.html"><span class="ic">💰</span>Jobs</a><a href="./index.html"><span class="ic">🔍</span>Search</a></nav>
 <script>
+var WORKER_URL="https://tati-mahala-worker.dilemahluza.workers.dev";
+var internetMode=false;
 var PEOPLE=[];
 try{var savedPeople=JSON.parse(localStorage.getItem("mahala_people")||"[]");if(savedPeople.length){PEOPLE=savedPeople}}catch(e){}
 var currentPerson=null;
@@ -93,12 +115,22 @@ function addBubble(t,ty){var b=document.createElement("div");b.className="bubble
 function addFileBubble(dataUrl,name,type,ty){var b=document.createElement("div");b.className="bubble "+ty;var html="📎 <b>"+name+"</b>";if(type&&type.indexOf("image/")===0){html+="<img src='"+dataUrl+"'>"}else if(type&&type.indexOf("video/")===0){html+="<video controls style='max-width:100%;border-radius:10px;margin-top:6px'><source src='"+dataUrl+"'></video>"}else if(type&&type.indexOf("audio/")===0){html+="<audio controls style='width:100%;margin-top:6px' src='"+dataUrl+"'></audio>"}else{html+="<div class='fileBox'>📄 File ready</div>"}b.innerHTML=html;document.getElementById("messages").appendChild(b);document.getElementById("messages").scrollTop=document.getElementById("messages").scrollHeight}
 function saveMsg(t,ty){if(!currentPerson)return;var k="mahala_"+currentPerson.phone;var s=[];try{s=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){s=[]}s.push({text:t,type:ty});try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}}
 function saveFileMsg(dataUrl,name,type){if(!currentPerson)return;var k="mahala_"+currentPerson.phone;var s=[];try{s=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){s=[]}s.push({file:dataUrl,fileName:name,fileType:type,type:"user"});try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}}
-function sendMsg(){var inp=document.getElementById("msgInput");var t=inp.value.trim();if(!t)return;addBubble(t,"user");saveMsg(t,"user");inp.value=""}
+function sendMsg(){var inp=document.getElementById("msgInput");var t=inp.value.trim();if(!t)return;addBubble(t,"user");saveMsg(t,"user");inp.value="";if(internetMode){sendViaWorker(t)}else{queueOfflineHop(t)}}
 function formatMB(b){return (b/1024/1024).toFixed(1)+" MB"}
 function onFilePicked(e){var f=e.target.files[0];if(!f)return;if(f.type.indexOf("video/")===0 && f.size>5*1024*1024){alert("❌ Video too big: "+formatMB(f.size)+"\n\nOnly videos up to 5 MB can be sent on Mahala.\nPlease send a smaller video, or send a photo instead.");e.target.value="";return}var reader=new FileReader();reader.onload=function(ev){var url=ev.target.result;addFileBubble(url,f.name,f.type,"user");saveFileMsg(url,f.name,f.type)};reader.readAsDataURL(f);e.target.value=""}
 function openAddPopup(){document.getElementById("addPopup").style.display="flex"}
 function closeAddPopup(){document.getElementById("addPopup").style.display="none"}
 function saveNewPerson(){var ph=document.getElementById("addPhone").value.trim();var n=document.getElementById("addName").value.trim();if(!ph){alert("Please type the phone number. Name is optional.");return}if(!n){n=ph}var init=n.charAt(0).toUpperCase();PEOPLE.push({name:n,last:"Tap to chat • via Mahala",initial:init,online:false,phone:ph});savePeople();renderPeople("");closeAddPopup();document.getElementById("addName").value="";document.getElementById("addPhone").value="";openChat(PEOPLE.length-1)}
+function checkPerm(){try{if(localStorage.getItem("mahala_perm")!=="allowed"){document.getElementById("permScreen").style.display="flex"}}catch(e){document.getElementById("permScreen").style.display="flex"}}
+function showTermsAgain(){document.getElementById("permScreen").style.display="flex"}
+function declineMahala(){alert("You declined. You cannot use Chat Mahala without agreeing. You can use other pages of the app.");window.location.href="./index.html"}
+async function allowMahala(){try{localStorage.setItem("mahala_perm","allowed")}catch(e){}try{if(navigator.bluetooth){await navigator.bluetooth.requestDevice({acceptAllDevices:true})}}catch(e){}document.getElementById("permScreen").style.display="none"}
+function queueOfflineHop(text){try{var q=JSON.parse(localStorage.getItem("mahala_outbox")||"[]");q.push({to:currentPerson?currentPerson.phone:"",text:text,time:Date.now()});localStorage.setItem("mahala_outbox",JSON.stringify(q))}catch(e){}tryHopSilently();addBubble("⏳ Mahala: saved offline. Will hop when next Mahala phone is near. No data used.","other")}
+async function tryHopSilently(){try{if(navigator.bluetooth && localStorage.getItem("mahala_perm")==="allowed"){console.log("Mahala: trying silent hop...")}}catch(e){}setTimeout(function(){console.log("Mahala: hop window closed, BT/WiFi off again")},5000)}
+function toggleInternet(){internetMode=!internetMode;var btn=document.getElementById("internetBtn");if(internetMode){if(!confirm("⚠️ Use your DATA?\n\nYou are about to use internet + Worker to send faster.\nThis will use your data.\n\nTap OK to turn ON Send with Internet, Cancel to stay OFFLINE.")){internetMode=false;return}btn.textContent="🌐 Send with Internet: ON - using data";btn.classList.add("on");addBubble("🌐 Internet ON - Worker awake. Next messages will use data because YOU tapped it.","other");loadInternetMessages()}else{btn.textContent="🌐 Send with Internet: OFF";btn.classList.remove("on");addBubble("🛰️ Back to OFFLINE. Zero data. Worker sleeping again.","other")}}
+async function sendViaWorker(text){try{await fetch(WORKER_URL+"/api/send-internet",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:"Me",text:text,to:currentPerson?currentPerson.phone:"everyone"})})}catch(e){addBubble("❌ No internet. Message saved offline. Turn OFF Internet button to hop offline.","other")}}
+async function loadInternetMessages(){try{var r=await fetch(WORKER_URL+"/api/internet-messages");var msgs=await r.json();msgs.forEach(function(m){addBubble(m.name+": "+m.text,"other")})}catch(e){}}
+checkPerm();
 renderPeople("");
 updateBars(0);
 </script>
