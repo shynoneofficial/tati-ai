@@ -13,18 +13,17 @@ body{background:#f6f3ee;display:flex;flex-direction:column;min-height:100dvh;pad
 #topCard{background:#fff;margin:12px;border-radius:14px;padding:16px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 #topCard h2{font-size:20px}
 #topCard p{font-size:13px;color:#667781;margin-top:6px;line-height:1.4}
-#topCard .badge{display:inline-block;background:#e8f5e9;color:#018F99;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;margin-top:10px}
+#topCard .badge{display:inline-block;background:#e8f5e9;color:#018F99;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:800;margin-top:10px}
 #searchWrap{padding:0 12px 10px}
 #searchWrap input{width:100%;padding:11px 14px;border-radius:999px;border:1.5px solid #ddd;font-size:14px;outline:none;background:#fff}
 #infoBox{margin:0 12px 12px;background:#fff3cd;border:1px solid #ffd966;border-radius:12px;padding:12px;font-size:13px;line-height:1.5;color:#111}
 #list{padding:0 12px 12px;display:flex;flex-direction:column;gap:10px}
-.person{background:#fff;border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08);text-decoration:none;color:#111}
+.person{background:#fff;border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08);color:#111}
 .person .av{width:48px;height:48px;border-radius:50%;background:#018F99;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
 .person b{font-size:15px}
 .person small{display:block;color:#667781;font-size:12px;margin-top:2px}
 .person .right{margin-left:auto;text-align:right;flex-shrink:0}
 .person .dot{width:10px;height:10px;border-radius:50%;background:#00e676;display:inline-block}
-.person .dist{font-size:11px;color:#018F99;font-weight:800;display:block;margin-top:4px}
 #chatView{display:none;position:fixed;inset:0;background:#f6f3ee;z-index:10000;flex-direction:column;padding-top:72px;padding-bottom:70px}
 #chatHead{height:56px;background:#fff;border-bottom:2px solid #0a192f;display:flex;align-items:center;gap:10px;padding:0 12px;position:fixed;top:72px;left:0;right:0;z-index:10001}
 #chatHead button{border:none;background:#f0f2f5;padding:8px 10px;border-radius:999px;font-weight:800;cursor:pointer}
@@ -32,99 +31,47 @@ body{background:#f6f3ee;display:flex;flex-direction:column;min-height:100dvh;pad
 .bubble{max-width:80%;padding:9px 12px;font-size:15px;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.12);white-space:pre-wrap;word-break:break-word}
 .user{align-self:flex-end;background:#d9fdd3}
 .other{align-self:flex-start;background:#fff}
-#inputBar{position:fixed;bottom:0;left:0;right:0;background:#f0f2f5;padding:8px;display:flex;gap:6px;z-index:10002}
-#inputBar input{flex:1;padding:11px 14px;border-radius:999px;border:none;outline:none;font-size:15px}
-#inputBar button{width:46px;height:46px;border-radius:50%;border:none;background:#0a192f;color:#fff;font-size:18px;cursor:pointer}
+.bubble img{max-width:100%;border-radius:10px;display:block;margin-top:6px}
+.bubble .fileBox{background:rgba(0,0,0,.06);border-radius:10px;padding:8px;margin-top:6px;font-size:13px}
+#inputBar{position:fixed;bottom:0;left:0;right:0;background:#f0f2f5;padding:8px;display:flex;gap:6px;z-index:10002;align-items:center}
+#inputBar input[type=text]{flex:1;padding:11px 14px;border-radius:999px;border:none;outline:none;font-size:15px}
+#inputBar button{width:46px;height:46px;border-radius:50%;border:none;background:#0a192f;color:#fff;font-size:18px;cursor:pointer;flex-shrink:0}
+#attachBtn{background:#fff!important;color:#111!important;border:1px solid #ddd!important;font-size:20px!important}
 #bottomNav{position:fixed;left:0;right:0;bottom:0;height:64px;background:#fff;border-top:2px solid #0a192f;display:flex;z-index:9000}
 #bottomNav a,#bottomNav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#111;font-size:11px;font-weight:800;border:none;background:#fff;cursor:pointer}
 #bottomNav span.ic{font-size:20px;line-height:1}
 .meTodayCircle{width:32px;height:32px;border-radius:50%;background:#0a192f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;border:2.5px solid #018F99;outline:2px solid #fff;box-shadow:0 0 0 2px #018F99}
-.hidden{display:none!important}
 </style></head><body>
 <div id="header"><a href="./index.html">← Back</a><div><b>🛰️ Chat Mahala</b><small>OFFLINE • ALWAYS MAHALA</small></div><span style="width:50px"></span></div>
-
 <div id="topCard">
 <h2>🛰️ Chat Mahala</h2>
-<p>Send messages <b>without internet</b>, <b>without data</b>, <b>without airtime</b>.<br>Your message hops phone to phone until it reaches your friend.</p>
-<div class="badge">🟢 3 people nearby • No data needed</div>
+<p>Send messages <b>without internet</b>, <b>without data</b>, <b>without airtime</b>.<br>It might be a little bit slower, please be patient. 💜</p>
+<p style="margin-top:8px;font-size:12px;color:#111;background:#fff3cd;border:1px solid #ffd966;border-radius:10px;padding:8px">📎 You can send <b>photos, documents, voice & files</b>.<br>🎬 Videos: only <b>small videos up to 5 MB</b>. Videos over 5 MB cannot be sent.</p>
+<div class="badge">📶 Mahala Network: Strong • No data needed</div>
 </div>
-
-<div id="searchWrap"><input id="searchInput" placeholder="🔍 Search nearby people..." oninput="filterPeople()"></div>
-
-<div id="infoBox">📡 <b>How Mahala works:</b><br>1. No internet? No problem.<br>2. Message hops phone to phone, up to 5km.<br>3. Relay phones <b>cannot read</b> your message. Only you and your friend can.<br>4. Always Mahala. Always Free.</div>
-
+<div id="searchWrap"><input id="searchInput" placeholder="🔍 Search people..." oninput="filterPeople()"></div>
+<div id="infoBox">💜 <b>No internet? No problem.</b><br>Always Mahala. Always Free.</div>
 <div id="list"></div>
-
 <div id="chatView">
-<div id="chatHead"><button onclick="closeChat()">← Back</button><b id="chatName">Chat</b><small id="chatStatus" style="color:#018F99;font-size:12px">OFFLINE • via Mahala</small></div>
+<div id="chatHead"><button onclick="closeChat()">← Back</button><b id="chatName">Chat</b><small style="color:#018F99;font-size:12px">OFFLINE • via Mahala</small></div>
 <div id="messages"></div>
-<div id="inputBar"><input id="msgInput" placeholder="Type Mahala message..." onkeydown="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()">✉️</button></div>
+<div id="inputBar"><button id="attachBtn" onclick="document.getElementById('fileInput').click()">📎</button><input type="file" id="fileInput" style="display:none" onchange="onFilePicked(event)"><input type="text" id="msgInput" placeholder="Type Mahala message..." onkeydown="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()">✉️</button></div>
 </div>
-
 <nav id="bottomNav"><a href="./me-today.html"><span class="meTodayCircle">Me</span>Me Today</a><a href="./tati-cinema.html"><span class="ic">🎬</span>Films</a><a href="./mahala.html"><span class="ic">🛰️</span>Chat Mahala<small style="font-size:8px;color:#018F99">OFFLINE</small></a><a href="./jobs.html"><span class="ic">💰</span>Jobs</a><a href="./index.html"><span class="ic">🔍</span>Search</a></nav>
-
 <script>
-var PEOPLE=[
-{name:"Aunty Maria",dist:"120m away",last:"Oi, estás bem?",initial:"M",online:true},
-{name:"João - Shop",dist:"350m away",last:"Loja aberta até 18h",initial:"J",online:true},
-{name:"Célia",dist:"800m away",last:"Recebi 💜 - via Mahala",initial:"C",online:false}
-];
+var PEOPLE=[{name:"Aunty Maria",last:"Oi, estás bem?",initial:"M",online:true},{name:"João - Shop",last:"Loja aberta até 18h",initial:"J",online:true},{name:"Célia",last:"Recebi 💜 - via Mahala",initial:"C",online:false}];
 var currentPerson=null;
-function renderPeople(filter){
-  var list=document.getElementById("list");
-  var q=(filter||"").toLowerCase();
-  var filtered=PEOPLE.filter(function(p){return p.name.toLowerCase().indexOf(q)>-1});
-  if(!filtered.length){list.innerHTML="<p style='text-align:center;color:#999;font-size:13px'>No people found nearby. Try again later.</p>";return}
-  list.innerHTML=filtered.map(function(p,i){
-    return "<div class='person' onclick='openChat("+PEOPLE.indexOf(p)+")'><div class='av'>"+p.initial+"</div><div><b>"+p.name+"</b><small>"+p.last+"</small></div><div class='right'><span class='dot' style='background:"+(p.online?"#00e676":"#ccc")+"'></span><span class='dist'>"+p.dist+"</span></div></div>";
-  }).join("");
-}
+function renderPeople(f){var list=document.getElementById("list");var q=(f||"").toLowerCase();var fl=PEOPLE.filter(function(p){return p.name.toLowerCase().indexOf(q)>-1});if(!fl.length){list.innerHTML="<p style='text-align:center;color:#999;font-size:13px'>No people found. Try again later.</p>";return}list.innerHTML=fl.map(function(p){return "<div class='person' onclick='openChat("+PEOPLE.indexOf(p)+")'><div class='av'>"+p.initial+"</div><div><b>"+p.name+"</b><small>"+p.last+"</small></div><div class='right'><span class='dot' style='background:"+(p.online?"#00e676":"#ccc")+"'></span></div></div>"}).join("")}
 function filterPeople(){renderPeople(document.getElementById("searchInput").value)}
-function openChat(i){
-  currentPerson=PEOPLE[i];
-  document.getElementById("chatName").textContent=currentPerson.name;
-  document.getElementById("chatView").style.display="flex";
-  var msgs=document.getElementById("messages");
-  msgs.innerHTML="";
-  var key="mahala_"+currentPerson.name;
-  var saved=[];
-  try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){saved=[]}
-  if(!saved.length){
-    addBubble(currentPerson.last,"other");
-  } else {
-    saved.forEach(function(m){addBubble(m.text,m.type)});
-  }
-  msgs.scrollTop=msgs.scrollHeight;
-}
+function openChat(i){currentPerson=PEOPLE[i];document.getElementById("chatName").textContent=currentPerson.name;document.getElementById("chatView").style.display="flex";var msgs=document.getElementById("messages");msgs.innerHTML="";var key="mahala_"+currentPerson.name;var saved=[];try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){saved=[]}if(!saved.length){addBubble(currentPerson.last,"other")}else{saved.forEach(function(m){if(m.file){addFileBubble(m.file,m.fileName,m.fileType,"other")}else{addBubble(m.text,"other")};if(m.type==="user"){}})}msgs.scrollTop=msgs.scrollHeight}
 function closeChat(){document.getElementById("chatView").style.display="none"}
-function addBubble(text,type){
-  var b=document.createElement("div");
-  b.className="bubble "+type;
-  b.textContent=text;
-  document.getElementById("messages").appendChild(b);
-  document.getElementById("messages").scrollTop=document.getElementById("messages").scrollHeight;
-}
-function saveMsg(text,type){
-  if(!currentPerson) return;
-  var key="mahala_"+currentPerson.name;
-  var saved=[];
-  try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){saved=[]}
-  saved.push({text:text,type:type});
-  try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}
-}
-function sendMsg(){
-  var inp=document.getElementById("msgInput");
-  var t=inp.value.trim();
-  if(!t) return;
-  addBubble(t,"user");
-  saveMsg(t,"user");
-  inp.value="";
-  setTimeout(function(){
-    var reply="Recebi 💜 - via Mahala, sem internet!";
-    addBubble(reply,"other");
-    saveMsg(reply,"other");
-  },1200);
-}
+function addBubble(t,ty){var b=document.createElement("div");b.className="bubble "+ty;b.textContent=t;document.getElementById("messages").appendChild(b);document.getElementById("messages").scrollTop=document.getElementById("messages").scrollHeight}
+function addFileBubble(dataUrl,name,type,ty){var b=document.createElement("div");b.className="bubble "+ty;var html="📎 <b>"+name+"</b>";if(type&&type.indexOf("image/")===0){html+="<img src='"+dataUrl+"'>"}else if(type&&type.indexOf("video/")===0){html+="<video controls style='max-width:100%;border-radius:10px;margin-top:6px'><source src='"+dataUrl+"'></video>"}else if(type&&type.indexOf("audio/")===0){html+="<audio controls style='width:100%;margin-top:6px' src='"+dataUrl+"'></audio>"}else{html+="<div class='fileBox'>📄 File ready • Tap to open</div>"}b.innerHTML=html;document.getElementById("messages").appendChild(b);document.getElementById("messages").scrollTop=document.getElementById("messages").scrollHeight}
+function saveMsg(t,ty){if(!currentPerson)return;var k="mahala_"+currentPerson.name;var s=[];try{s=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){s=[]}s.push({text:t,type:ty});try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}}
+function saveFileMsg(dataUrl,name,type){if(!currentPerson)return;var k="mahala_"+currentPerson.name;var s=[];try{s=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){s=[]}s.push({file:dataUrl,fileName:name,fileType:type,type:"user"});try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}}
+function sendMsg(){var inp=document.getElementById("msgInput");var t=inp.value.trim();if(!t)return;addBubble(t,"user");saveMsg(t,"user");inp.value="";setTimeout(function(){var r="Recebi 💜 - via Mahala, sem internet!";addBubble(r,"other");saveMsg(r,"other")},1200)}
+function formatMB(b){return (b/1024/1024).toFixed(1)+" MB"}
+function onFilePicked(e){var f=e.target.files[0];if(!f)return;if(f.type.indexOf("video/")===0 && f.size>5*1024*1024){alert("❌ Video too big: "+formatMB(f.size)+"\n\nOnly videos up to 5 MB can be sent on Mahala.\nPlease send a smaller video, or send a photo instead.");e.target.value="";return}var reader=new FileReader();reader.onload=function(ev){var url=ev.target.result;addFileBubble(url,f.name,f.type,"user");saveFileMsg(url,f.name,f.type);setTimeout(function(){addBubble("Recebi teu ficheiro 💜 - via Mahala","other");saveMsg("Recebi teu ficheiro 💜 - via Mahala","other")},1000)};reader.readAsDataURL(f);e.target.value=""}
 renderPeople("");
 </script>
 </body></html>
