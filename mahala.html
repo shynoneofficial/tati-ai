@@ -59,8 +59,8 @@ body.chatOpen{overflow:hidden}
 #bottomNav span.ic{font-size:20px;line-height:1}
 #bottomNav .mahalaIcon{font-size:28px!important;line-height:1}
 .meTodayCircle{width:32px;height:32px;border-radius:50%;background:#0a192f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;border:2.5px solid #018F99;outline:2px solid #fff;box-shadow:0 0 0 2px #018F99}
-#permScreen{display:none;position:fixed;inset:0;background:#fff;z-index:50000;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
-#permInner{width:100%;max-width:480px;margin:0 auto;padding:20px;padding-bottom:100px;text-align:left}
+/* FIXED TERMS - NOT FIXED OVERLAY ANYMORE, NORMAL SCROLL */
+#permScreen{display:none;background:#fff;margin:12px;border-radius:14px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 #permScreen h2{font-size:21px;text-align:center;margin:10px 0}
 #permScreen p{font-size:13px;color:#222;line-height:1.6}
 #permScreen button{margin-top:12px;width:100%;padding:14px;border:none;border-radius:12px;background:#018F99;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
@@ -69,14 +69,15 @@ body.chatOpen{overflow:hidden}
 #internetBtn.on{background:#00c853;border-color:#00c853;color:#fff}
 #internetNote{font-size:11px;color:#999;text-align:center;padding:0 12px 6px;background:#fff}
 </style></head><body>
-<div id="permScreen"><div id="permInner">
+<div id="header"><a href="./index.html">← Back</a><div><b><span class="satBig">🛰️</span> Chat Mahala</b><small>OFFLINE • ALWAYS MAHALA</small></div><span style="width:50px"></span></div>
+<!-- TERMS - NOW NORMAL CARD, SCROLLS WITH PAGE LIKE NORMAL -->
+<div id="permScreen">
 <div style="font-size:48px;text-align:center;width:100%">🛰️</div>
 <h2>Mahala Permission — Please Read</h2>
-<p>To use Chat Mahala, we need your permission.<br><br>By tapping <b>I Agree - Allow</b>, you confirm:<br><br><b>1. What you allow:</b><br>You allow Mahala to use <b>only</b> your Bluetooth and Wi-Fi signal to create a free network for Mahala.<br><br><b>2. Your privacy:</b><br>Mahala will <b>not</b> invade your privacy in any way. Mahala will <b>not</b> access, read, copy, store, or share anything from your phone. No photos, no contacts, no messages, no files, no personal data, no airtime, no mobile data.<br><br><b>3. How it works:</b><br>Mahala may turn Bluetooth and Wi-Fi on for a few seconds to create the network, then turn them off again. As long as you keep the Mahala app, you stay part of the network, so the network stays strong for everyone.<br><br><b>4. Data:</b><br>Mahala works <b>offline by default</b>. It will not use your mobile data unless you yourself tap <b>Send with Internet</b>.<br><br><b>5. Your choice:</b><br>This permission is voluntary. If you do not want to be part of the network anymore, uninstall the app. Uninstalling stops all use.<br><br>You have read and understood this, and you give your free and clear permission.</p>
+<p>To use Chat Mahala, we need your permission.<br><br>By tapping <b>I Agree - Allow</b>, you confirm:<br><br><b>1. What you allow:</b><br>You allow Mahala to use <b>only</b> your Bluetooth and Wi-Fi signal to create a free network for Mahala.<br><br><b>2. Your privacy:</b><br>Mahala will <b>not</b> invade your privacy in any way. Mahala will <b>not</b> access, read, copy, store, or share anything from your phone. No photos, no contacts, no messages, no files, no personal data, no airtime, no mobile data.<br><br><b>3. How it works:</b><br>Mahala may turn Bluetooth and Wi-Fi on for a few seconds to create the network, then turn them off again. As long as you keep the Mahala app, you stay part of the network, so the network stays strong for everyone.<br><br><b>4. data:[STRIPPED] works <b>offline by default</b>. It will not use your mobile data unless you yourself tap <b>Send with Internet</b>.<br><br><b>5. Your choice:</b><br>This permission is voluntary. If you do not want to be part of the network anymore, uninstall the app. Uninstalling stops all use.<br><br>You have read and understood this, and you give your free and clear permission.</p>
 <button onclick="allowMahala()">✅ I Agree - Allow</button>
 <button onclick="declineMahala()" style="background:#eee;color:#111">Decline</button>
-</div></div>
-<div id="header"><a href="./index.html">← Back</a><div><b><span class="satBig">🛰️</span> Chat Mahala</b><small>OFFLINE • ALWAYS MAHALA</small></div><span style="width:50px"></span></div>
+</div>
 <div id="topCard">
 <h2><span class="satBig2">🛰️</span> Chat Mahala</h2>
 <p>Send messages <b>without internet</b>, <b>without data</b>, <b>without airtime</b>.<br>It might be a little bit slower, please be patient. 💜</p>
@@ -120,8 +121,8 @@ function onFilePicked(e){var f=e.target.files[0];if(!f)return;if(f.type.indexOf(
 function openAddPopup(){document.getElementById("addPopup").style.display="flex"}
 function closeAddPopup(){document.getElementById("addPopup").style.display="none"}
 function saveNewPerson(){var ph=document.getElementById("addPhone").value.trim();var n=document.getElementById("addName").value.trim();if(!ph){alert("Please type the phone number. Name is optional.");return}if(!n){n=ph}var init=n.charAt(0).toUpperCase();PEOPLE.push({name:n,last:"Tap to chat • via Mahala",initial:init,online:false,phone:ph});savePeople();renderPeople("");closeAddPopup();document.getElementById("addName").value="";document.getElementById("addPhone").value="";openChat(PEOPLE.length-1)}
-function checkPerm(){try{if(localStorage.getItem("mahala_perm")!=="allowed"){document.getElementById("permScreen").style.display="block"}}catch(e){document.getElementById("permScreen").style.display="block"}}
-function showTermsAgain(){var s=document.getElementById("permScreen");s.style.display="block";s.scrollTop=0}
+function checkPerm(){try{if(localStorage.getItem("mahala_perm")!=="allowed"){document.getElementById("permScreen").style.display="block";window.scrollTo(0,0)}}catch(e){document.getElementById("permScreen").style.display="block"}}
+function showTermsAgain(){var s=document.getElementById("permScreen");s.style.display="block";window.scrollTo(0,0)}
 function declineMahala(){alert("You declined. You cannot use Chat Mahala without agreeing. You can use other pages of the app.");window.location.href="./index.html"}
 async function allowMahala(){try{localStorage.setItem("mahala_perm","allowed")}catch(e){}try{if(navigator.bluetooth){await navigator.bluetooth.requestDevice({acceptAllDevices:true})}}catch(e){}document.getElementById("permScreen").style.display="none"}
 function queueOfflineHop(text){try{var q=JSON.parse(localStorage.getItem("mahala_outbox")||"[]");q.push({to:currentPerson?currentPerson.phone:"",text:text,time:Date.now()});localStorage.setItem("mahala_outbox",JSON.stringify(q))}catch(e){}tryHopSilently();addBubble("⏳ Mahala: saved offline. Will hop when next Mahala phone is near. No data used.","other")}
